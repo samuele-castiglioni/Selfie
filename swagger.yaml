@@ -17,6 +17,9 @@ paths:
     get:
     
     post:
+    
+    delete:
+
   /protected/pomodoro/:
     get:
     
@@ -45,13 +48,15 @@ definitions:
       date:
         type: string
         format: date
-        description: Start time
+        description: Start date
       time:
         type: string
         format: time
         description: Start time
       duration:
-        $ref: "#/definitions/Duration"
+        type: string
+        format: date-time
+        description: How long the event will last
       repeat:
         $ref: "#/definitions/Repeat"
       location:
@@ -92,22 +97,55 @@ definitions:
       creation-time:
         type: string
         format: date-time
-      last-mWodified:
+      last-modified:
         type: string
         format: date-time
   
   Pomodoro-Data:
     type: object
-
-  Duration:
-    type: object
+    required:
+    
+    properties:
+      study-time:
+        type: number
+        description: number of minutes to study for
+      rest-time:
+        type: number
+        description: number of minutes to rest for
+      cycles:
+        type: integer
+      
   
   Repeat:
     type: object
+    required:
+    - repetitions
+    properties:
+      repetitions:
+        type: integer
+      interval:
+        type: string
+        format: date-time
+        description: How much time should pass between each repetition
   
   Location:
     type: object
   
   Notification:
     type: object
-    
+    required:
+    - mechanisms
+    - advance
+    - repeat
+    properties:
+      mechanisms:
+       type: array
+       items:
+        type: string
+      advance:
+        type: string
+        format: date-time
+        description: How much time in advvance to send the notification
+      repeat:
+        $ref: "#/definitions/Repeat"
+        description: How often to send the notification
