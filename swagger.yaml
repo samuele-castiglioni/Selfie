@@ -1,0 +1,113 @@
+swagger: "2.0"
+info:
+  version: "1.1"
+  title: "SELFIE"
+  description: "progetto"
+
+paths:
+  /login/:
+    get:
+    
+    post:
+  
+  /protected/home/:
+    get:
+  
+  /protected/calendar/:
+    get:
+    
+    post:
+  /protected/pomodoro/:
+    get:
+    
+    post:
+  
+  /protected/notes/:
+    get:
+    
+    post:
+    
+    delete:
+  
+  
+  
+definitions: 
+  Event:
+    type: object
+    required:
+    - title
+    - date
+    - time
+    - duration
+    properties:
+      title:
+        type: string
+      date:
+        type: string
+        format: date
+        description: Start time
+      time:
+        type: string
+        format: time
+        description: Start time
+      duration:
+        $ref: "#/definitions/Duration"
+      repeat:
+        $ref: "#/definitions/Repeat"
+      location:
+        $ref: "#/definitions/Location"
+      notification:
+        $ref: "#/definitions/Notification"
+  
+  Activity:
+    type: object
+    required:
+    - title
+    - completed
+    properties:
+      title: 
+        type: string
+      completed:
+        type: boolean
+      deadline:
+        type: string
+        format: date-time
+      notification:
+        $ref: "#/definitions/Notification"
+  
+  Note:
+    type: object
+    required:
+    - title
+    - categories
+    - creation-time
+    - last-modified
+    properties:
+      title:
+        type: string
+      categories:
+        type: array
+        items: 
+          type: string
+      creation-time:
+        type: string
+        format: date-time
+      last-mWodified:
+        type: string
+        format: date-time
+  
+  Pomodoro-Data:
+    type: object
+
+  Duration:
+    type: object
+  
+  Repeat:
+    type: object
+  
+  Location:
+    type: object
+  
+  Notification:
+    type: object
+    
