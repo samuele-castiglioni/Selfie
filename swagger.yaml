@@ -54,9 +54,7 @@ definitions:
         format: time
         description: Start time
       duration:
-        type: string
-        format: date-time
-        description: How long the event will last
+        $ref: "#/definitions/Time-Interval"
       repeat:
         $ref: "#/definitions/Repeat"
       location:
@@ -104,7 +102,9 @@ definitions:
   Pomodoro-Data:
     type: object
     required:
-    
+    - study-time
+    - rest-time
+    - cycles
     properties:
       study-time:
         type: number
@@ -116,6 +116,20 @@ definitions:
         type: integer
       
   
+  Time-Interval:
+    type: object
+    required:
+    - days
+    - hours
+    - minutes
+    properties:
+      days:
+        type: integer
+      hours:
+        type: integer
+      minutes:
+        type: number
+  
   Repeat:
     type: object
     required:
@@ -124,9 +138,7 @@ definitions:
       repetitions:
         type: integer
       interval:
-        type: string
-        format: date-time
-        description: How much time should pass between each repetition
+        $ref: "#/definitions/Time-Interval"
   
   Location:
     type: object
@@ -143,9 +155,6 @@ definitions:
        items:
         type: string
       advance:
-        type: string
-        format: date-time
-        description: How much time in advvance to send the notification
+        $ref: "#/definitions/Time-Interval"
       repeat:
         $ref: "#/definitions/Repeat"
-        description: How often to send the notification
