@@ -81,12 +81,18 @@ definitions:
   Note:
     type: object
     required:
+    - id
     - title
+    - content
     - categories
     - creation-time
     - last-modified
     properties:
+      id:
+        type: integer
       title:
+        type: string
+      content:
         type: string
       categories:
         type: array
