@@ -4,12 +4,31 @@ import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 
+import NotePage from './Notes/NotePage.tsx';
+import { createBrowserRouter, RouterProvider } from 'react-router'; 
+import NotesApp from './Notes/NotesApp.tsx';
+
 window.APIHost = 'http://localhost:9000'
+
+const  router = createBrowserRouter([{
+  path : '/',
+  element : <App/>,
+  errorElement : <> Error : 404 not found</>,
+},{
+  path : '/protected/notes',
+  element : <NotesApp />,
+  errorElement : <> Error : 404 not found </>
+},
+{
+  path : '/protected/notes/:id',
+  element : <NotePage />,
+  errorElement : <> Error : 404 not found </>
+}]);
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <App />
+    <RouterProvider router={router}/>
   </React.StrictMode>
 );
 
