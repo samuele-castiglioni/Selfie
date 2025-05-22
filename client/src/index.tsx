@@ -1,0 +1,42 @@
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import './index.css';
+import App from './App.js';
+import reportWebVitals from './reportWebVitals.js';
+
+import NotePage from './Notes/NotePage.tsx';
+import { createBrowserRouter, RouterProvider } from 'react-router'; 
+import NotesApp from './Notes/NotesApp.tsx';
+
+declare global {
+  interface Window {APIHost: string;}
+}
+
+window.APIHost = 'http://localhost:9000'
+
+const  router = createBrowserRouter([{
+  path : '/',
+  element : <App/>,
+  errorElement : <> Error : 404 not found</>,
+},{
+  path : '/protected/notes',
+  element : <NotesApp />,
+  errorElement : <> Error : 404 not found </>
+},
+{
+  path : '/protected/notes/:id',
+  element : <NotePage />,
+  errorElement : <> Error : 404 not found </>
+}]);
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(
+  <React.StrictMode>
+    <RouterProvider router={router}/>
+  </React.StrictMode>
+);
+
+// If you want to start measuring performance in your app, pass a function
+// to log results (for example: reportWebVitals(console.log))
+// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
+reportWebVitals();
