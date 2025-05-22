@@ -8,13 +8,17 @@ function CalendarApp(){
   // 
   const [events, setEvents] = useState([])
 
+  
   useEffect(() => {
-    window.APIHost.get(`/users/:userID/events`)
+    window.APIHost.get(`/users/:${}/events`)
     .then((res) => {
       
     })
+    .catch((err) => {
       
-  }, [])
+    })
+      
+  }, []);
 
   return (
     <div className='wrapper'>

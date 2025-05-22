@@ -1,18 +1,34 @@
 const express = require('express');
 const router = express.Router();
+const userController = require('../controllers/userController');
 const eventController = require('../controllers/eventController');
+const noteController = require('../controllers/noteController');
 
 /* GET users listing. */
-router.get('/', (req, res, next) => {
-  res.send('@Everyone');
-});
+router.get('/', userController.userList);
 
-router.get('/:userID', (req, res, next) => {
-  res.send('Contacted user ' + req.params.userID);
-});
+router.post('/', userController.userPOST);
 
-router.get('/:userID/events/', eventController.user_event_list);
+router.get('/:userID', userController.userGET);
 
-router.get('/:userID/events/:eventID', eventController.event);
+router.delete('/:userID', userController.userDELETE);
+
+router.get('/:userID/events', eventController.userEventList);
+
+router.post('/:userID/events', eventController.eventPOST);
+
+router.get('/:userID/events/:eventID', eventController.eventGET);
+
+router.delete('/:userID/events/:eventID', eventController.eventDELETE);
+
+router.get('/:userID/notes', eventController.userNoteList);
+
+router.post('/:userID/notes', eventController.notePOST);
+
+router.get('/:userID/notes/:noteID', eventController.noteGET);
+
+router.put('/:userID/notes/:noteID', eventController.notePUT);
+
+router.delete('/:userID/notes/:noteID', eventController.noteDELETE);
 
 module.exports = router;

@@ -8,11 +8,15 @@ import NotePage from './Notes/NotePage.tsx';
 import { createBrowserRouter, RouterProvider } from 'react-router'; 
 import NotesApp from './Notes/NotesApp.tsx';
 
+import axios, { AxiosInstance } from 'axios';
+
 declare global {
-  interface Window {APIHost: string;}
+  interface Window {APIHost: AxiosInstance;}
 }
 
-window.APIHost = 'http://localhost:9000'
+window.APIHost = axios.create({
+  baseURL: 'http://localhost:9000',
+});
 
 const  router = createBrowserRouter([{
   path : '/',
