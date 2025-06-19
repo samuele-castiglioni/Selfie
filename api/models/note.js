@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 
 const Schema = mongoose.Schema;
-
+/*
 const NoteSchema = new Schema({
     id: {type: number, required: true},
     title: {type: string, required: true},
@@ -12,4 +12,4 @@ const NoteSchema = new Schema({
     user: {type: number, required: true}
 });
 
-module.exports = mongoose.model('Note', NoteSchema); 
+module.exports = mongoose.model('Note', NoteSchema); */

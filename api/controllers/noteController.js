@@ -17,6 +17,10 @@ exports.notePOST = (req, res, next) => {
     
 }
 
+exports.notePUT = (req, res, next) => {
+    
+}
+
 exports.noteDELETE = (req, res, next) => {
 
 }

@@ -10,23 +10,20 @@ function CalendarApp(){
 
   
   useEffect(() => {
-    
-    /*
-    window.APIHost.get<Event[]>(`/users/:${}/events`)
+    window.APIHost.get<Event[]>(`/users/:${15}/events`)
     .then((res) => {
       setEvents(res.data)
     })
     .catch((err) => {
       
     })
-      */
   }, []);
 
   return (
     <div className='wrapper'>
       <FullCalendar
         plugins={[dayGridPlugin]}
-        events={[{title: 'Meeting', start: new Date('2025-06-19T10'), end: new Date('2025-06-19T12'), editable: true, location: 'here'}]}
+        events={{events}}
       />
     </div>
   )

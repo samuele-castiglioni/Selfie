@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 
 const Schema = mongoose.Schema;
-
+/*
 const EventSchema = new Schema({
     id: {type: number, required: true},
     title: {type: string, required: true},
@@ -14,4 +14,4 @@ const EventSchema = new Schema({
     user: {type: number, required: true}
 });
 
-module.exports = mongoose.model('Event', EventSchema); 
+module.exports = mongoose.model('Event', EventSchema); */
