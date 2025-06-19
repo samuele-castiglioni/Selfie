@@ -6,13 +6,17 @@ import CreateNewNote from "../Components/Buttons/CreateNewNote.tsx";
 import OrderNotes from "../Components/Buttons/OrderNotes.tsx";
 import FilterByCategory from '../Components/FilterByCategory.tsx';
 
+import axios from 'axios'
+
 export default function NotesApp() {
   const [ CategoryFilter, setCategoryFilter ] = useState<string | null>(null)
 
   const handleFilter = (category : string | null) => {
     if(category === CategoryFilter) return setCategoryFilter(null)
     setCategoryFilter(category)
-  } 
+  }
+
+  //useState(() => {}, [])
 
   return (
     <div className="wrapper">

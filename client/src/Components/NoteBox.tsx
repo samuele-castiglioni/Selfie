@@ -12,7 +12,6 @@ type props = {
 
 export default function NoteBox ({currentNoteId, category} : props) {
     const list = useNoteStore((state) => state.list)
-    const getTitle = useNoteStore((state) => state.getTitle)
     const navigate = useNavigate();
 
     const filteredList = () => {
@@ -24,8 +23,7 @@ export default function NoteBox ({currentNoteId, category} : props) {
     }
 
     const BoxContent = ({noteId} : {noteId : number}) => {
-        return <div key={noteId} className="note-box" onClick={() => navigate(`/protected/notes/${noteId}`)}>
-                {getTitle(noteId)}
+        return <div key={noteId} className="note-box" onClick={() => navigate(`./${noteId}`)}>
                 <div onClick={(e) => e.stopPropagation()}>
                     <NoteBoxModal noteId={noteId}/>
                 </div>

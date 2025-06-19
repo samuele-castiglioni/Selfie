@@ -1,25 +1,41 @@
-import React from "react";
-import MDEditor from '@uiw/react-md-editor'
-import { useNoteStore } from "../../store.ts";
+import {  BoldItalicUnderlineToggles, linkPlugin, MDXEditor, MDXEditorMethods, UndoRedo, headingsPlugin, listsPlugin, quotePlugin, thematicBreakPlugin, toolbarPlugin, diffSourcePlugin, CodeToggle, DiffSourceToggleWrapper, markdownShortcutPlugin } from '@mdxeditor/editor'
+import React, { useEffect, useRef, useState } from 'react'
+import { useNoteStore } from '../../store.ts'
 
 export default function Editor({ noteId, editable } : {noteId : number, editable : boolean}) {
-  const getText = useNoteStore((state) => state.getText)
-  const updateText = useNoteStore((state) => state.updateText)
+    const EditorRef = useRef<MDXEditorMethods>(null)
+    const [title, setTitle] = useState(useNoteStore.getState().getTitle(noteId))
 
-  const handleValueChange = (value: String | undefined) => 
-    {
-        updateText(noteId, typeof value == "string" ? value : '')
-    }
+    useEffect(() => useNoteStore.getState().setTitle(noteId, title),[title, noteId])
 
-  return (
-    <div className="container">
-      <MDEditor
-        value = {getText(noteId)}
-        onChange = {handleValueChange}
-        preview = {editable ? "edit" : "preview"}
-        hideToolbar = {!editable}
-      />
-      <MDEditor.Markdown source={getText(noteId)} style={{ whiteSpace: 'pre-wrap'}} />
-    </div>
-  );
+    if (editable) return <div>
+      <input type="text" onChange={(e) => setTitle(e.target.value)} value={title} /> 
+      <MDXEditor 
+        markdown={useNoteStore.getState().getText(noteId)}
+        ref={EditorRef}
+        onChange={() => {
+            useNoteStore.getState().updateText(noteId, EditorRef.current?.getMarkdown() + '')
+        }}
+        plugins={[toolbarPlugin({
+            toolbarClassName: 'my-classname',
+            toolbarContents: () => (
+              <>
+                <UndoRedo />
+                <BoldItalicUnderlineToggles />
+                <CodeToggle />
+                <DiffSourceToggleWrapper>
+                  <UndoRedo />
+                </DiffSourceToggleWrapper>
+              </>
+            )
+          }),
+          diffSourcePlugin({ diffMarkdown: useNoteStore.getState().getText(noteId), viewMode: 'rich-text' }),
+          headingsPlugin(), markdownShortcutPlugin(), listsPlugin(), quotePlugin(), thematicBreakPlugin(), linkPlugin()]}/></div>
+      else return <div>{useNoteStore.getState().getTitle(noteId) || 'Untitled'}
+        <MDXEditor 
+          markdown={useNoteStore.getState().getText(noteId)}
+          readOnly={true}
+          plugins={[ diffSourcePlugin({ diffMarkdown: useNoteStore.getState().getText(noteId), viewMode: 'rich-text'})]} />
+      </div>
+
 }

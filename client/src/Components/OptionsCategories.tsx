@@ -1,21 +1,19 @@
-import React, { useRef } from "react";
+import React, { useState } from "react";
 import { useNoteStore } from '../store.ts';
 
-
 export const OptionsCategories = ({noteId} : {noteId : number}) => {
-    const notes = useNoteStore((state) => state.notes);
+    const notes = useNoteStore((state) => state.notes); 
     const categories = useNoteStore((state) => state.categories);
     const addCategory = useNoteStore((state) => state.addCategory);
 
-    const currentNote = notes[noteId] ?? null;
+    const currentNote = notes[noteId];
     
     const addCategoryToNote = useNoteStore((state) => state.addCategoryToNote);
     const removeCategoryFromNote = useNoteStore((state) => state.removeCategoryFromNote);
 
-    const editCategoriesRef = useRef<HTMLDivElement | null>(null)
-    const displayCategoriesRef = useRef<HTMLDivElement | null>(null)
+    const [isEditing, setIsEditing ] = useState<Boolean>(false);
 
-    if(currentNote === null) throw new Error("The note doesn't exist")
+    if(!currentNote) throw new Error("The note doesn't exist")
 
     const RemoveCurrentCategories  = ()  => {
         return <div> {currentNote.categories.map((category) => {
@@ -44,7 +42,6 @@ export const OptionsCategories = ({noteId} : {noteId : number}) => {
         ></input>
     }
 
-
     const AddAvailableCategories = () => {
         return <div>
             {Object.keys(categories).map((category) => {
@@ -64,37 +61,19 @@ export const OptionsCategories = ({noteId} : {noteId : number}) => {
         })} </div> 
     }
 
-    const toggleCategoriesMenu = () => {
-        if(!editCategoriesRef.current || !displayCategoriesRef.current) return
-        const display = displayCategoriesRef.current.style
-        const edit = editCategoriesRef.current.style
-        
-        if(edit.display === "block"){
-            edit.display = "none"
-            display.display = "block"
-            return
-        }
-        edit.display = "block"
-        display.display = "none"
-    }   
-
-
     return <div>
-        <div onClick={toggleCategoriesMenu} 
+       { !isEditing && <div 
         id='display-categories' 
-        ref={displayCategoriesRef}
-        style={{display : "block"}}>
+        onClick={() => setIsEditing(!isEditing)}>
             Categories: 
             <CurrentCategories/>
-        </div>
+        </div>}
 
-        <div id='edit-categories' 
-        ref={editCategoriesRef} 
-        style={{display : "none"}}>
-            <button onClick={toggleCategoriesMenu}> x </button>
+        { isEditing && <div id='edit-categories'>
+            <button onClick={() => setIsEditing(!isEditing)}> x </button>
             <RemoveCurrentCategories/>
             <InputCategory/>
             <AddAvailableCategories/>
-        </div>
+        </div>}
     </div>
 }

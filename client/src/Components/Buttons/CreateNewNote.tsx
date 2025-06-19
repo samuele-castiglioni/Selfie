@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom"
 
 const defaultNewNote : Note = {
     id : Date.now(),
-    title : 'Untitled',
+    title : '',
     creationDate : new Date(),
     lastEdited : new Date(),
     categories : [],

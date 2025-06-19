@@ -4,7 +4,7 @@ import { useNoteStore } from "../../store.ts";
 export default function OrderNotes () {
     const orderNotesList = useNoteStore((state) => state.orderNotesList)
 
-    return <div className='flex-column'>
+    return <div>
         order by
         <button onClick={() => orderNotesList('title')}> Title </button>
         <button onClick={() => orderNotesList('newest')}> Newest </button>
