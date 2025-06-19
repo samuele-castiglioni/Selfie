@@ -244,3 +244,15 @@ export const useNoteStore = create<Notes>((set, get) => ({
         })
     },
 }));
+
+export interface Event {
+    id: number,
+    title: string,
+    start: Date,
+    end: Date,
+    repeat: {times: number, days: number, hours: number, minutes: number},
+    location: string,
+    notification: string,
+    activity: boolean,
+    user: number
+}

@@ -21,14 +21,14 @@ router.get('/:userID/events/:eventID', eventController.eventGET);
 
 router.delete('/:userID/events/:eventID', eventController.eventDELETE);
 
-router.get('/:userID/notes', eventController.userNoteList);
+router.get('/:userID/notes', noteController.userNoteList);
 
-router.post('/:userID/notes', eventController.notePOST);
+router.post('/:userID/notes', noteController.notePOST);
 
-router.get('/:userID/notes/:noteID', eventController.noteGET);
+router.get('/:userID/notes/:noteID', noteController.noteGET);
 
-router.put('/:userID/notes/:noteID', eventController.notePUT);
+router.put('/:userID/notes/:noteID', noteController.notePUT);
 
-router.delete('/:userID/notes/:noteID', eventController.noteDELETE);
+router.delete('/:userID/notes/:noteID', noteController.noteDELETE);
 
 module.exports = router;

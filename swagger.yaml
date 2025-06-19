@@ -40,7 +40,6 @@ definitions:
     required:
     - title
     - date
-    - time
     - duration
     properties:
       title:
@@ -49,10 +48,6 @@ definitions:
         type: string
         format: date
         description: Start date
-      time:
-        type: string
-        format: time
-        description: Start time
       duration:
         $ref: "#/definitions/Time-Interval"
       repeat:
@@ -157,8 +152,8 @@ definitions:
     - repeat
     properties:
       mechanisms:
-       type: array
-       items:
+        type: array
+        items:
         type: string
       advance:
         $ref: "#/definitions/Time-Interval"
