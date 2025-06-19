@@ -6,7 +6,6 @@ import { OptionsCategories } from '../Components/OptionsCategories.tsx';
 import Editor from '../Components/Editor/Editor.tsx';
 
 import { useLocalStorage } from "../Hooks/useLocalStorage.ts";
-import axios from "axios";
 
 export default function NotePage() {
     const notes = useNoteStore((state) => state.notes);
@@ -17,20 +16,15 @@ export default function NotePage() {
 
     const SaveOnDB = () => {
         const note : Notes  = useLocalStorage('notes').getItem()
-        axios({
-          method: 'post',
-          url: '',
-          data: {
-            id : notes[noteId].id,
-            title : notes[noteId].title,
-            creationDate : notes[noteId].creationDate,
-            lastEdited : notes[noteId].lastEdited,
-            categories : notes[noteId].categories,
-            text : notes[noteId].text,
-          }
-        });
-        console.log(note)
-        window.APIHost.post(notes[noteId])
+        window.APIHost.put(`/user/:${8}/notes/:${noteId}`, 
+          {id : notes[noteId].id,
+          title : notes[noteId].title,
+          creationDate : notes[noteId].creationDate,
+          lastEdited : notes[noteId].lastEdited,
+          categories : notes[noteId].categories,
+          text : notes[noteId].text,
+          user : ''}
+        )
     }
 
     useEffect(() => {

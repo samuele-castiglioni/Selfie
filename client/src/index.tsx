@@ -23,12 +23,12 @@ const  router = createBrowserRouter([{
   element : <App/>,
   errorElement : <> Error : 404 not found</>,
 },{
-  path : '/protected/notes',
+  path : '/notes',
   element : <NotesApp />,
   errorElement : <> Error : 404 not found </>
 },
 {
-  path : '/protected/notes/:id',
+  path : '/notes/:id',
   element : <NotePage />,
   errorElement : <> Error : 404 not found </>
 }]);
