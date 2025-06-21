@@ -13,6 +13,10 @@ exports.userPOST = (req, res, next) => {
     
 }
 
+exports.userPUT = (req, res, next) => {
+    
+}
+
 exports.userDELETE = (req, res, next) => {
 
 }
