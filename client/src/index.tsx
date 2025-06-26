@@ -11,6 +11,9 @@ import NotesApp from './Notes/NotesApp.tsx';
 import axios, { AxiosInstance } from 'axios';
 import CalendarApp from './Calendar/CalendarApp.tsx';
 
+import Login from './Components/Home/Login.tsx';
+import UsrHome from './Components/Home/UsrHome.tsx';
+
 declare global {
   interface Window {APIHost: AxiosInstance;}
 }
@@ -22,21 +25,29 @@ window.APIHost = axios.create({
 const  router = createBrowserRouter([{
   path : '/',
   element : <App/>,
-  errorElement : <> Error : 404 not found</>,
+  errorElement : <> internal_error </>,
+},{
+  path : '/login',
+  element : <Login/>,
+  errorElement : <> internal_error </>,
+},{
+  path : '/home',
+  element : <UsrHome/>,
+  errorElement : <> internal_error </>,
 },{
   path : '/notes',
   element : <NotesApp />,
-  errorElement : <> Error : 404 not found </>
+  errorElement : <> internal_error </>
 },
 {
   path : '/notes/:id',
   element : <NotePage />,
-  errorElement : <> Error : 404 not found </>
+  errorElement : <> internal_error </>
 },
 {
   path: '/calendar/',
   element: <CalendarApp/>,
-  errorElement: <> Error : 404 not found </>
+  errorElement: <> internal_error </>
 }]);
 
 const root = ReactDOM.createRoot(document.getElementById('root'));

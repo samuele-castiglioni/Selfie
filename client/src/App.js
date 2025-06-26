@@ -11,11 +11,10 @@ import PageNotFound from './Components/Home/PageNotFound.tsx';
 import MonkeyPic from './Components/Home/images/Macaca_nigra_self-portrait_large.jpg';
 
 function App() {
-  //  login code
-//  const { token, setToken } = useToken();
+  const { token, setToken } = useToken();
 
-//  if (!token) 
-//    return <Login setToken={setToken} />
+  if (token) 
+  { /* <home_after_login /> */ }
 
   return (
     <div className="App">
@@ -24,11 +23,9 @@ function App() {
         <h1>Selfie</h1>
       </header>
 
-          <nav>
-            <Link to="/calendar">Go to calendar</Link>
-              <br />
-            <Link to="/notes">Go to notes</Link>
-          </nav>
+      <nav>
+        <Link to="/login">Go to login</Link>
+      </nav>
 
       <img src={MonkeyPic} alt="picture of a monkey" style={{ position: 'absolute', top: 0, left: 0, width: '20%', height: 'auto' }} />
 

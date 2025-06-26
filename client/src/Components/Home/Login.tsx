@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
+import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
 
 // turn this into a axios promise TODO
 async function loginUser(credentials) {
@@ -44,6 +45,9 @@ export default function Login({ setToken }){
           <button type="submit">Submit</button>
         </div>
       </form>
+
+      <Link to="/home">Go to User Home</Link>
+
     </div>
   )
 }
