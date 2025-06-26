@@ -8,17 +8,21 @@ import Calendar from './Calendar/CalendarApp.tsx';
 import Notes from './Notes/NotesApp.tsx';
 import useToken from './Components/Home/App/useToken.tsx';
 import PageNotFound from './Components/Home/PageNotFound.tsx';
+import MonkeyPic from './Components/Home/images/Macaca_nigra_self-portrait_large.jpg';
 
 function App() {
-  const { token, setToken } = useToken();
+  //  login code
+//  const { token, setToken } = useToken();
 
-  if (!token) 
-    return <Login setToken={setToken} />
+//  if (!token) 
+//    return <Login setToken={setToken} />
 
   return (
     <div className="App">
 
-       <Router basename="/">
+      <header role="banner">
+        <h1>Selfie</h1>
+      </header>
 
           <nav>
             <Link to="/calendar">Go to calendar</Link>
@@ -26,14 +30,7 @@ function App() {
             <Link to="/notes">Go to notes</Link>
           </nav>
 
-         <Routes>
-            <Route path="/" element={<Home/>}/>
-              <Route path="calendar" element={<Calendar/>}/>
-              <Route path="notes" element={<Notes/>}/>
-              <Route path="*" element={<PageNotFound/>}/>
-         </Routes>
-
-       </Router>
+      <img src={MonkeyPic} alt="picture of a monkey" style={{ position: 'absolute', top: 0, left: 0, width: '20%', height: 'auto' }} />
 
     </div>
 
