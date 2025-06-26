@@ -1,5 +1,7 @@
 import { create } from 'zustand';
 import { useLocalStorage } from './Hooks/useLocalStorage.ts'
+import { datetime, RRule, RRuleSet, rrulestr } from 'rrule'
+import { DO_NOT_USE_OR_YOU_WILL_BE_FIRED_EXPERIMENTAL_FORM_ACTIONS, DO_NOT_USE_OR_YOU_WILL_BE_FIRED_EXPERIMENTAL_MEDIA_SRC_TYPES } from 'react';
 
 export interface Note {
     id : number,
@@ -250,9 +252,17 @@ export interface Event {
     title: string,
     start: Date,
     end: Date,
-    repeat: {times: number, days: number, hours: number, minutes: number},
+    repeat: RRule,
     location: string,
-    notification: string,
+    alarm: {type: string, action: string, trigger: Duration, repeat: number, duration: Duration, },
     activity: boolean,
     user: number
+}
+
+export interface Duration {
+    weeks: number,
+    days: number,
+    hours: number,
+    minutes: number,
+    seconds: number
 }
