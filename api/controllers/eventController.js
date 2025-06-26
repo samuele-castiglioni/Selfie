@@ -18,6 +18,10 @@ exports.eventPOST = (req, res, next) => {
     
 }
 
+exports.eventPUT = (req, res, next) => {
+    
+}
+
 exports.eventDELETE = (req, res, next) => {
 
 }
