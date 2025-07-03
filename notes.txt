@@ -1,0 +1,3 @@
+1) fix ui in home, login, usrHome
+ 
+2) login e' gestito dal frontend in component, fallo in backend in https ma non lo puoi testare in locale ? appunto "turn this into a axios promise". ma e' davvero cosi?

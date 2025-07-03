@@ -8,6 +8,7 @@ import Calendar from './Calendar/CalendarApp.tsx';
 import Notes from './Notes/NotesApp.tsx';
 import useToken from './Components/Home/App/useToken.tsx';
 import PageNotFound from './Components/Home/PageNotFound.tsx';
+import styles from './Components/Styles/LinkStyle.modules.css';
 import MonkeyPic from './Components/Home/images/Macaca_nigra_self-portrait_large.jpg';
 
 function App() {
@@ -23,9 +24,9 @@ function App() {
         <h1>Selfie</h1>
       </header>
 
-      <nav>
-        <Link to="/login">Go to login</Link>
-      </nav>
+    <Link to="/login" className="home-button">
+      Go to login page
+    </Link>
 
       <img src={MonkeyPic} alt="picture of a monkey" style={{ position: 'absolute', top: 0, left: 0, width: '20%', height: 'auto' }} />
 

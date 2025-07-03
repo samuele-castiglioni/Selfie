@@ -1,0 +1,24 @@
+/* Linkstyle.module.css */
+.home-button {
+  background-color: #28a745; /* A nice green */
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s ease; /* Smooth hover effect */
+  display: inline-block;
+  font-size: 16px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.home-button:hover {
+  background-color: #218838; /* Darker green on hover */
+  transform: translateY(-1px); /* Slight lift on hover */
+}
+
+.home-button:active {
+  background-color: #1e7e34; /* Even darker on click */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transform: translateY(0);
+}
