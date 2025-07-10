@@ -1,0 +1,7 @@
+1) fix ui in home, login, usrHome
+ 
+2) login e' gestito dal frontend in component, fallo in backend in https ma non lo puoi testare in locale ? appunto "turn this into a axios promise". ma e' davvero cosi?
+
+3) sapere ad ogni momento qual e' l'id dell'utente
+  le richieste del backend devono sempre essere autenticate e il db lo blocca se non ha accesso
+  altri problemi: loading ecc. chiedi a ai
