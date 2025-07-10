@@ -10,6 +10,7 @@ import useToken from './Components/Home/App/useToken.tsx';
 import PageNotFound from './Components/Home/PageNotFound.tsx';
 import styles from './Components/Styles/LinkStyle.modules.css';
 import MonkeyPic from './Components/Home/images/Macaca_nigra_self-portrait_large.jpg';
+import TimeMachineApp from './Calendar/TimeMachineApp.tsx';
 
 function App() {
   const { token, setToken } = useToken();
@@ -29,7 +30,7 @@ function App() {
     </Link>
 
       <img src={MonkeyPic} alt="picture of a monkey" style={{ position: 'absolute', top: 0, left: 0, width: '20%', height: 'auto' }} />
-
+    <TimeMachineApp/>
     </div>
 
   );

@@ -1,7 +1,26 @@
 import { create } from 'zustand';
 import { useLocalStorage } from './Hooks/useLocalStorage.ts'
 import { datetime, RRule, RRuleSet, rrulestr } from 'rrule'
-import { DO_NOT_USE_OR_YOU_WILL_BE_FIRED_EXPERIMENTAL_FORM_ACTIONS, DO_NOT_USE_OR_YOU_WILL_BE_FIRED_EXPERIMENTAL_MEDIA_SRC_TYPES } from 'react';
+import type {} from '@mui/x-date-pickers/themeAugmentation';
+import {createTheme} from '@mui/material';
+
+const theme = createTheme({
+  components: {
+    MuiDatePicker: {
+      defaultProps: {
+        displayWeekNumber: true,
+      },
+    },
+    MuiDateCalendar: {
+      styleOverrides: {
+        root: {
+          backgroundColor: '#f0f0f0',
+        },
+      },
+    },
+  },
+});
+
 
 export interface Note {
     id : number,

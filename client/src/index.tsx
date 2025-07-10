@@ -10,12 +10,17 @@ import NotesApp from './Notes/NotesApp.tsx';
 
 import axios, { AxiosInstance } from 'axios';
 import CalendarApp from './Calendar/CalendarApp.tsx';
+import TimeMachineApp from './Calendar/TimeMachineApp.tsx';
 
 import Login from './Components/Home/Login.tsx';
 import UsrHome from './Components/Home/UsrHome.tsx';
+import { Dayjs } from 'dayjs';
 
 declare global {
-  interface Window {APIHost: AxiosInstance;}
+  interface Window {
+    APIHost: AxiosInstance,
+    timeMachine: Dayjs | undefined,
+  }
 }
 
 window.APIHost = axios.create({
@@ -26,11 +31,11 @@ const  router = createBrowserRouter([{
   path : '/',
   element : <App/>,
   errorElement : <> internal_error </>,
-},{
+},/*{
   path : '/login',
   element : <Login/>,
   errorElement : <> internal_error </>,
-},{
+},*/{
   path : '/home',
   element : <UsrHome/>,
   errorElement : <> internal_error </>,
@@ -57,7 +62,7 @@ root.render(
   </React.StrictMode>
 );
 
-// If you want to start measuring performance in your app, pass a function
+// If you want toDate() start measuring performance in your app, pass a function
 // to log results (for example: reportWebVitals(console.log))
 // or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
 reportWebVitals();
