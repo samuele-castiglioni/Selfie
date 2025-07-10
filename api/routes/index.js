@@ -1,14 +1,16 @@
-// routes.js
+// index.js (routes.js)
 
 const express = require('express');
 const router = express.Router();
 const loginController = require('../controllers/loginController');
 
-/* GET home page. */
+// get home 
 router.get('/', (req, res, next) => {
   res.render('index', { title: 'Express' });
 });
 
-router.get('/login', loginController.loginUse);
+router.post('/login', loginController.loginUse); // for login
+
+router.post('/register', registerController.registerUser); // for registration
 
 module.exports = router;
