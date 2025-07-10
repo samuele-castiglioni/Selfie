@@ -35,4 +35,6 @@ router.put('/:userID/notes/:noteID', noteController.notePUT);
 
 router.delete('/:userID/notes/:noteID', noteController.noteDELETE);
 
+router.get('/:userID/notes/categories', noteController.categoriesGET);
+
 module.exports = router;

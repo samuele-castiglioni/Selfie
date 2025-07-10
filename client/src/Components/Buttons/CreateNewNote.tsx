@@ -4,12 +4,13 @@ import { useNoteStore, Note } from "../../store.ts"
 import { useNavigate } from "react-router-dom"
 
 const defaultNewNote : Note = {
-    id : Date.now(),
-    title : '',
-    creationDate : new Date(),
-    lastEdited : new Date(),
-    categories : [],
-    text : ''
+    id: Date.now(),
+    title: '',
+    creationDate: new Date(),
+    lastEdited: new Date(),
+    categories: [],
+    text: '',
+    user: 0
 }
 
 type newNoteProp = {

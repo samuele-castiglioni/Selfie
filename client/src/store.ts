@@ -29,6 +29,7 @@ export interface Note {
     lastEdited : Date,
     categories : string[],
     text : string,
+    user : number
 };
 
 type orderBy = 'title' | 'newest' | 'oldest' | 'longest' | 'shortest'
@@ -54,13 +55,11 @@ export interface Notes {
 export const useNoteStore = create<Notes>((set, get) => ({
     notes : {},
     list : [],
-    categories : {
-        math : [],
-        cat : []
-    },
+    categories : {},
 
     addNote : (newNote) => { 
         set((state) => {
+            if(state.notes[newNote.id]) return(state);
             const newState = {
                 notes : {...state.notes, [newNote.id] : newNote},
                 list : [...state.list, newNote.id],
@@ -91,8 +90,6 @@ export const useNoteStore = create<Notes>((set, get) => ({
             })
             
             useLocalStorage('notes').setItem(newState)
-
-            
 
             return newState;
         });
@@ -142,7 +139,7 @@ export const useNoteStore = create<Notes>((set, get) => ({
         })
     },
 
-    updateText : (noteId, text) => {
+    updateText(noteId, text) {
         set((state) => {
             const newState = ({
                 notes : {...state.notes, [noteId] : {...state.notes[noteId], text : text, lastEdited : new Date()}}
@@ -155,15 +152,19 @@ export const useNoteStore = create<Notes>((set, get) => ({
 
     addCategoryToNote(noteId, category) {
         set((state) => {
-            if (state.categories[category]?.includes(noteId)) return state;
+            if (state.categories[category]?.includes(noteId)) return state; 
 
-            const newState = {notes : {...state.notes, [noteId] : 
+            const newCategories = {...state.categories, [category] : [...state.categories[category], noteId]}
+
+            if(state.notes[noteId].categories.includes(category)) return {categories : newCategories}
+            
+            // useLocalStorage('notes').setItem(newState)
+
+            return {
+                notes : {...state.notes, [noteId] : 
                 {...state.notes[noteId], categories : [...state.notes[noteId].categories, category]}},
-                categories : {...state.categories, [category] : [...state.categories[category], noteId]}}
-
-            useLocalStorage('notes').setItem(newState)
-
-            return newState
+                categories : {...newCategories}
+            }
         })
     },
 
