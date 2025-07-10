@@ -1,6 +1,6 @@
 // controllers/loginController.js
 
-const User = require('../models/User'); // Import the User model
+const User = require('../models/user'); // Import the User model
 const bcrypt = require('bcrypt');       // For password comparison
 const jwt = require('jsonwebtoken');    // For generating JWTs
 
