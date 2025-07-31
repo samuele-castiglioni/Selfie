@@ -7,6 +7,7 @@ import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 function TimeMachineApp(){
     
     return(
+        // Div per la selezione del datetime della time machine
         <div className='wrapper'>
             <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale='en-gb'>
                 <DateTimePicker value={window.timeMachine} onChange={(newTime) => {
@@ -18,8 +19,11 @@ function TimeMachineApp(){
                     seconds: renderTimeViewClock,
                 }}/>
             </LocalizationProvider>
+            {/* Button that sets the time machine to undefined, causing the rest of the app to use the real system time */}
+            <button onClick={() => {
+                window.timeMachine = undefined;
 
-            <button onClick={() => {window.timeMachine = undefined}}>Reset Time Machine</button>
+            }}>Reset Time Machine</button>
         </div>
     )
 }

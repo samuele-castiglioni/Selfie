@@ -19,7 +19,7 @@ import { Dayjs } from 'dayjs';
 declare global {
   interface Window {
     APIHost: AxiosInstance,
-    timeMachine: Dayjs | undefined,
+    timeMachine: Dayjs | undefined, // this global variable sets the current time used by the application, if undefined use system time
   }
 }
 
@@ -27,7 +27,9 @@ window.APIHost = axios.create({
   baseURL: 'http://localhost:9000',
 });
 
-const  router = createBrowserRouter([{
+window.timeMachine = undefined;
+
+const router = createBrowserRouter([{
   path : '/',
   element : <App/>,
   errorElement : <> internal_error </>,
@@ -41,12 +43,10 @@ const  router = createBrowserRouter([{
   errorElement : <> internal_error </>,
 },{
   path : '/notes',
-  element : <NotesApp />,
-  errorElement : <> internal_error </>
-},
-{
-  path : '/notes/:id',
-  element : <NotePage />,
+  children: [
+    {index: true, Component: NotesApp},
+    {path:':noteId', Component: NotePage}
+  ],
   errorElement : <> internal_error </>
 },
 {
