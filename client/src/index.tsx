@@ -33,11 +33,11 @@ const router = createBrowserRouter([{
   path : '/',
   element : <App/>,
   errorElement : <> internal_error </>,
-},/*{
+},{
   path : '/login',
   element : <Login/>,
   errorElement : <> internal_error </>,
-},*/{
+},{
   path : '/home',
   element : <UsrHome/>,
   errorElement : <> internal_error </>,
