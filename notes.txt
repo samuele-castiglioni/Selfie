@@ -7,3 +7,5 @@ WIP -> login, stora user e pass e vedi se funzionano
   altri problemi: loading ecc. chiedi a ai
 
 3) le password sono hashate?
+
+4) Component Structure: The App.tsx file is a bit crowded with many imports and components. For a larger application, it's often better to create a separate Router.tsx or Routes.tsx file to handle all the routing logic, keeping the main App.tsx cleaner
