@@ -35,11 +35,11 @@ exports.notePOST = (req, res, next) => {
 }
 
 exports.notePUT = (req, res, next) => {
-    
+    res.send(`Note modified. Data.`)
 }
 
 exports.noteDELETE = (req, res, next) => {
-    
+    res.send(`Note deleted. Data: ${req}`)
 }
 
 exports.categoriesGET = (req, res, next) => {

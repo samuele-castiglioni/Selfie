@@ -1,6 +1,6 @@
 import logo from './logo.svg';
 import './App.css';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
 import Home from './Components/Home/Home.tsx';
 import Login from './Components/Home/Login.tsx';
@@ -13,10 +13,14 @@ import MonkeyPic from './Components/Home/images/Macaca_nigra_self-portrait_large
 import TimeMachineApp from './Calendar/TimeMachineApp.tsx';
 
 function App() {
-  const { token, setToken } = useToken();
-
-  if (token) 
-  { /* <home_after_login /> */ }
+  const GetNotificationsPermission = () => {
+    const askPermission = () => {
+      Notification.requestPermission().then((result) => {
+        console.log(result);
+      });
+    }
+    return <button onClick={askPermission}> notification </button>
+  }
 
   return (
     <div className="App">
@@ -31,6 +35,15 @@ function App() {
 
       <img src={MonkeyPic} alt="picture of a monkey" style={{ position: 'absolute', top: 0, left: 0, width: '20%', height: 'auto' }} />
     <TimeMachineApp/>
+
+    <GetNotificationsPermission/>
+    <button
+    onClick={() => {
+      new Notification("HEY", {
+        body : "BRUHH"
+      })
+    }}> NOTIFICATION </button>
+
     </div>
 
   );

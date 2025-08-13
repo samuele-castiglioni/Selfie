@@ -3,6 +3,7 @@ const router = express.Router();
 const userController = require('../controllers/userController');
 const eventController = require('../controllers/eventController');
 const noteController = require('../controllers/noteController');
+const subscriptionController = require('../controllers/subscriptionController');
 
 /* GET users listing. */
 router.get('/', userController.userList);
@@ -36,5 +37,7 @@ router.put('/:userID/notes/:noteID', noteController.notePUT);
 router.delete('/:userID/notes/:noteID', noteController.noteDELETE);
 
 router.get('/:userID/notes/categories', noteController.categoriesGET);
+
+router.post('/:userID/subscription', subscriptionController.subscriptionPOST);
 
 module.exports = router;

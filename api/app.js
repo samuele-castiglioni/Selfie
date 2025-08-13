@@ -26,11 +26,11 @@ const corsOptions = {
 }
 
 app.use(cors(corsOptions));
-
+/*
 mongoose.set('strictQuery', false);
 const mongoDB = 'mongodb://site242509:ig0Zei9X@mongo_site242509';
 
-connectDB().catch((err) => console.log(err));
+connectDB().catch((err) => console.log(err));*/
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
@@ -51,8 +51,10 @@ app.use(function(err, req, res, next) {
   res.render('error');
 });
 
+/*
 async function connectDB(){
   await mongoose.connect(mongoDB);  
-}
+}*/
+
 
 module.exports = app;

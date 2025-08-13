@@ -23,7 +23,7 @@ export default function NoteBox ({currentNoteId, category} : props) {
     }
 
     const BoxContent = ({noteId} : {noteId : number}) => {
-        return <div key={noteId} className="note-box" onClick={() => navigate(`./${noteId}`)}>
+        return <div key={noteId} className="note-box" onClick={() => navigate(`/notes/${noteId}`)}>
                 <div onClick={(e) => e.stopPropagation()}>
                     <NoteBoxModal noteId={noteId}/>
                 </div>

@@ -16,10 +16,15 @@ import Login from './Components/Home/Login.tsx';
 import UsrHome from './Components/Home/UsrHome.tsx';
 import { Dayjs } from 'dayjs';
 
+import { subscribeToPushNotifications } from './subscribeToPushNotifications.ts';
+
+
 declare global {
   interface Window {
     APIHost: AxiosInstance,
     timeMachine: Dayjs | undefined, // this global variable sets the current time used by the application, if undefined use system time
+    subscribe: () => Promise<void>;
+    broadcast: () => Promise<void>;
   }
 }
 
@@ -66,3 +71,16 @@ root.render(
 // to log results (for example: reportWebVitals(console.log))
 // or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
 reportWebVitals();
+
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("/service-worker.js", { scope : '/' })
+    .then((registration) => console.log("Service worker registered with scope: ", registration.scope))
+    .catch((error) => console.log("Service worker registration failed.", error))
+}
+
+window.subscribe = async () => await subscribeToPushNotifications();
+
+window.subscribe();
+
+
+

@@ -18,12 +18,13 @@ export default function NotesApp() {
   }
 
   const loadNotes = () => {
-    window.APIHost.get(`/users/:42/notes`)
+    window.APIHost.get(`/users/42/notes`)
       .then((response : any) => {
           const temp : Record<number, Note> = Object.fromEntries(response.data.map((data : Note) => [data.id, data]))
+            
           Object.values(temp).forEach((note) => {
-            useNoteStore.getState().addNote(note)
-            loadCategories(note.categories, note.id)
+          useNoteStore.getState().addNote(note)
+          loadCategories(note.categories, note.id)
           })
       })
       .catch((error: string | undefined) => {
@@ -31,7 +32,7 @@ export default function NotesApp() {
       })
   }
   
-  // Chiamate a API 
+  // API call
   useEffect(() => {
     loadNotes()
   }, [])
