@@ -23,3 +23,7 @@ start
 `sudo docker start mongodb`
 verify if running
 `mongosh`
+set const mongoDB to local (work in progress)
+in app.js -> comment
+run node from
+`node bin/www`

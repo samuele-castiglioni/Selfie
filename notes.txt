@@ -1,4 +1,4 @@
-0) sistema mongo da docker uni
+0) sistema mongo locale/da docker uni
 
 1) set .env to manage the local and uni network version of const mongodb
 

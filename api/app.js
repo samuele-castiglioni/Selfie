@@ -26,13 +26,22 @@ const corsOptions = {
 }
 
 app.use(cors(corsOptions));
-/*
 mongoose.set('strictQuery', false);
-// const mongoDB = 'mongodb://site242509:mongo_site242509@ig0Zei9X:27017/admin'; // uni network
-const mongoDB = 'mongodb://127.0.0.1:27017/local_database'; // this syntax is preferred to go straight to connect directly to IPv4 that is considered faster
-//mongodb://localhost:127.0.0.1/local_database'; // local // TODO delete
 
-connectDB().catch((err) => console.log(err));*/
+// TODO make a better version to choose how to connect
+//const mongoDB = 'mongodb://site242509:mongo_site242509@ig0Zei9X:27017/admin'; // uni network
+const mongoDB = 'mongodb://localhost:27017/local_database' // local
+
+async function connectDB() {
+  try {
+    await mongoose.connect(mongoDB);
+    console.log('Connected to MongoDB.'); 
+  } catch (err) {
+    console.error('Error connecting to MongoDB:', err); 
+  }
+}
+
+connectDB();
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
@@ -52,11 +61,5 @@ app.use(function(err, req, res, next) {
   res.status(err.status || 500);
   res.render('error');
 });
-
-/*
-async function connectDB(){
-  await mongoose.connect(mongoDB);  
-}*/
-
 
 module.exports = app;
