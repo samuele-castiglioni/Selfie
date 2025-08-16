@@ -28,7 +28,9 @@ const corsOptions = {
 app.use(cors(corsOptions));
 
 mongoose.set('strictQuery', false);
-const mongoDB = 'mongodb://site242509:ig0Zei9X@mongo_site242509';
+// const mongoDB = 'mongodb://site242509:mongo_site242509@ig0Zei9X:27017/admin'; // uni network
+const mongoDB = 'mongodb://127.0.0.1:27017/local_database'; // this syntax is preferred to go straight to connect directly to IPv4 that is considered faster
+//mongodb://localhost:127.0.0.1/local_database'; // local // TODO delete
 
 connectDB().catch((err) => console.log(err));
 

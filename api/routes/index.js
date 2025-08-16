@@ -6,7 +6,7 @@ const loginController = require('../controllers/loginController');
 const registerController = require('../controllers/registerController');
 
 // get home 
-router.get('/', (req, res, next) => {
+router.get('/', async (req, res, next) => {
   res.render('index', { title: 'Express' });
 });
 

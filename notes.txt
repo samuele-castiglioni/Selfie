@@ -1,11 +1,17 @@
-WIP -> login, stora user e pass e vedi se funzionano
+0) sistema mongo da docker uni
 
-1) fix ui in home, login, usrHome
+1) set .env to manage the local and uni network version of const mongodb
 
-2) sapere ad ogni momento qual e' l'id dell'utente
+2) sistema mongo da docker & locale
+
+3) login, stora user e pass e vedi se funzionano
+
+4) fix ui in home, login, usrHome
+
+5) sapere ad ogni momento qual e' l'id dell'utente
   le richieste del backend devono sempre essere autenticate e il db lo blocca se non ha accesso
   altri problemi: loading ecc. chiedi a ai
 
-3) le password sono hashate?
+6) le password sono hashate?
 
-4) Component Structure: The App.tsx file is a bit crowded with many imports and components. For a larger application, it's often better to create a separate Router.tsx or Routes.tsx file to handle all the routing logic, keeping the main App.tsx cleaner
+7) Component Structure: The App.tsx file is a bit crowded with many imports and components. For a larger application, it's often better to create a separate Router.tsx or Routes.tsx file to handle all the routing logic, keeping the main App.tsx cleaner
