@@ -9,14 +9,14 @@ import { useLocalStorage } from "../Hooks/useLocalStorage.ts";
 
 export default function NotePage() {
     const notes = useNoteStore((state) => state.notes);
-    const noteId = Number(useParams().id);
+    const noteId = Number(useParams().noteId);
     const currentNote = notes[noteId] ?? null;
 
-    if(currentNote === null) throw new Error("Missing parameter to open notePage: noteId");
+    if(currentNote === null) console.log("Missing parameter to open notePage noteId: ", noteId);
 
     const SaveOnDB = () => {
         const note : Notes  = useLocalStorage('notes').getItem()
-        window.APIHost.put(`/user/:${42}/notes/:${noteId}`, 
+        window.APIHost.put(`/users/:${42}/notes/:${noteId}`, 
           {id : notes[noteId].id,
           title : notes[noteId].title,
           creationDate : notes[noteId].creationDate,
@@ -25,6 +25,7 @@ export default function NotePage() {
           text : notes[noteId].text,
           user : notes[noteId].user}
         )
+        .then(response => console.log(response))
     }
 
     useEffect(() => {

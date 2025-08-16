@@ -3,7 +3,13 @@ import { useNoteStore } from "../../store.ts";
 
 export default function DeleteNote({noteId} : {noteId : number}) {
     const deleteNotefromDB = () =>{
-        window.APIHost.delete(`/users/:42/notes/:${noteId}`)
+        window.APIHost.delete(`/users/:${42}/notes/:${noteId}`, {
+            headers: {
+                Authorization: `Bearer`,
+            },
+            data: useNoteStore.getState().notes[noteId]
+        })
+        .then(response => console.log(response.data))
     }
 
     return <>
