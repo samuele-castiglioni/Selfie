@@ -1,4 +1,9 @@
 0) sistema mongo locale/da docker uni
+  0) slides -> Usare node sulle macchine del DISI
+  1) fix this in app.js
+    const mongoDB = 'mongodb://site242509:mongo_site242509@ig0Zei9X:27017/admin'; // uni network
+  2) set port to 8000 somewhere ??
+
 1) set .env to manage the local and uni network version of const mongodb
 2) sistema mongo da docker & locale
 3) login, stora user e pass e vedi se funzionano
