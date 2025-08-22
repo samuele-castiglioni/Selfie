@@ -29,7 +29,7 @@ app.use(cors(corsOptions));
 mongoose.set('strictQuery', false);
 
 // TODO make a better version to choose how to connect
-//const mongoDB = 'mongodb://site242509:mongo_site242509@ig0Zei9X:27017/admin'; // uni network
+//const mongoDB = 'mongodb://site242509:ig0Zei9X@mongo_site242509:27017/admin'; // uni network
 const mongoDB = 'mongodb://localhost:27017/local_database' // local
 
 async function connectDB() {

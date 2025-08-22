@@ -1,15 +1,18 @@
 0) sistema mongo locale/da docker uni
-  0) slides -> Usare node sulle macchine del DISI
-  1) fix this in app.js
-    const mongoDB = 'mongodb://site242509:mongo_site242509@ig0Zei9X:27017/admin'; // uni network
-  2) set port to 8000 somewhere ??
+  - slides -> Usare node sulle macchine del DISI -> vedi risultato su uri eva...
+  - fix this in app.js
+  -const mongoDB = 'mongodb://site242509:mongo_site242509@ig0Zei9X:27017/admin'; // uni network
+  - set port to 8000 somewhere ??
+  - da gocker fatti fare log
+  - gocker dagli path assoluti X
+  - vedi file mandati
+  - getaddrinfo ENOTFOUND -> nome mongo
 
-1) set .env to manage the local and uni network version of const mongodb
-2) sistema mongo da docker & locale
-3) login, stora user e pass e vedi se funzionano
-4) fix ui in home, login, usrHome
-5) sapere ad ogni momento qual e' l'id dell'utente
+1) login: 
+  - store user e pass??? -> registerController
+2) fix ui in home, login, usrHome
+3) sapere ad ogni momento qual e' l'id dell'utente
   le richieste del backend devono sempre essere autenticate e il db lo blocca se non ha accesso
   altri problemi: loading ecc. chiedi a ai
-6) le password sono hashate?
-7) Component Structure: The App.tsx file is a bit crowded with many imports and components. For a larger application, it's often better to create a separate Router.tsx or Routes.tsx file to handle all the routing logic, keeping the main App.tsx cleaner
+4) Component Structure: The App.tsx file is a bit crowded with many imports and components. For a larger application, it's often better to create a separate Router.tsx or Routes.tsx file to handle all the routing logic, keeping the main App.tsx cleaner
+5) set .env to manage the local and uni network version of const mongodb (like an if, not with comments
