@@ -8,7 +8,7 @@ import axios from 'axios';
 // TODO this axios promise needs to be tested but it needs persistent storage of credentials
 async function loginUser(credentials) {
   try {
-    const response = await axios.post('http://localhost:9000/login', credentials);
+    const response = await axios.post('/login', credentials);
     return response.data; // Axios automatically parses JSON response into response.data
   } catch (error) {
     // Handle login errors (e.g., display a message to the user)

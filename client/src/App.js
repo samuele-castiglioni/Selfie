@@ -1,6 +1,5 @@
 import './App.css';
 import React, { useEffect, useState } from 'react';
-import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
 import Home from './Components/Home/Home.tsx';
 import Login from './Components/Home/Login.tsx';
 import Calendar from './Calendar/CalendarApp.tsx';
