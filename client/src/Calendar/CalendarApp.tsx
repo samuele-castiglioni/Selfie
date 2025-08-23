@@ -14,7 +14,7 @@ function CalendarApp(){
   const [events, setEvents] = useState<Event[]>([])
   
   useEffect(() => {
-    window.APIHost.get<Event[]>(`/users/:${42}/events`)
+    window.APIHost.get<Event[]>(`/api/users/:${42}/events`)
     .then((res) => {
       setEvents(res.data)
     })

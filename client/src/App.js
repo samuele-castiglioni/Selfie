@@ -8,6 +8,7 @@ import useToken from './Components/Home/App/useToken.tsx';
 import PageNotFound from './Components/Home/PageNotFound.tsx';
 import styles from './Components/Styles/LinkStyle.modules.css';
 //import React, { useState } from 'react';
+import { BrowserRouter, Route, Routes, Link } from 'react-router-dom';
 // import useToken from './Components/Home/App/useToken.tsx';
 //import styles from './Components/Styles/LinkStyle.modules.css';
 import MonkeyPic from './Components/Home/images/Macaca_nigra_self-portrait_large.jpg';

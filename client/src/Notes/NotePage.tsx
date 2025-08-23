@@ -16,7 +16,7 @@ export default function NotePage() {
 
     const SaveOnDB = () => {
         const note : Notes  = useLocalStorage('notes').getItem()
-        window.APIHost.put(`/users/:${42}/notes/:${noteId}`, 
+        window.APIHost.put(`/api/users/:${42}/notes/:${noteId}`, 
           {id : notes[noteId].id,
           title : notes[noteId].title,
           creationDate : notes[noteId].creationDate,

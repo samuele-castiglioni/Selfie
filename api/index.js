@@ -25,15 +25,17 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
 const corsOptions = {
-  origin: 'http://localhost:8000',  
+  //origin: 'http://localhost:8000',  
+  origin: 'https://site242509.cs.unibo.it:8000',  
 }
 
 app.use(cors(corsOptions));
 mongoose.set('strictQuery', false);
 
 // TODO improve how to connect
-//const mongoDB = 'mongodb://site242509:ig0Zei9X@mongo_site242509:27017/admin'; // uni network
-const mongoDB = 'mongodb://localhost:27017/local_database' // local
+/*
+const mongoDB = 'mongodb://site242509:ig0Zei9X@mongo_site242509:27017/admin'; // uni network
+//const mongoDB = 'mongodb://localhost:27017/local_database' // local
 
 async function connectDB() {
   try {
@@ -45,7 +47,7 @@ async function connectDB() {
 }
 
 connectDB();
-
+*/
 app.get('/', async (req, res, next) => {
   res.sendFile(path.join(viewPath, 'index.html'));
 });
@@ -68,5 +70,7 @@ app.use(function(err, req, res, next) {
   res.status(err.status || 500);
   res.render('error');
 });
+
+app.listen(8000);
 
 module.exports = app;

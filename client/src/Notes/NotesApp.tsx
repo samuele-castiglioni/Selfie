@@ -18,7 +18,7 @@ export default function NotesApp() {
   }
 
   const loadNotes = () => {
-    window.APIHost.get(`/users/42/notes`)
+    window.APIHost.get(`/api/users/42/notes`)
       .then((response : any) => {
           const temp : Record<number, Note> = Object.fromEntries(response.data.map((data : Note) => [data.id, data]))
             
