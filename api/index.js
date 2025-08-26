@@ -2,6 +2,7 @@ const createError = require('http-errors');
 const express = require('express');
 const path = require('path');
 const cookieParser = require('cookie-parser');
+const bodyParser = require('body-parser');
 const logger = require('morgan');
 const cors = require('cors');
 const mongoose = require('mongoose');
@@ -12,6 +13,8 @@ const webpush = require('./config/webpush');
 const apiRouter = require('./routes/api');
 
 const app = express();
+
+app.use(bodyParser.json());
 
 // view engine setup
 app.use(express.static(viewPath))
@@ -26,10 +29,13 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 const corsOptions = {
   //origin: 'http://localhost:8000',  
-  origin: 'https://site242509.cs.unibo.it:8000',  
+  origin: 'https://site242509.tw.cs.unibo.it:8000',  
 }
 
 app.use(cors(corsOptions));
+
+require('dotenv').config(); //[PER IL DISI] aggiungi { path: '/webapp/.env' } dentro a config()
+
 mongoose.set('strictQuery', false);
 
 // TODO improve how to connect
@@ -48,13 +54,23 @@ async function connectDB() {
 
 connectDB();
 */
-app.get('/', async (req, res, next) => {
-  res.sendFile(path.join(viewPath, 'index.html'));
-});
 app.use('/api', apiRouter);
 
-webpush();
+//[SETUP PER SERVER DISI] !!!!!CAMBIARE PORTA DEL SERVER DA 3000 A 8000!!!!!!!!!!!!!!!
 
+global.rootDir = __dirname;
+
+app.use('/js',express.static(global.rootDir + '/public/js'));
+app.use('/css',express.static(global.rootDir + '/public/css'));
+app.use('/fonts',express.static(global.rootDir + '/public/fonts'));
+app.use('/img',express.static(global.rootDir + '/public/img'));
+
+app.get('/',async function (req,res){
+  res.sendFile(path.join(__dirname,'/public','index.html'));
+});
+
+webpush();
+/*
 // catch 404 and forward to error handler
 app.use((req, res, next) => {
   next(createError(404));
@@ -70,7 +86,7 @@ app.use(function(err, req, res, next) {
   res.status(err.status || 500);
   res.render('error');
 });
-
+*/
 app.listen(8000);
 
 module.exports = app;

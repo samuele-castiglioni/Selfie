@@ -1,58 +1,70 @@
 # SELFIE
+
 project for the Web Technologies course at Unibo 24/25
 
-api folder contains backed through express
+api folder contains backed through React express
 client folder contains frontend through React
 
-## Run
+## build client side
 
-### Run locally
-1. If the client code has been changed since last build, build the client side (see next section)
-2. In /api 
-`npm start`
-3. on your browser
-http://localhost:8000 
+1. In the /client directory, run the command `npm run build`
+2. Copy the contents of the /client/build directory into the /api/views directory (remove old contents of /api/views first)
 
-### Build client side
-1. In /client 
-`npm run build`
-2. remove contents of /api/views 
-3. Copy contents of /client/build into /api/views 
+## running locally
 
-### Send code to DISI computer
-1. `tar -czvf Progetto_TW.tar.gz Progetto_TW`
-2. `scp Progetto_TW.tar.gz your.name@computer_name.cs.unibo.it:/home/web/site242509/html`
-3. `tar -xvf Progetto_TW.tar.gz`
+1. If the client code has been changed since last build, build the client side
+2. In the /api directory, run the command `npm start`
+3. Connect to http://localhost:8000 on your browser
 
-## Mongo and dockers
+## Network
 
-### Docker.io for local mongo
-1. create docker
+## docker.io for local mongo
+
+create docker
 `sudo docker run -d -p 27017:27017 --name mongodb mongo:6.0`
-2. verify if running
+start
+`sudo docker start mongodb`
+verify if running
 `mongosh`
-3. set const mongoDB to local: in app.js -> comment //TODO fix
-4. Run node from
+set const mongoDB to local: in app.js -> comment //TODO fix
+Run node from
 `node bin/www`
 
-### Uni gocker 
-1. ssh to your uni account
+## Sending code to DISI computer
+
+Delete old code from DISI computer
 `ssh your.name@computer_name.cs.unibo.it`
-2. ssh to gocker
-`ssh gocker.cs.unibo.it`
+`cd /home/web/site242509/html`
+`ls | grep -xvF demo_prof | xargs rm -rf --` to delete everything except demo_prof
+
+If the client code has been changed since last updating DISI files, build the client side first
+In the api directory run (after deleting old server.tar.gz locally)
+`tar -czvf server.tar.gz Progetto_TW`
+`scp server.tar.gz your.name@computer_name.cs.unibo.it:/home/web/site242509/html`
+`tar -xvf Progetto_TW.tar.gz`
+
+## Running site on DISI Server
+
+ssh to your uni account
+`ssh your.name@computer_name.cs.unibo.it`
+ssh to gocker
+`ssh your.name@gocker`
+if an old version is running, stop it
+`stop site site242509`
+start site with node
+`start node-22 site242509 index.js`
+
 optional:
-- help 
+help
 `help`
-- start node (first time only)
-`start node-17 your.name index.js`
-- check if running on
-`http://site242509.tw.cs.unibo.it/`
-- connect to mongo //???
+verify
+`https://site242509.tw.cs.unibo.it/`
+connect to mongo //???
 `mongosh site...`
-- enter password
+enter password
 `ig0Zei9X`
 
 ## Authors
 - Samuele Castiglioni
-- Mauro ?
+- Mauro Vergnani
 - Antonio ?
