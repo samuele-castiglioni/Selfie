@@ -28,8 +28,8 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
 const corsOptions = {
-  //origin: 'http://localhost:8000',  
-  origin: 'https://site242509.tw.cs.unibo.it:8000',  
+  origin: 'http://localhost:8000',  
+  //origin: 'https://site242509.tw.cs.unibo.it:8000',  
 }
 
 app.use(cors(corsOptions));
@@ -54,8 +54,9 @@ async function connectDB() {
 
 connectDB();
 */
-app.use('/api', apiRouter);
+app.use('/api/', apiRouter);
 
+/*
 //[SETUP PER SERVER DISI] !!!!!CAMBIARE PORTA DEL SERVER DA 3000 A 8000!!!!!!!!!!!!!!!
 
 global.rootDir = __dirname;
@@ -64,9 +65,10 @@ app.use('/js',express.static(global.rootDir + '/public/js'));
 app.use('/css',express.static(global.rootDir + '/public/css'));
 app.use('/fonts',express.static(global.rootDir + '/public/fonts'));
 app.use('/img',express.static(global.rootDir + '/public/img'));
-
-app.get('/',async function (req,res){
-  res.sendFile(path.join(__dirname,'/public','index.html'));
+*/
+app.get('*',async function (req,res){
+  // res.sendFile(path.join(__dirname, '/views', 'index.html')); 
+  res.sendFile(path.join(__dirname, '/views', 'index.html')); 
 });
 
 webpush();

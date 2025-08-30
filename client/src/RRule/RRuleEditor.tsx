@@ -73,7 +73,9 @@ function RRuleEditor(props: RRuleEditorProps){
   const [monthWeekDays, setMonthWeekDays] = useState<number[]>([]);
   const [yearRepetitionType, setYearRepetitionType] = useState<RepetitionType | undefined>(undefined);
   const [yearDay, setYearDay] = useState<[number, number]>([1, 1]);
+  const [yearDays, setYearDays] = useState<number[]>([]);
   const [yearWeekDay, setYearWeekDay] = useState<[number, number, number]>([1, 1, 1]);
+  const [yearWeekDays, setYearWeekDays] = useState<number[]>([]);
 
 
 
@@ -107,7 +109,7 @@ const removeDay = (day: number, days: number[]) : [number[], boolean] => {
 
 // n is a number where the units represent the day of the week (Monday=1), the tens the instance number within a month (13=first wednesday),
 // and the others the month number in the year (1035=the third friday of October), 0 if not relevant
-const getMonthWeekDayData = (n: number) : [number, number, number]=> {
+const getMonthWeekDayData = (n: number) : [number, number, number] => {
   var month = n / 100;
   if (month < 0) month = 0;
   else if (month > 12) month = 12;
@@ -156,7 +158,13 @@ const getMonthWeekDayCode = (month: number, week: number, day: number) : number 
   if (month >= 0 && month <= 12 && week >= 0 && week <=5 && day >= 0 && day <= 7) return (month*100+week*10+day);
   return 0;
 }
+/*
+const getYearDayData = (code: number) : [number, number] => {
+  const month = code / 100;
+  const day = code % 100;
 
+}
+*/
   return (
     <Box> 
       <FormControl>
@@ -200,7 +208,30 @@ const getMonthWeekDayCode = (month: number, week: number, day: number) : number 
               if (e.target.checked) setYearRepetitionType(RepetitionType.DAYS);
             }}/>} label='On the given days of the year' />
             {yearRepetitionType === RepetitionType.DAYS ? (<>
-
+              <Box>
+                <List>
+                  {yearDays.map((code, i) => {
+                    return (<ListItem disablePadding>
+                      <ListItemText primary={code}/>
+                      <ListItemButton onClick={() => {
+                        const [days, modified] = removeDay(code, monthDays);
+                        if (modified) setMonthDays(days);
+                      }}>
+                        <ListItemIcon>
+                          <HighlightOffIcon/>
+                        </ListItemIcon>
+                      </ListItemButton>
+                    </ListItem>);
+                  })}
+                </List>
+                <Button variant='contained' onClick={() => {
+                  const code = getMonthWeekDayCode(yearDay[0], 0, yearDay[1]);
+                  const [days, mod] = addDay(code, yearDays);
+                  if (mod) setYearDays(days);
+                }}>
+                  Add
+                </Button>
+              </Box>
             </>) : null};
             <FormControlLabel control={<Radio onChange={(e) => {
               if (e.target.checked) setYearRepetitionType(RepetitionType.WEEKDAYS);
@@ -247,13 +278,14 @@ const getMonthWeekDayCode = (month: number, week: number, day: number) : number 
                 <MenuItem value={12}>December</MenuItem>
               </Select>
               <Button variant='contained' onClick={() => {
-                const instances = monthWeekDay[0] === 0 ? [1, 2, 3, 4, 5] : 
-                                  monthWeekDay[0] !== undefined ? [monthWeekDay[0]] :
+                const instances = yearWeekDay[1] === 0 ? [1, 2, 3, 4, 5] : 
+                                  yearWeekDay[1] !== undefined ? [yearWeekDay[1]] :
                                   [];
-                if (monthWeekDay[1] !== undefined) {
+                if (yearWeekDay[1] !== undefined) {
                   instances.forEach((val, i, arr) => {
-                    const code = getMonthWeekDayCode(0, val, monthWeekDay[1]);
-                    const [days, mod] = addDay(code, monthWeekDays);
+                    const code = getMonthWeekDayCode(yearWeekDay[0], val, yearWeekDay[2]);
+                    const [days, mod] = addDay(code, yearWeekDays);
+                    if (mod) setYearWeekDays(days);
                   })
                 }
               }}>
@@ -265,10 +297,10 @@ const getMonthWeekDayCode = (month: number, week: number, day: number) : number 
                 const [month, week, day] = getMonthWeekDayData(code);
                 const [monthString, weekString, dayString] = getMonthWeekDayStrings(month, week, day);
                 return (<ListItem disablePadding>
-                  <ListItemText primary={`On the ${weekString} ${dayString}`}/>
+                  <ListItemText primary={`On the ${weekString} ${dayString} of ${monthString}`}/>
                   <ListItemButton onClick={() => {
-                    const [codes, modified] = removeDay(code, monthWeekDays);
-                    if (modified) setMonthWeekDays(codes);
+                    const [codes, modified] = removeDay(code, yearWeekDays);
+                    if (modified) setYearWeekDays(codes);
                   }}>
                     <ListItemIcon>
                       <HighlightOffIcon/>
