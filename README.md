@@ -20,14 +20,15 @@ client folder contains frontend through React
 
 ## docker.io for local mongo
 
-create docker
+1. create docker
 `sudo docker run -d -p 27017:27017 --name mongodb mongo:6.0`
-start
+2. start
 `sudo docker start mongodb`
-verify if running
+3. verify if running
 `mongosh`
-set const mongoDB to local: in app.js -> comment //TODO fix
-Run node from
+4. set const mongoDB to local 
+in app.js -> comment //TODO fix
+5. Run node from
 `node bin/www`
 
 ## Sending code to DISI computer
