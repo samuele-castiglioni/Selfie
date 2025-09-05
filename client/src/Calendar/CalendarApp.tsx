@@ -6,6 +6,8 @@ import rrulePlugin from '@fullcalendar/rrule';
 import ical from 'ical';
 import { datetime, RRule, RRuleSet, rrulestr } from 'rrule';
 
+import RRuleEditor, {RRuleEditorProps} from '../RRule/RRuleEditor';
+
 import { CalendarEvent, EventProps } from './EventEditor';
 
 
