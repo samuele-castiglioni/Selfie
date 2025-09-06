@@ -1,4 +1,6 @@
-const User = require('../models/user');
+// for credential Registration
+
+const User = require('../models/user'); // script for storing on mongo
 const bcrypt = require('bcrypt');
 
 exports.registerUser = async (req, res, next) => {

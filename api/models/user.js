@@ -1,3 +1,5 @@
+// script for storing credentials on mongo
+
 const mongoose = require('mongoose');
 const Schema = mongoose.Schema;
 

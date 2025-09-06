@@ -38,22 +38,6 @@ require('dotenv').config(); //[PER IL DISI] aggiungi { path: '/webapp/.env' } de
 
 mongoose.set('strictQuery', false);
 
-// TODO improve how to connect
-/*
-const mongoDB = 'mongodb://site242509:ig0Zei9X@mongo_site242509:27017/admin'; // uni network
-//const mongoDB = 'mongodb://localhost:27017/local_database' // local
-
-async function connectDB() {
-  try {
-    await mongoose.connect(mongoDB);
-    console.log('Connected to MongoDB.'); 
-  } catch (err) {
-    console.error('Error connecting to MongoDB:', err); 
-  }
-}
-
-connectDB();
-*/
 app.use('/api/', apiRouter);
 
 /*
