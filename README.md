@@ -9,7 +9,7 @@ client folder contains frontend through React
 ### Build client 
 1. In client 
 `npm run build`
-2. `rm api/views/*`
+2. `rm -rf api/views/*`
 3. `cp -r client/build/* api/views/`
 
 ### Run project locally

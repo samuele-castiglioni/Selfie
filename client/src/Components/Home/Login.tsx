@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
 import axios from 'axios'; 
+import registration from './Registration.tsx'; 
 
 // TODO should add the register form?
 
@@ -59,7 +60,13 @@ export default function Login({ setToken })
         </div>
       </form>
 
+      {/* TODO testing, remove after implementation is over */}
       <Link to="/home">Go to User Home</Link>
+
+      <br />
+      <br />
+
+      <Link to="/registration">Create a new account</Link>
 
     </div>
   )

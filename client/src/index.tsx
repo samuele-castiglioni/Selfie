@@ -13,6 +13,7 @@ import CalendarApp from './Calendar/CalendarApp.tsx';
 import TimeMachineApp from './Calendar/TimeMachineApp.tsx';
 
 import Login from './Components/Home/Login.tsx';
+import Registration from './Components/Home/Registration.tsx';
 import UsrHome from './Components/Home/UsrHome.tsx';
 import { Dayjs } from 'dayjs';
 
@@ -46,6 +47,10 @@ const router = createBrowserRouter([{
 },{
   path : '/home',
   element : <UsrHome/>,
+  errorElement : <> internal_error </>,
+},{
+  path : '/registration',
+  element : <Registration/>,
   errorElement : <> internal_error </>,
 },{
   path : '/notes',

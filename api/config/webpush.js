@@ -5,7 +5,7 @@ const PRIVATE_VAPID_KEY = '69YrxxhmWP1dweEbLgc9iotg4M0PSJm0JyUh48rC80E';
 
 module.exports = () => {
     webpush.setVapidDetails(
-        'mailto:your-email@example.com',
+        'mailto:your-email@example.com', // TODO: using this????
         PUBLIC_VAPID_KEY,
         PRIVATE_VAPID_KEY
     )

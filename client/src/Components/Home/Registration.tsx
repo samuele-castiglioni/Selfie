@@ -1,0 +1,97 @@
+import React, { useState } from 'react';
+import PropTypes from 'prop-types';
+import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
+import axios from 'axios'; 
+
+async function registerUser(credentials) 
+{
+  try 
+  {
+    const response = await axios.post('/register', credentials);
+    return response.data;
+  } 
+  catch (error) 
+  {
+    console.error('Registration failed:', error);
+    throw error;
+  }
+}
+
+export default function Registration({ onRegistrationSuccess })
+{
+  const [regUsername, setRegUsername] = useState('');
+  const [regPassword, setRegPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState(''); 
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (regPassword !== confirmPassword) 
+    {
+      alert("Passwords do not match. Please try again.");
+      return; 
+    }
+
+    try 
+    {
+      await registerUser({
+        username: regUsername,
+        password: regPassword
+      });
+      alert('Registration successful! You can now log in.');
+      if (onRegistrationSuccess)
+        onRegistrationSuccess();
+    } 
+    catch (error) 
+    {
+      alert('Registration failed. Username may already exist.');
+    }
+};
+
+  return (
+    <div className="login-wrapper">
+
+      <h1>Registration</h1>
+      <form onSubmit={handleSubmit}>
+        <label>
+          <p>Username</p>
+          <input 
+            type="text" 
+            value={regUsername}
+            onChange={e => setRegUsername(e.target.value)}
+          />
+        </label>
+        <label>
+          <p>Password</p>
+          <input 
+            type="password" 
+            value={regPassword}
+            onChange={e => setRegPassword(e.target.value)}/>
+        </label>
+        <label>
+          <p>Confirm Password</p>
+            <input 
+              type="password" 
+              value={confirmPassword}
+              onChange={e => setConfirmPassword(e.target.value)} 
+            />
+        </label>
+        <div>
+          <button type="submit">Submit</button>
+        </div>
+      </form>
+
+      <Link to="/home">Go to User Home</Link>
+
+      <br />
+      <br />
+
+      <Link to="/registration">go to login</Link>
+
+    </div>
+  )
+}
+
+Registration.propTypes = {
+  onRegistrationSuccess:PropTypes.func,
+};
