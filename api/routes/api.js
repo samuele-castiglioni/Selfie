@@ -1,12 +1,18 @@
 const express = require('express');
 const usersRouter = require('./users');
 const router = express.Router();
+const loginController = require('../controllers/loginController');
+const registerController = require('../controllers/registerController');
 
 router.use('/users', usersRouter);
 
-//TODO: move to dedicated router and use it here
-// router.post('/login', loginController.loginUse); // for login
+// TODO
+// router.post for login
 
-// router.post('/register', registerController.registerUser); // for registration
+router.post('/registration', registerController.registerUser); 
+
+router.get('/', (req, res) => {
+  res.send('API endpoint reached!');
+});
 
 module.exports = router;

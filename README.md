@@ -1,21 +1,21 @@
 # SELFIE
 project for the Web Technologies course at Unibo 24/25
 
-api folder contains backed through express
-client folder contains frontend through React
+api/ contains backed through express
+client/ contains frontend through React
 
 ## Local
 
 ### Build client 
-1. In client 
+1. In client/ 
 `npm run build`
 2. `rm -rf api/views/*`
 3. `cp -r client/build/* api/views/`
 
 ### Run project locally
 1. build the client if it has been changed
-2. In api 
-`npm start`
+2. In api/ 
+`node index.js`
 3. on your browser
 `http://localhost:8000` 
 
@@ -40,8 +40,8 @@ in app.js -> comment //TODO fix
 4. delete everything (except /demo_prof)
 `ls | grep -xvF demo_prof | xargs rm -rf --` 
 5. build the client (if it has been changed)
-6. delete server.tar.gz locally
-7. in /api
+6. delete server.tar.gz on local
+7. in api/
 8. `tar -czvf server.tar.gz Progetto_TW`
 9. `scp server.tar.gz your.name@computer_name.cs.unibo.it:/home/web/site242509/html`
 10. `tar -xvf Progetto_TW.tar.gz`
@@ -51,7 +51,7 @@ in app.js -> comment //TODO fix
 `ssh your.name@computer_name.cs.unibo.it`
 2. ssh to gocker
 `ssh your.name@gocker`
-3. if an old version is running, stop it
+3. if an old version is running, stop it with
 `stop site site242509`
 4. start site with node
 `start node-22 site242509 index.js`

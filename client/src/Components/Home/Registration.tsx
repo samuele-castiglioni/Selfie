@@ -7,7 +7,7 @@ async function registerUser(credentials)
 {
   try 
   {
-    const response = await axios.post('/register', credentials);
+    const response = await axios.post('/registration', credentials);
     return response.data;
   } 
   catch (error) 
@@ -44,9 +44,21 @@ export default function Registration({ onRegistrationSuccess })
     } 
     catch (error) 
     {
-      alert('Registration failed. Username may already exist.');
+      if (error.response && error.response.data && error.response.data.message) 
+      {
+        if (error.response.data.message === 'Username already taken.') 
+          alert('Registration failed. Username may already exist.');
+        else if (error.response.data.message === 'Username and password are required.') 
+          alert('Registration failed. Username and password are required.');
+        else
+          alert(`Registration failed: ${error.response.data.message}`);
+      } 
+      else if (error.request) 
+        alert('Registration failed. Server did not respond.');
+      else 
+        alert('Registration failed. An unexpected error occurred.');
     }
-};
+  }
 
   return (
     <div className="login-wrapper">
@@ -90,7 +102,7 @@ export default function Registration({ onRegistrationSuccess })
 
     </div>
   )
-}
+};
 
 Registration.propTypes = {
   onRegistrationSuccess:PropTypes.func,

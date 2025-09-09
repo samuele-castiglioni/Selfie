@@ -20,6 +20,7 @@ function App() {
     }
     return <button onClick={askPermission}> notification </button>
   }
+
   // TODO home for logged in should be another url -> automatically move there
 //  const { token, setToken } = useToken();
 
