@@ -1,1 +1,6 @@
 /notes.md
+/.DS_Store  
+/.gitattributes  
+/client/node_modules
+
+# /api, /client have their own .gitignore
