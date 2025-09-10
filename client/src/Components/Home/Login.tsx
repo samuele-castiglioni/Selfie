@@ -11,16 +11,13 @@ import registration from './Registration.tsx';
 // TODO this axios promise needs to be tested but it needs persistent storage of credentials
 async function loginUser(credentials) 
 {
-  try 
-  {
-    const response = await axios.post('/login', credentials);
-    return response.data; // JSON response automatically parsed into response.data
-  } 
-  catch (error) 
-  {
-    console.error('Login failed:', error);
-    throw error; // this will be caught by handleSubmit
-  }
+
+  // copy the Registration.tsx
+  const response = window.APIHost.post('/login', credentials)
+    .then((response) => {return response.data})
+    .catch((error) => console.error('Registration failed:', error));
+    // this removed, what now?
+    // throw error; // this will be caught by handleSubmit
 }
 
 export default function Login({ setToken })

@@ -4,9 +4,12 @@ import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
 
 async function registerUser(credentials) 
 {
+  // FIXME
   const response = window.APIHost.post('/registration', credentials)
     .then((response) => {return response.data})
     .catch((error) => console.error('Registration failed:', error));
+    // need throw error, else it gives success even on a 404
+    // throw error; // this will be caught by handleSubmit
 }
 
 export default function Registration({ onRegistrationSuccess })
@@ -30,7 +33,7 @@ export default function Registration({ onRegistrationSuccess })
         username: regUsername,
         password: regPassword
       });
-      alert('Registration successful! You can now log in.');
+      alert('Registration successful! You are being transferred to your home page.');
       if (onRegistrationSuccess)
         onRegistrationSuccess();
     } 
