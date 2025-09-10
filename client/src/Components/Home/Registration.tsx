@@ -1,20 +1,12 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
-import axios from 'axios'; 
 
 async function registerUser(credentials) 
 {
-  try 
-  {
-    const response = await axios.post('/registration', credentials);
-    return response.data;
-  } 
-  catch (error) 
-  {
-    console.error('Registration failed:', error);
-    throw error;
-  }
+  const response = window.APIHost.post('/registration', credentials)
+    .then((response) => {return response.data})
+    .catch((error) => console.error('Registration failed:', error));
 }
 
 export default function Registration({ onRegistrationSuccess })

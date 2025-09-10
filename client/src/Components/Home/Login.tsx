@@ -4,6 +4,8 @@ import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
 import axios from 'axios'; 
 import registration from './Registration.tsx'; 
 
+// TODO no axios
+
 // TODO should add the register form?
 
 // TODO this axios promise needs to be tested but it needs persistent storage of credentials
