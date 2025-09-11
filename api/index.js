@@ -6,6 +6,7 @@ const bodyParser = require('body-parser');
 const logger = require('morgan');
 const cors = require('cors');
 const mongoose = require('mongoose');
+const db = require('./config/dbConfig');
 
 const viewPath = path.join(__dirname,'/views/');
 
@@ -73,6 +74,16 @@ app.use(function(err, req, res, next) {
   res.render('error');
 });
 */
-app.listen(8000);
+
+async function startServer() 
+{
+  // connect to mongo
+  await db.connectDB();
+
+  const PORT = process.env.PORT || 8000;
+  app.listen(PORT);
+}
+
+startServer();
 
 module.exports = app;
