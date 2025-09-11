@@ -12,13 +12,6 @@ client/ contains frontend through React
 2. `rm -rf api/views/*`
 3. `cp -r client/build/* api/views/`
 
-### Run project locally
-1. build the client if it has been changed
-2. In api/ 
-`node index.js`
-3. on your browser
-`http://localhost:8000` 
-
 ### docker.io for local mongo
 1. create docker
 `sudo docker run -d -p 27017:27017 --name mongodb mongo:6.0`
@@ -27,9 +20,15 @@ client/ contains frontend through React
 3. verify if running
 `mongosh`
 4. set const mongoDB to local 
-in app.js -> comment //TODO fix
-5. Run node from
-`node bin/www`
+in app.js -> comment //TODO improve
+
+### Run project locally
+1. build the client if it has been changed
+2. In api/ 
+`node index.js`
+3. launch mongodb
+4. on your browser
+`http://localhost:8000` 
 
 ## Network
 
