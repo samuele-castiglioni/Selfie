@@ -5,11 +5,13 @@ import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
 async function registerUser(credentials) 
 {
   // FIXME
-  const response = window.APIHost.post('/registration', credentials)
+  // IMPORTANT!! /api before any backend connection
+  const response = window.APIHost.post('/api/registration', credentials)
     .then((response) => {return response.data})
-    .catch((error) => console.error('Registration failed:', error));
-    // need throw error, else it gives success even on a 404
-    // throw error; // this will be caught by handleSubmit
+    .catch((error) => { 
+      console.error('Registration failed:', error); 
+      throw error; // this will be caught by handleSubmit
+    });
 }
 
 export default function Registration({ onRegistrationSuccess })
@@ -55,6 +57,10 @@ export default function Registration({ onRegistrationSuccess })
     }
   }
 
+  // TODO add MUI
+  // include ...
+  // div -> Box
+  // telegram -> guide
   return (
     <div className="login-wrapper">
 
