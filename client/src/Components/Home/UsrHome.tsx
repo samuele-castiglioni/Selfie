@@ -1,5 +1,6 @@
 import React, { memo } from 'react';
-//import styles from './Header.module.css';
+import { BrowserRouter, Route, Routes, Link } from 'react-router-dom';
+import styles from './Header.module.css';
 import MonkeyPic from './images/Macaca_nigra_self-portrait_large.jpg';
 
 const UsrHome: React.FC = () => {
@@ -7,8 +8,14 @@ const UsrHome: React.FC = () => {
     <div>
 
     <header role="banner">
-      <h1>User Home</h1>
+      <h1>Welcome</h1>
     </header>
+
+      <nav>
+        <Link to="/notes" className="home-button">
+          Go to notes
+        </Link>
+      </nav>
 
     </div>
   );

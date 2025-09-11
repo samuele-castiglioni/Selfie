@@ -4,14 +4,18 @@ import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
 
 async function registerUser(credentials) 
 {
-  // FIXME
   // IMPORTANT!! /api before any backend connection
-  const response = window.APIHost.post('/api/registration', credentials)
-    .then((response) => {return response.data})
-    .catch((error) => { 
-      console.error('Registration failed:', error); 
-      throw error; // this will be caught by handleSubmit
-    });
+  const response = window.APIHost.post('/api/registration', credentials);
+    if (response.data && response.data.message) 
+    {
+      if (response.data.message === 'Username already taken.' ||
+        response.data.message === 'Username and password are required.') 
+      {
+        throw new Error(response.data.message);
+      }
+    }
+
+  return response.data;
 }
 
 export default function Registration({ onRegistrationSuccess })

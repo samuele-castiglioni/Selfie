@@ -1,4 +1,4 @@
-// TODO change path
+// TODO change path -> absolute path were the .env is stored
 require('dotenv').config({ path: '/home/samuele/Documents/projs/repos/github_repo/projTW/Progetto_TW/.env' })
 
 const mongoose = require('mongoose');
