@@ -6,9 +6,7 @@ const registerController = require('../controllers/registerController');
 
 router.use('/users', usersRouter);
 
-// TODO
-// router.post for login
-
+router.post('/login', loginController.loginUser); 
 router.post('/registration', registerController.registerUser); 
 
 router.get('/', (req, res) => {

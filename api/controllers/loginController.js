@@ -2,7 +2,8 @@ const User = require('../models/user');
 const bcrypt = require('bcrypt');       // For password comparison
 const jwt = require('jsonwebtoken');    // For generating JWTs
 
-exports.loginUse = async (req, res, next) => {
+exports.loginUser = async (req, res, next) => {
+  console.log('in func');
   const { username, password } = req.body;
 
   if (!username || !password) {

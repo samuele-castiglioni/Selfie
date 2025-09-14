@@ -78,8 +78,6 @@ app.use(function(err, req, res, next) {
 async function startServer() 
 {
   // connect to mongo
-  console.log(process.env.MONGODB_URI)
-  console.log(process.env.mongoDB)
   await db.connectDB();
 
   const PORT = process.env.PORT || 8000;

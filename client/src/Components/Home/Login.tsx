@@ -4,17 +4,15 @@ import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
 import axios from 'axios'; 
 import registration from './Registration.tsx'; 
 
-// TODO no axios
-// TODO user immidiatly moved to usrHome after login
+// TODO user immediately moved to usrHome after login
 
 async function loginUser(credentials) 
 {
 
-  // copy the Registration.tsx
   const response = window.APIHost.post('/api/login', credentials)
     .then((response) => {return response.data})
     .catch((error) => 
-       console.error('Registration failed:', error));
+       console.error('Login failed:', error));
        throw error; // this will be caught by handleSubmit
 }
 
