@@ -5,19 +5,17 @@ import axios from 'axios';
 import registration from './Registration.tsx'; 
 
 // TODO no axios
+// TODO user immidiatly moved to usrHome after login
 
-// TODO should add the register form?
-
-// TODO this axios promise needs to be tested but it needs persistent storage of credentials
 async function loginUser(credentials) 
 {
 
   // copy the Registration.tsx
-  const response = window.APIHost.post('/login', credentials)
+  const response = window.APIHost.post('/api/login', credentials)
     .then((response) => {return response.data})
-    .catch((error) => console.error('Registration failed:', error));
-    // this removed, what now?
-    // throw error; // this will be caught by handleSubmit
+    .catch((error) => 
+       console.error('Registration failed:', error));
+       throw error; // this will be caught by handleSubmit
 }
 
 export default function Login({ setToken })
