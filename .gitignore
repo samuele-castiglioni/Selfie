@@ -1,6 +1,10 @@
+# root
 /notes.md
 /.DS_Store  
 /.gitattributes  
-/client/node_modules
 
-# /api, /client have their own .gitignore
+# api
+/api/views
+/api/node_modules
+
+# /client has its own .gitignore
