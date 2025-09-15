@@ -6,6 +6,11 @@ const bodyParser = require('body-parser');
 const logger = require('morgan');
 const cors = require('cors');
 const mongoose = require('mongoose');
+
+// Sam's local
+require('dotenv').config({ path: '/home/samuele/Projects/Progetto_TW/.env' })
+
+//require('dotenv').config(); //[PER IL DISI] aggiungi { path: '/webapp/.env' } dentro a config()
 const db = require('./config/dbConfig');
 
 const viewPath = path.join(__dirname,'/views/');
@@ -34,8 +39,6 @@ const corsOptions = {
 }
 
 app.use(cors(corsOptions));
-
-require('dotenv').config(); //[PER IL DISI] aggiungi { path: '/webapp/.env' } dentro a config()
 
 mongoose.set('strictQuery', false);
 

@@ -3,7 +3,6 @@ const bcrypt = require('bcrypt');       // For password comparison
 const jwt = require('jsonwebtoken');    // For generating JWTs
 
 exports.loginUser = async (req, res, next) => {
-  console.log('in func');
   const { username, password } = req.body;
 
   if (!username || !password) {

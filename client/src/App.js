@@ -22,7 +22,7 @@ function App() {
   }
 
   // TODO home for logged in should be another url -> automatically move there
-//  const { token, setToken } = useToken();
+  const { token, setToken } = useToken();
 
   // TODO implement this
 //  if (token) 
