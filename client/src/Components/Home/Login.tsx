@@ -31,21 +31,11 @@ export default function Login()
       const token = await loginUser({
         username,
         password
-      // username and password correct
       });
-      console.log('username = ', username);
-      console.log('password = ', password);
-      console.log('token = ', token);
-
-      // token not set, catch block executed next
-      // this setToken is not the one imported!! how to solve?
       setToken(token); 
-      console.log('after setToken');
     } 
     catch (error) {
-      //      TODO delete console.log and reinstate alert
-      console.log('setToken failed, entered catch');
-//      alert('Login failed. Please check your credentials.');
+      alert('Login failed. Please check your credentials.');
     }
   }
 

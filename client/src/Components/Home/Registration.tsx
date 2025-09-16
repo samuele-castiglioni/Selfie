@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
 
+// TODO mv to usrHome and set token
+
 async function registerUser(credentials) 
 {
   // IMPORTANT!! /api before any backend connection
-  const response = window.APIHost.post('/api/registration', credentials);
+  const response = await window.APIHost.post('/api/registration', credentials);
     if (response.data && response.data.message) 
     {
       if (response.data.message === 'Username already taken.' ||
@@ -33,8 +35,7 @@ export default function Registration({ onRegistrationSuccess })
       return; 
     }
 
-    try 
-    {
+    try {
       await registerUser({
         username: regUsername,
         password: regPassword
@@ -43,8 +44,7 @@ export default function Registration({ onRegistrationSuccess })
       if (onRegistrationSuccess)
         onRegistrationSuccess();
     } 
-    catch (error) 
-    {
+    catch (error) {
       if (error.response && error.response.data && error.response.data.message) 
       {
         if (error.response.data.message === 'Username already taken.') 
@@ -62,9 +62,9 @@ export default function Registration({ onRegistrationSuccess })
   }
 
   // TODO add MUI
-  // include ...
-  // div -> Box
-  // telegram -> guide
+    // include ...
+    // div -> Box
+    // telegram -> guide
   return (
     <div className="login-wrapper">
 
