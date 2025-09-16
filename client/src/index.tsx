@@ -1,8 +1,9 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
-import App from './App.js';
 import reportWebVitals from './reportWebVitals.js';
+import { AuthProvider } from './Components/Home/App/AuthContext.tsx'; 
+import App from './App'; 
 
 import NotePage from './Notes/NotePage.tsx';
 import { createBrowserRouter, RouterProvider } from 'react-router'; 
@@ -69,7 +70,9 @@ const router = createBrowserRouter([{
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <RouterProvider router={router}/>
+    <AuthProvider> 
+      <RouterProvider router={router}/>
+    </AuthProvider> 
   </React.StrictMode>
 );
 
