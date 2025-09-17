@@ -45,25 +45,30 @@ in app.js -> comment //TODO improve
 9. `scp server.tar.gz your.name@computer_name.cs.unibo.it:/home/web/site242509/html`
 10. `tar -xvf Progetto_TW.tar.gz`
 
+### Connect to mongo on DISI server
+1. connect to a university computer
+2. connect to gocker
+`ssh samuele.castiglioni@gocker`
+3. connect to mongo 
+`mongosh site242509`
+4. enter password
+`ig0Zei9X`
+
+optional:
+- help for gocker
+`help`
+`help [command]`
+- verify if running
+`https://site242509.tw.cs.unibo.it/`
+
 ### Run site on DISI Server
 1. ssh to your uni account
 `ssh your.name@computer_name.cs.unibo.it`
-2. ssh to gocker
-`ssh your.name@gocker`
+2. connect to mongo on disi server
 3. if an old version is running, stop it with
 `stop site site242509`
 4. start site with node
 `start node-22 site242509 index.js`
-
-optional:
-- help
-`help`
-- verify
-`https://site242509.tw.cs.unibo.it/`
-- connect to mongo //???
-`mongosh site...`
-- enter password
-`ig0Zei9X`
 
 ## Authors
 - Samuele Castiglioni
