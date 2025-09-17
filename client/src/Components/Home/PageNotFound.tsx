@@ -1,7 +1,5 @@
-// components/PageNotFound.tsx
-
 import React, { memo } from 'react';
-//import styles from './Header.module.css';
+import styles from './Header.module.css';
 
 const PageNotFound: React.FC = () => {
   return (

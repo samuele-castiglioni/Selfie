@@ -7,9 +7,13 @@ const logger = require('morgan');
 const cors = require('cors');
 const mongoose = require('mongoose');
 
+// TODO
+// delete alternative at deployment
 // Sam's local
 require('dotenv').config({ path: '/home/samuele/Projects/Progetto_TW/.env' })
 
+// TODO
+// delete alternative at deployment
 //require('dotenv').config(); //[PER IL DISI] aggiungi { path: '/webapp/.env' } dentro a config()
 const db = require('./config/dbConfig');
 
@@ -25,6 +29,8 @@ app.use(bodyParser.json());
 // view engine setup
 app.use(express.static(viewPath))
 app.set('views', viewPath);
+// TODO
+// delete?
 //app.set('view engine', 'jade');
 
 app.use(logger('dev'));
@@ -34,6 +40,8 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
 const corsOptions = {
+// TODO
+// delete alternative at deployment
   origin: 'http://localhost:8000',  
   //origin: 'https://site242509.tw.cs.unibo.it:8000',  
 }
@@ -44,6 +52,8 @@ mongoose.set('strictQuery', false);
 
 app.use('/api/', apiRouter);
 
+// TODO
+// delete
 /*
 //[SETUP PER SERVER DISI] !!!!!CAMBIARE PORTA DEL SERVER DA 3000 A 8000!!!!!!!!!!!!!!!
 
@@ -55,11 +65,13 @@ app.use('/fonts',express.static(global.rootDir + '/public/fonts'));
 app.use('/img',express.static(global.rootDir + '/public/img'));
 */
 app.get('*',async function (req,res){
-  // res.sendFile(path.join(__dirname, '/views', 'index.html')); 
   res.sendFile(path.join(__dirname, '/views', 'index.html')); 
 });
 
 webpush();
+
+// TODO
+// delete
 /*
 // catch 404 and forward to error handler
 app.use((req, res, next) => {

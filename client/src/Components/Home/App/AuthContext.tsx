@@ -17,8 +17,6 @@ export const AuthProvider = ({ children }) => {
     setTokenState(userToken.token);
   };
 
-  // The value provided to consumers will be an object containing
-  // the token and the function to update it.
   const contextValue = {
     token,
     setToken: saveToken, // Expose the saveToken function as setToken
@@ -31,7 +29,7 @@ export const AuthProvider = ({ children }) => {
   );
 };
 
-// Custom hook to easily consume the AuthContext
+// Custom hook to consume the AuthContext
 export const useAuth = () => {
   const context = useContext(AuthContext);
   if (!context) {

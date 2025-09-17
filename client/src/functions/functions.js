@@ -1,5 +1,8 @@
 import React, { useState } from "react";
 
+// TODO
+// anyone using this???
+// delete
 export function GetEventData() {
 //  alert(EventName + StartingTime + FinishTime);
 }

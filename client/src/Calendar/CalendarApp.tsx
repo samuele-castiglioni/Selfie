@@ -12,7 +12,6 @@ import { CalendarEvent, EventProps } from './EventEditor';
 
 
 function CalendarApp(){
-  // 
   const [events, setEvents] = useState<Event[]>([])
   
   useEffect(() => {

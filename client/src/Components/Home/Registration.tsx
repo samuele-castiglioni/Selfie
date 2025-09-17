@@ -4,10 +4,9 @@ import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from './App/AuthContext.tsx';
 
-// TODO mv to usrHome and set token
-
 async function registerUser(credentials) 
 {
+  // TODO delete
   // IMPORTANT!! /api before any backend connection
   const response = await window.APIHost.post('/api/registration', credentials);
     if (response.data && response.data.message) 
@@ -42,8 +41,6 @@ export default function Registration()
     }
 
     try {
-      // FIXME
-      // token is message: user registered successfully
       const token = await registerUser({
         username: regUsername,
         password: regPassword
@@ -106,11 +103,6 @@ export default function Registration()
           <button type="submit">Submit</button>
         </div>
       </form>
-
-      <Link to="/home">Go to User Home</Link>
-
-      <br />
-      <br />
 
       <Link to="/registration">go to login</Link>
 

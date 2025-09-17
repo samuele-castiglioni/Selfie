@@ -25,7 +25,8 @@ function App()
     return <button onClick={askPermission}> notification </button>
   }
 
-  // TODO home for logged in should be another url -> automatically move there
+  // TODO 
+  // when accessing when already logged, automatically redirected to /home
 
   // if logged-in, move to usrHome
 //    useEffect(() => {

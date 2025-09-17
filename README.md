@@ -19,8 +19,7 @@ client/ contains frontend through React
 `sudo docker start mongodb`
 3. verify if running
 `mongosh`
-4. set const mongoDB to local 
-in app.js -> comment //TODO improve
+4. in app.js, set const mongoDB to local 
 
 ### Run project locally
 1. build the client if it has been changed

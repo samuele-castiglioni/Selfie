@@ -32,6 +32,8 @@ declare global {
 
 window.APIHost = axios.create({
   baseURL: 'http://localhost:8000',
+  // TODO
+  // delete alternative at deployment
   //baseURL: 'https://site242509.tw.cs.unibo.it:8000',
 });
 
@@ -76,6 +78,8 @@ root.render(
   </React.StrictMode>
 );
 
+// TODO
+// delete?
 // If you want toDate() start measuring performance in your app, pass a function
 // to log results (for example: reportWebVitals(console.log))
 // or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
@@ -90,6 +94,3 @@ if("serviceWorker" in navigator){
 window.subscribe = async () => await subscribeToPushNotifications();
 
 window.subscribe();
-
-
-

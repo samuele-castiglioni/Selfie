@@ -5,8 +5,6 @@ import { useNavigate } from 'react-router-dom';
 import registration from './Registration.tsx'; 
 import { useAuth } from './App/AuthContext.tsx';
 
-// TODO user immediately moved to usrHome after login
-
 async function loginUser(credentials) 
 {
   try {
@@ -42,8 +40,6 @@ export default function Login()
     }
   }
 
-  // TODO implement logout
-
   return (
       <div className="login-wrapper">
 
@@ -66,9 +62,6 @@ export default function Login()
             <button type="submit">Submit</button>
           </div>
         </form>
-
-        {/* TODO testing, remove after implementation is over */}
-        <Link to="/home">Go to User Home</Link>
 
         <br />
         <br />
