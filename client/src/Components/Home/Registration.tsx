@@ -1,6 +1,9 @@
+// TODO check if working
+
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
+import { useAuth } from './App/AuthContext.tsx';
 
 // TODO mv to usrHome and set token
 
@@ -17,11 +20,14 @@ async function registerUser(credentials)
       }
     }
 
+  console.log('response data = ', response.data);
   return response.data;
 }
 
-export default function Registration({ onRegistrationSuccess })
+export default function Registration()
 {
+  const { setToken, token } = useAuth();
+
   const [regUsername, setRegUsername] = useState('');
   const [regPassword, setRegPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState(''); 
@@ -36,13 +42,15 @@ export default function Registration({ onRegistrationSuccess })
     }
 
     try {
-      await registerUser({
+      // FIXME
+      // token is message: user registered successfully
+      const token = await registerUser({
         username: regUsername,
         password: regPassword
       });
+      console.log('token = ', token);
+      setToken(token); 
       alert('Registration successful! You are being transferred to your home page.');
-      if (onRegistrationSuccess)
-        onRegistrationSuccess();
     } 
     catch (error) {
       if (error.response && error.response.data && error.response.data.message) 
@@ -110,5 +118,5 @@ export default function Registration({ onRegistrationSuccess })
 };
 
 Registration.propTypes = {
-  onRegistrationSuccess:PropTypes.func,
+  setToken: PropTypes.func.isRequired
 };

@@ -2,6 +2,7 @@
 
 const User = require('../models/user'); // script for storing on mongo
 const bcrypt = require('bcrypt');
+const jwt = require('jsonwebtoken');    // For managing JWTs
 
 exports.registerUser = async (req, res, next) => {
   const { username, password } = req.body;
@@ -31,7 +32,13 @@ exports.registerUser = async (req, res, next) => {
   // save user 
   await newUser.save();
 
-  res.status(201).send({message: 'User registered successfully!'});
+  const token = jwt.sign(
+    { userId: newUser._id, username: newUser.username },
+    process.env.JWT_SECRET, // secret key from .env
+    { expiresIn: '1h' } 
+  );
+
+  res.status(201).send({ token: token, message: 'User registered successfully!' });
 
   } 
   catch (error) 
