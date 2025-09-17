@@ -8,6 +8,7 @@ import { AuthProvider } from './Components/Home/App/AuthContext.tsx';
 import PageNotFound from './Components/Home/PageNotFound.tsx';
 import styles from './Components/Styles/LinkStyle.modules.css';
 import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import MonkeyPic from './Components/Home/images/Macaca_nigra_self-portrait_large.jpg';
 import TimeMachineApp from './Calendar/TimeMachineApp.tsx';
 

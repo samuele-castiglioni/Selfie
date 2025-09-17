@@ -1,8 +1,7 @@
-// TODO check if working
-
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from './App/AuthContext.tsx';
 
 // TODO mv to usrHome and set token
@@ -26,6 +25,7 @@ async function registerUser(credentials)
 
 export default function Registration()
 {
+  const navigate = useNavigate();
   const { setToken, token } = useAuth();
 
   const [regUsername, setRegUsername] = useState('');
@@ -51,6 +51,7 @@ export default function Registration()
       console.log('token = ', token);
       setToken(token); 
       alert('Registration successful! You are being transferred to your home page.');
+      navigate('/home');
     } 
     catch (error) {
       if (error.response && error.response.data && error.response.data.message) 

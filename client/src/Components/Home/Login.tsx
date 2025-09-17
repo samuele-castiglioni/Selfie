@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import registration from './Registration.tsx'; 
 import { useAuth } from './App/AuthContext.tsx';
 
@@ -20,6 +21,7 @@ async function loginUser(credentials)
 
 export default function Login()
 {
+  const navigate = useNavigate();
   const { setToken, token } = useAuth();
 
   const [username, setUserName] = useState('');
@@ -33,6 +35,7 @@ export default function Login()
         password
       });
       setToken(token); 
+      navigate('/home');
     } 
     catch (error) {
       alert('Login failed. Please check your credentials.');
