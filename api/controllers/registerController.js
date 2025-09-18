@@ -5,7 +5,7 @@ const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');    // For managing JWTs
 
 exports.registerUser = async (req, res, next) => {
-  const { username, password } = req.body;
+  const { name, surname, username, password } = req.body;
 
   if (!username || !password) 
   {
@@ -25,6 +25,8 @@ exports.registerUser = async (req, res, next) => {
 
   const newUser = new User(
   {
+    name,
+    surname,
     username,
     password: hashedPassword, 
   });

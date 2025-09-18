@@ -27,12 +27,17 @@ export default function Registration()
   const navigate = useNavigate();
   const { setToken, token } = useAuth();
 
+  const [regName, setRegName] = useState('');
+  const [regSurname, setRegSurname] = useState('');
   const [regUsername, setRegUsername] = useState('');
   const [regPassword, setRegPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState(''); 
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    console.log('regName = ', regName);
+    console.log('regSurname= ', regSurname);
 
     if (regPassword !== confirmPassword) 
     {
@@ -45,7 +50,6 @@ export default function Registration()
         username: regUsername,
         password: regPassword
       });
-      console.log('token = ', token);
       setToken(token); 
       alert('Registration successful! You are being transferred to your home page.');
       navigate('/home');
@@ -77,6 +81,24 @@ export default function Registration()
       <h1>Registration</h1>
       <form onSubmit={handleSubmit}>
         <label>
+          <p>Name</p>
+          <input 
+            type="text" 
+            value={regName}
+            onChange={e => setRegName(e.target.value)}
+          />
+        </label>
+
+        <label>
+          <p>Surname</p>
+          <input 
+            type="text" 
+            value={regSurname}
+            onChange={e => setRegSurname(e.target.value)}
+          />
+        </label>
+
+        <label>
           <p>Username</p>
           <input 
             type="text" 
@@ -84,6 +106,7 @@ export default function Registration()
             onChange={e => setRegUsername(e.target.value)}
           />
         </label>
+
         <label>
           <p>Password</p>
           <input 
@@ -91,6 +114,7 @@ export default function Registration()
             value={regPassword}
             onChange={e => setRegPassword(e.target.value)}/>
         </label>
+
         <label>
           <p>Confirm Password</p>
             <input 
@@ -99,6 +123,7 @@ export default function Registration()
               onChange={e => setConfirmPassword(e.target.value)} 
             />
         </label>
+
         <div>
           <button type="submit">Submit</button>
         </div>
