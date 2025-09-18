@@ -2,7 +2,7 @@ import React from 'react';
 import { NumberField } from '@base-ui-components/react/number-field';
 
 export type NumberProps = {
-  default: number,
+  default: number | undefined,
   label: string,
   onChange: (val: number | null, e: NumberField.Root.ChangeEventDetails) => void;
 }
