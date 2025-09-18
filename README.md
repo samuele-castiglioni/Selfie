@@ -22,7 +22,7 @@ client/ contains frontend through React
 4. in app.js, set const mongoDB to local 
 
 ### Run project locally
-1. change the variables under // SWITCH to set them for local network 
+1. in api/index.js, change the variables under // SWITCH to config for your local network 
 2. in .env
 `MONGODB_URI=mongodb://localhost:27017/`
 3. build the client if it has been changed
@@ -43,37 +43,29 @@ client/ contains frontend through React
 5. build the client (if it has been changed)
 6. delete server.tar.gz on local
 7. in api/
-8. `tar -czvf server.tar.gz Progetto_TW`
-9. `scp server.tar.gz your.name@computer_name.cs.unibo.it:/home/web/site242509/html`
-10. `tar -xvf server.tar.gz`
-
-### Connect to mongo on DISI server
-1. connect to a university computer
-2. connect to gocker
-`ssh samuele.castiglioni@gocker`
-3. connect to mongo // TODO delete
-`mongosh site242509`
-4. enter password
-`ig0Zei9X`
-
-optional:
-- help for gocker
-`help`
-`help [command]`
-- verify if running
-`https://site242509.tw.cs.unibo.it/`
+`tar -czvf server.tar.gz *`
+8. `scp server.tar.gz your.name@computer_name.cs.unibo.it:/home/web/site242509/html`
+9. `tar -xzvf server.tar.gz`
 
 ### Run site on DISI Server
-1. change the variables under // SWITCH to set them for the DISI network 
+1. change the variables under // SWITCH to config for the DISI network 
 2. in .env
 `MONGODB_URI=mongodb://site242509:ig0Zei9X@mongo_site242509:27017/admin`
 3. ssh to your uni account
 `ssh your.name@computer_name.cs.unibo.it`
-4. connect to mongo on disi server
+2. connect to gocker
+`ssh your.name@gocker.cs.unibo.it`
 5. if an old version is running, stop it with
 `stop site site242509`
 6. start site with node
 `start node-22 site242509 index.js`
+
+optional:
+- gocker help
+`help`
+`help [command]`
+- verify if running
+`https://site242509.tw.cs.unibo.it/`
 
 ## Authors
 - Samuele Castiglioni
