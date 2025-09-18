@@ -22,7 +22,7 @@ client/ contains frontend through React
 4. in app.js, set const mongoDB to local 
 
 ### Run project locally
-1. in api/index.js, change the variables under // SWITCH to config for your local network 
+1. change the variables under // SWITCH to config for your local network in api/index.js and client/src/index.tsx 
 2. in .env
 `MONGODB_URI=mongodb://localhost:27017/`
 3. build the client if it has been changed

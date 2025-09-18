@@ -4,7 +4,7 @@ const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
   const getToken = () => {
-    const tokenString = sessionStorage.getItem('token');
+    const tokenString = localStorage.getItem('token');
     const userToken = JSON.parse(tokenString);
     return userToken?.token;
   };
@@ -12,8 +12,7 @@ export const AuthProvider = ({ children }) => {
   const [token, setTokenState] = useState(getToken());
 
   const saveToken = (userToken) => {
-    console.log('in AuthProvider'); 
-    sessionStorage.setItem('token', JSON.stringify(userToken));
+    localStorage.setItem('token', JSON.stringify(userToken));
     setTokenState(userToken.token);
   };
 

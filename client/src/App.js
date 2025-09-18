@@ -14,7 +14,7 @@ import TimeMachineApp from './Calendar/TimeMachineApp.tsx';
 
 function App() 
 {
-//  const navigate = useNavigate();
+  const navigate = useNavigate();
 
   const GetNotificationsPermission = () => {
     const askPermission = () => {
@@ -29,12 +29,13 @@ function App()
   // when accessing when already logged, automatically redirected to /home
 
   // if logged-in, move to usrHome
-//    useEffect(() => {
-//      if (token) 
-//        console.log('in if');
-//        console.log(token);
-//        navigate('/usrHome'); 
-//    }, [token, navigate]); 
+
+  const token = localStorage.getItem('token');
+
+    useEffect(() => {
+      if (token) 
+        navigate('/home'); 
+    }, [token, navigate]); 
 
   return (
     <AuthProvider>
@@ -64,7 +65,7 @@ function App()
       </div>
     </AuthProvider>
 
-    );
+  );
 }
 
 export default App;
