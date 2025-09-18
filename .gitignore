@@ -2,6 +2,7 @@
 /notes.md
 /.DS_Store  
 /.gitattributes  
+/backup
 
 # api
 /api/views
