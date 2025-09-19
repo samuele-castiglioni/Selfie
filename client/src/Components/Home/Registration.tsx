@@ -18,7 +18,6 @@ async function registerUser(credentials)
       }
     }
 
-  console.log('response data = ', response.data);
   return response.data;
 }
 
@@ -36,9 +35,6 @@ export default function Registration()
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    console.log('regName = ', regName);
-    console.log('regSurname= ', regSurname);
-
     if (regPassword !== confirmPassword) 
     {
       alert("Passwords do not match. Please try again.");
@@ -47,9 +43,16 @@ export default function Registration()
 
     try {
       const token = await registerUser({
+        name: regName,
+        surname: regSurname,
         username: regUsername,
         password: regPassword
       });
+
+      console.log('regName = ', regName);
+      console.log('regSurname= ', regSurname);
+      console.log('token = ', token);
+
       setToken(token); 
       alert('Registration successful! You are being transferred to your home page.');
       navigate('/home');

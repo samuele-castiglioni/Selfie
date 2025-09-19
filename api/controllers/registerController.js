@@ -5,11 +5,12 @@ const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');    // For managing JWTs
 
 exports.registerUser = async (req, res, next) => {
+
   const { name, surname, username, password } = req.body;
 
-  if (!username || !password) 
+  if (!name || !surname || !username || !password) 
   {
-    return res.status(400).send({message: 'Username and password are required.'});
+    return res.status(400).send({message: 'All fields are required.'});
   }
 
   try 

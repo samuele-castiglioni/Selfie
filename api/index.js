@@ -13,7 +13,7 @@ const mongoose = require('mongoose');
 
 // SWITCH
 require('dotenv').config({ path: '/home/samuele/Projects/Progetto_TW/.env' })
-//require('dotenv').config({ path: '/home/samuele/Projects/Progetto_TW/.env' })
+//require('dotenv').config({ set for disi })
 
 // TODO
 // delete alternative at deployment
@@ -83,3 +83,6 @@ async function startServer()
 startServer();
 
 module.exports = app;
+
+// TODO delete
+// index.js 
