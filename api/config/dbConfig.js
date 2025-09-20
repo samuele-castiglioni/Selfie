@@ -19,8 +19,9 @@ async function connectDB()
   } 
   catch (err) 
   {
-    console.error('Error connecting to MongoDB:', err); 
-    process.exit(1); // Exit process with failure
+    console.error('Error connecting to MongoDB:', err);
+    console.log('Log errore:', err);
+    //process.exit(1); // Exit process with failure
   }
 }
 
