@@ -6,15 +6,17 @@ import 'dayjs/locale/en-gb'
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { Dayjs } from 'dayjs';
 import { prop } from '@mdxeditor/editor';
-import RRuleEditor from '../RRule/RRuleEditor';
+import RRuleEditor, { RRuleData } from '../RRule/RRuleEditor';
+import { NotificationData } from '../Notifications/NotificationEditor';
 
 export type CalendarEvent = {
   start: Dayjs,
+  title: string,
   end: Dayjs,
   id: string,
   allDay?: boolean,
-  title?: string,
-  repeat?: RRule,
+  repeat?: RRuleData,
+  notification?: NotificationData
 }
 
 export type EventProps = {
@@ -42,7 +44,7 @@ function EventEditor (props : EventProps) {
     date.setSeconds(0)
     date.setMilliseconds(0)
     
-    return {start: new Dayjs(date), end: new Dayjs(date), id: ""}
+    return {start: new Dayjs(date), end: new Dayjs(date), id: "", title: ''}
   }
 
   const [eventData, setEventData] = useState<CalendarEvent>(props.event ? props.event : defaultDateTime(props.date));

@@ -5,7 +5,7 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import 'dayjs/locale/en-gb'
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { Dayjs } from 'dayjs';
-
+import NumberInput from '../Components/NumberInput';
 
 import Box from '@mui/material/Box';
 import FormControl from '@mui/material/FormControl';
@@ -23,8 +23,6 @@ import ListItemButton from '@mui/material/ListItemButton';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 
-
-
 import HighlightOffIcon from '@mui/icons-material/HighlightOff';
 import FormLabel from '@mui/material/FormLabel';
 import Button from '@mui/material/Button';
@@ -32,8 +30,10 @@ import Button from '@mui/material/Button';
 export type RRuleEditorProps = {
   // include frequencies longer than and including Daily if true, combine Hourly and Minutely if false
   long: boolean,
+  // undefined if dtStart is not relative to anything, otherwise set it to the amount of time that dtStart is set back relative to 
+  relative?: Dayjs,
   // default state for the rrule in the Editor (either a full RRule or a start date)
-  initialState: RRuleData | {type: 'date',dtStart: Dayjs},
+  initialState: RRuleData | {type: 'date', dtStart: Dayjs},
 
   onSubmit: (rruleData: RRuleData) => void;
 }
@@ -181,6 +181,11 @@ function RRuleEditor(props: RRuleEditorProps){
 
   // Tempo di inizio della ripetizione
   const [dtStart, setDtStart] = useState<Dayjs>(props.initialState.dtStart);
+  const [relOffset, setRelOffset] = useState<{days: number, hours: number, minutes: number} | undefined>(props.relative ? {
+    days: props.relative.days || 0,
+    hours: props.relative.hours || 0,
+    minutes: props.relative.minutes || 0,
+  } : undefined);
 
   const [indefinite, setIndefinite] = useState<boolean>(props.initialState.type === 'fullData' && (props.initialState.count !== undefined || props.initialState.dtEnd !== undefined));
   const [endType, setEndType] = useState<EndType>((() => {
@@ -228,7 +233,16 @@ function RRuleEditor(props: RRuleEditorProps){
   const [yearWeekDays, setYearWeekDays] = useState<number[]>(props.initialState.type === 'fullData' && props.initialState.yearWeekDays !== undefined ? props.initialState.yearWeekDays : []);
 
 
-  useEffect(() => {console.log('entered rrule editor')}, [])
+  useEffect(() => {
+    if (relOffset === undefined) return;
+    setDtStart(baseDate.clone().subtract(relOffset.years, 'year')
+                              .subtract(relOffset.months, 'month')
+                              .subtract(relOffset.weeks, 'week')
+                              .subtract(relOffset.days, 'day')
+                              .subtract(relOffset.hours, 'hour')
+                              .subtract(relOffset.minutes, 'minute')
+    );
+  }, [relOffset, baseDate]);
 
 
   return (
