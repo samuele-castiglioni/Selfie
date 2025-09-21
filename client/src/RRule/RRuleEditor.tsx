@@ -30,12 +30,12 @@ import Button from '@mui/material/Button';
 export type RRuleEditorProps = {
   // include frequencies longer than and including Daily if true, combine Hourly and Minutely if false
   long: boolean,
-  // undefined if dtStart is not relative to anything, otherwise set it to the amount of time that dtStart is set back relative to 
-  relative?: Dayjs,
+  // undefined if dtStart is not relative to anything, otherwise set it to the amount of time that dtStart is set back relative to the relative date
+  offset?: {days: number, hours: number, minutes: number},
   // default state for the rrule in the Editor (either a full RRule or a start date)
   initialState: RRuleData | {type: 'date', dtStart: Dayjs},
 
-  onSubmit: (rruleData: RRuleData) => void;
+  onSubmit: (rruleData: RRuleData, offset?: {days: number, hours: number, minutes: number}) => void;
 }
 
 export type RRuleData = {
@@ -181,13 +181,9 @@ function RRuleEditor(props: RRuleEditorProps){
 
   // Tempo di inizio della ripetizione
   const [dtStart, setDtStart] = useState<Dayjs>(props.initialState.dtStart);
-  const [relOffset, setRelOffset] = useState<{days: number, hours: number, minutes: number} | undefined>(props.relative ? {
-    days: dtStart.diff(props.relative, 'day'),
-    hours: Math.floor((dtStart.diff(props.relative, 'day', true) % 1)* 24),
-    minutes: Math.floor((dtStart.diff(props.relative, 'hour', true) % 1) * 60),
-  } : undefined);
+  const [offset, setOffset] = useState<{days: number, hours: number, minutes: number} | undefined>(props.offset);
+  const baseDate = offset ? dtStart.clone().add(offset.days, 'day').add(offset.hours, 'hour').add(offset.minutes, 'minute') : dtStart.clone();
 
-  const [indefinite, setIndefinite] = useState<boolean>(props.initialState.type === 'fullData' && (props.initialState.count !== undefined || props.initialState.dtEnd !== undefined));
   const [endType, setEndType] = useState<EndType>((() => {
     if (props.initialState.type === 'fullData') {
       if (props.initialState.count !== undefined) return EndType.COUNT;
@@ -234,27 +230,27 @@ function RRuleEditor(props: RRuleEditorProps){
 
 
   useEffect(() => {
-    if (props.relative === undefined || relOffset === undefined) return;
-    setDtStart(props.relative.subtract(relOffset.days, 'day')
-                            .subtract(relOffset.hours, 'hour')
-                            .subtract(relOffset.minutes, 'minute')
+    if (offset === undefined) return;
+    setDtStart(baseDate.subtract(offset.days, 'day')
+                      .subtract(offset.hours, 'hour')
+                      .subtract(offset.minutes, 'minute')
     );
-  }, [relOffset, props.relative]);
+  }, [offset, baseDate]);
 
 
   return (
     <Box>
-        {relOffset ? 
+        {offset ? 
         <Box>
           <Box>Start early by</Box>
-          <NumberInput default={relOffset.days} label='Days' min={0} onChange={(val, e) => {
-            setRelOffset({...relOffset, days: val || 0});
+          <NumberInput default={offset.days} label='Days' min={0} onChange={(val, e) => {
+            setOffset({...offset, days: val || 0});
           }}/>
-          <NumberInput default={relOffset.hours} label='Hours' min={0} max={23} onChange={(val, e) => {
-            setRelOffset({...relOffset, hours: val || 0});
+          <NumberInput default={offset.hours} label='Hours' min={0} max={23} onChange={(val, e) => {
+            setOffset({...offset, hours: val || 0});
           }}/>
-          <NumberInput default={relOffset.minutes} label='Days' min={0} max={59} onChange={(val, e) => {
-            setRelOffset({...relOffset, minutes: val || 0});
+          <NumberInput default={offset.minutes} label='Days' min={0} max={59} onChange={(val, e) => {
+            setOffset({...offset, minutes: val || 0});
           }}/>
         </Box>
         :
@@ -613,7 +609,7 @@ function RRuleEditor(props: RRuleEditorProps){
               if (hours !== 0 || minutes !== 0) setInterval(0);
             }}/>
             <NumberInput default={minutes} label='Minutes between repetitions' min={0} onChange={(val, e) => {
-              setHours(val || 0);
+              setMinutes(val || 0);
               if (hours !== 0 || minutes !== 0) setInterval(0);
             }}/>
           </Box>) : null}
@@ -670,7 +666,7 @@ function RRuleEditor(props: RRuleEditorProps){
           }
           rruleData.dtEnd = endType === EndType.DATE ? dtEnd : undefined;
           rruleData.count = endType === EndType.COUNT ? count : undefined;
-          props.onSubmit(rruleData);
+          props.onSubmit(rruleData, offset);
         }}>
           Save
         </Button>
