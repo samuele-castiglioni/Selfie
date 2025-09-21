@@ -9,10 +9,12 @@ const mongoose = require('mongoose');
 
 // TODO
 // delete alternative at deployment
-// Sam's local
 
 // SWITCH
-require('dotenv').config({ path: '/home/samuele/Projects/Progetto_TW/.env' })
+
+// Sam's local
+require('dotenv').config({ path: '/home/samuele/Projects/Progetto_TW/api/config.env' })
+// TODO which uri???
 //require('dotenv').config({ set for disi })
 
 // TODO
@@ -83,6 +85,3 @@ async function startServer()
 startServer();
 
 module.exports = app;
-
-// TODO delete
-// index.js 

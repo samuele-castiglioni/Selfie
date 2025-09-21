@@ -6,9 +6,7 @@ const username = 'site242509'
 const password = 'ig0Zei9X'
 
 // TODO delete alternative at deployment
-// SWITCH in .env
 const mongoDB = `${process.env.MONGODB_URI}`; 
-//const mongoDB = 'mongodb://site242509:ig0Zei9X@mongo_site242509:27017/admin'; // uni network
 
 async function connectDB() 
 {

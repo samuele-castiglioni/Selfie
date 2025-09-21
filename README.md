@@ -46,6 +46,8 @@ client/ contains frontend through React
 `tar -czvf server.tar.gz *`
 8. `scp server.tar.gz your.name@computer_name.cs.unibo.it:/home/web/site242509/html`
 9. `tar -xzvf server.tar.gz`
+10. change permissions so others can delete and upgrade the project 
+`chmod 777 *`
 
 ### Run site on DISI Server
 1. change the variables under // SWITCH to config for the DISI network 
