@@ -25,11 +25,6 @@ function App()
     return <button onClick={askPermission}> notification </button>
   }
 
-  // TODO 
-  // when accessing when already logged, automatically redirected to /home
-
-  // if logged-in, move to usrHome
-
   const token = localStorage.getItem('token');
 
     useEffect(() => {
@@ -51,6 +46,7 @@ function App()
         <GetNotificationsPermission/>
         <button
           onClick={() => {
+            // TODO FIXME for deployment
             new Notification("HEY", {
               body : "BRUHH"
             })

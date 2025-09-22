@@ -1,3 +1,5 @@
+// TODO is this a copy?? delete
+
 import React, { useRef } from "react";
 import { useNoteStore } from '../store.ts';
 

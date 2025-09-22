@@ -6,17 +6,15 @@ const bodyParser = require('body-parser');
 const logger = require('morgan');
 const cors = require('cors');
 const mongoose = require('mongoose');
+const userIdRouter = require('./routes/users');
 
 // TODO
 // delete alternative at deployment
-// Sam's local
 
 // SWITCH
-//require('dotenv').config();
+require('dotenv').config({ path: '/home/samuele/Projects/Progetto_TW/api/config.env' }) // Sam's local
 require('dotenv').config({ path: '/home/web/site242509/html/config.env' })
 
-// TODO
-// delete alternative at deployment
 const db = require('./config/dbConfig');
 
 const viewPath = path.join(__dirname,'/views/');
@@ -49,10 +47,9 @@ app.use(cors(corsOptions));
 
 mongoose.set('strictQuery', false);
 
-app.use('/api/', apiRouter);
+app.use('/api', apiRouter);
 
-// TODO
-// delete??
+// TODO delete alternative at deployment
 // SWITCH
 
 global.rootDir = __dirname;
@@ -84,6 +81,3 @@ async function startServer()
 startServer();
 
 module.exports = app;
-
-// TODO delete
-// index.js 

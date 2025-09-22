@@ -10,7 +10,7 @@ router.get('/', userController.userList);
 
 router.post('/', userController.userPOST);
 
-router.get('/:userID', userController.userGET);
+router.get('/:userID', userController.userGET); 
 
 router.put('/:userID', userController.userPUT);
 
@@ -22,7 +22,7 @@ router.post('/:userID/events', eventController.eventPOST);
 
 router.get('/:userID/events/:eventID', eventController.eventGET);
 
-router.get('/:userID/events/:eventID', eventController.eventPUT);
+router.put('/:userID/events/:eventID', eventController.eventPUT);
 
 router.delete('/:userID/events/:eventID', eventController.eventDELETE);
 
