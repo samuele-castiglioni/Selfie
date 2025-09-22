@@ -27,6 +27,7 @@
     "expo-device": "~6.0.2",
     "expo-notifications": "~0.28.19",
     "ical": "^0.8.0",
+    "jwt-decode": "^4.0.0",
     "mongod": "^2.0.0",
     "react": "^19.1.0",
     "react-datepicker": "^8.4.0",

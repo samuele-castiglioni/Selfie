@@ -49,9 +49,6 @@ export default function Registration()
         password: regPassword
       });
 
-      console.log('regName = ', regName);
-      console.log('regSurname= ', regSurname);
-      console.log('token = ', token);
 
       setToken(token); 
       alert('Registration successful! You are being transferred to your home page.');
