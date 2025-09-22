@@ -13,8 +13,7 @@ const userIdRouter = require('./routes/users');
 
 // SWITCH
 require('dotenv').config({ path: '/home/samuele/Projects/Progetto_TW/api/config.env' }) // Sam's local
-// FIXME set url
-//require('dotenv').config({ set for disi })
+require('dotenv').config({ path: '/home/web/site242509/html/config.env' })
 
 const db = require('./config/dbConfig');
 
@@ -40,8 +39,8 @@ app.use(express.static(path.join(__dirname, 'public')));
 const corsOptions = {
 // TODO delete alternative at deployment
 // SWITCH 
-  origin: 'http://localhost:8000',  
-  //origin: 'https://site242509.tw.cs.unibo.it:8000',  
+  //origin: 'http://localhost:8000',  
+  origin: 'https://site242509.tw.cs.unibo.it:8000',  
 }
 
 app.use(cors(corsOptions));
@@ -52,7 +51,7 @@ app.use('/api', apiRouter);
 
 // TODO delete alternative at deployment
 // SWITCH
-/*
+
 global.rootDir = __dirname;
 
 app.use('/js',express.static(global.rootDir + '/public/js'));
@@ -60,7 +59,7 @@ app.use('/css',express.static(global.rootDir + '/public/css'));
 app.use('/fonts',express.static(global.rootDir + '/public/fonts'));
 app.use('/img',express.static(global.rootDir + '/public/img'));
 
-*/
+
 // END SWITCH
 
 app.get('*',async function (req,res){
@@ -71,6 +70,7 @@ webpush();
 
 async function startServer() 
 {
+  
   // connect to mongo
   await db.connectDB();
 

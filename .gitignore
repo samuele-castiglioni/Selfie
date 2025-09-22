@@ -7,5 +7,6 @@
 # api
 /api/views
 /api/node_modules
+/api/server.tar.gz
 
 # /client has its own .gitignore

@@ -4,71 +4,102 @@ import { DateTimePicker, renderTimeViewClock } from '@mui/x-date-pickers';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import 'dayjs/locale/en-gb'
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
-import { Dayjs } from 'dayjs';
-import { prop } from '@mdxeditor/editor';
-import RRuleEditor from '../RRule/RRuleEditor';
+import dayjs, { Dayjs } from 'dayjs';
+import { Button, prop } from '@mdxeditor/editor';
+import RRuleEditor, { RRuleData } from '../RRule/RRuleEditor';
+import NotificationEditor, { NotificationData } from '../Notifications/NotificationEditor';
+
+import Box from '@mui/material/Box';
+import Checkbox from '@mui/material/Checkbox';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import TextField from '@mui/material/TextField';
 
 export type CalendarEvent = {
   start: Dayjs,
-  end: Dayjs,
+  title: string,
   id: string,
-  allDay?: boolean,
-  title?: string,
-  repeat?: RRule,
+  end?: Dayjs,
+  activity?: boolean,
+  repeat?: RRuleData,
+  notification?: NotificationData
 }
 
 export type EventProps = {
-  event?: CalendarEvent
-  date: Date
+  event?: CalendarEvent,
+  date: Dayjs,
+  activity?: boolean,
+  onSave: (CalendarEvent) => void,
+}
+// returns a "nice" time based on the clicked date
+const defaultDateTime = (date: Dayjs) => {
+  const today = dayjs(window.timeMachine);
+  if (date.date() === today.date() && date.year() === today.year() && date.month() === today.month()) {
+    // if the date is today, set the time 1 hour ahead of the current time, between 9:00 and 20:00, 
+    // rolling over to the next day if current time is over 20:00
+    if (today.hour() >= 20) {
+      date.hour(9);
+      date.date(today.date()+1);
+    } else if (today.hour()+1 < 9) date.hour(9);
+    else date.hour(today.hour()+1);
+  }
+  else date.hour(9);
+  date.minute(0);
+  date.second(0);
+  date.millisecond(0);
+  
+  return dayjs(date);
 }
 
 function EventEditor (props : EventProps) {
+  const [title, setTitle] = useState<string>(props.event?.title || '');
+  const [start, setStart] = useState<Dayjs>(props.event?.start || defaultDateTime(props.date));
+  const [end, setEnd] = useState<Dayjs | undefined>(props.event?.end);
+  const [rrule, setRRule] = useState<RRuleData | undefined>(props.event?.repeat);
+  const [notification, setNotification] = useState<NotificationData | undefined>(props.event?.notification);
+  const [activity, setActivity] = useState<boolean>(props.event?.activity || props.activity || false);
+  const [allDay, setAllDay] = useState<boolean>(props.event?.end ? false : !props.event?.activity);
+  const [repeat, setRepeat] = useState<boolean>(rrule ? true : false);
+  const [notify, setNotify] = useState<boolean>(notification ? true : false);
 
-  // returns a "nice" time based on the clicked date
-  const defaultDateTime = (date: Date) => {
-    const today = new Date();
-    if (date.getDate() === today.getDate() && date.getFullYear() === today.getFullYear() && date.getMonth() === today.getMonth()) {
-      // if the date is today, set the time 1 hour ahead of the current time, between 9:00 and 20:00, 
-      // rolling over to the next day if current time is over 20:00
-      if (today.getHours() >= 20) {
-        date.setHours(9);
-        date.setDate(today.getDate()+1)
-      }
-      if (today.getHours()+1 < 9) date.setHours(9);
-      else date.setHours(today.getHours()+1)
+  const handleSave = () => {
+    const event = {
+      title: title,
+      start: start,
+      end: end,
+      repeat: repeat ? rrule : undefined,
+      notification: notify ? notification : undefined,
+      activity: activity,
+      id: props.event?.id || ''
     }
-    else date.setHours(9)
-    date.setMinutes(0)
-    date.setSeconds(0)
-    date.setMilliseconds(0)
-    
-    return {start: new Dayjs(date), end: new Dayjs(date), id: ""}
+    props.onSave(event);
   }
 
-  const [eventData, setEventData] = useState<CalendarEvent>(props.event ? props.event : defaultDateTime(props.date));
-  const [repeat, setRepeat] = useState<boolean>(eventData.repeat ? true : false)
-
-  const handleSave = (arg) => {
-
-  }
+  useEffect(() => {
+    if (notify && notification) {
+      setNotification({...notification, repeat: {
+        ...notification.repeat, dtStart: start.clone().subtract(notification.offset.days, 'day')
+                                                      .subtract(notification.offset.hours, 'hour')
+                                                      .subtract(notification.offset.minutes, 'minute')
+      }});
+    }
+  }, [start]);
 
   return (
-    <div className='wrapper'>
-      <input 
-        type='checkbox' 
-        id='allDayCheck' 
-        name='allDay'
-        value={eventData.allDay ? 'true' : 'false'}
-        onChange={(e) => {
-          setEventData({...eventData, allDay: e.target.checked})
+    <Box>
+      <TextField variant='outlined' label='Title' onChange={(e) => {
+        setTitle(e.target.value);
       }}/>
-      <label for='allDayCheck'>All Day event</label>
+
+      <FormControlLabel control={<Checkbox checked={allDay} onChange={(e) => {
+        setAllDay(e.target.checked);
+      }}/>} label='All day event'/>
+
       {/* Datetime picker for the start of the event */}
       <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale='en-gb'>
         <DateTimePicker 
-        value={eventData.start} 
+        value={start} 
         onChange={(newTime) => {
-          if (newTime !== null) setEventData({...eventData, start: newTime})
+          if (newTime !== null) setStart(newTime);
         }} 
         viewRenderers={{
           hours: renderTimeViewClock,
@@ -78,12 +109,12 @@ function EventEditor (props : EventProps) {
       </LocalizationProvider>
       
       {/* Datetime picker for end of event, only shown if this isn't an all day event */}
-      {eventData.allDay ? (
+      {allDay ? (
       <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale='en-gb'>
         <DateTimePicker
-        value={eventData.start}
+        value={start}
         onChange={(newTime) => {
-          if (newTime !== null) setEventData({...eventData, start: newTime})
+          if (newTime !== null) setEnd(newTime);
         }} 
         viewRenderers={{
           hours: renderTimeViewClock,
@@ -93,22 +124,33 @@ function EventEditor (props : EventProps) {
       </LocalizationProvider>
       ) : null}
 
-      <input 
-        type='checkbox' 
-        id='repeatCheck' 
-        name='repeat' 
-        value = {repeat ? 'true' : 'false'}
-      />
-      <label for='repeatCheck'>Recurring Event</label>
+      <FormControlLabel control={<Checkbox checked={repeat} onChange={(e) => {
+        setRepeat(e.target.checked);
+      }}/>} label={'Recurring event'}/>
 
       { repeat ?
         (<RRuleEditor
-        
+          long={true}
+          initialState={rrule || {type: 'date', dtStart: start}}
+          onSubmit={(rruleData, offset) => {
+            setRRule(rruleData);
+          }}
         />) : null
       }
 
+      <FormControlLabel control={<Checkbox checked={notify} onChange={(e) => {
+        setNotify(e.target.checked);
+      }}/>} label='Get notifications for the event'/>
+      { notify ? 
+        (<NotificationEditor 
+          notification={notification}
+          onSave={(notif) => {
+            setNotification(notif);
+          }}
+        />) : null}
 
-      <button onClick={handleSave}>Save Event</button>
-    </div>
+
+      <Button onClick={handleSave}>Save Event</Button>
+    </Box>
   )
 }
