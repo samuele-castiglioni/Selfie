@@ -30,6 +30,11 @@ export type EventProps = {
   activity?: boolean,
   onSave: (CalendarEvent) => void,
 }
+
+export const toFullCalendarEvent = (event: CalendarEvent) => {
+  
+}
+
 // returns a "nice" time based on the clicked date
 const defaultDateTime = (date: Dayjs) => {
   const today = dayjs(window.timeMachine);
@@ -50,7 +55,7 @@ const defaultDateTime = (date: Dayjs) => {
   return dayjs(date);
 }
 
-function EventEditor (props : EventProps) {
+export default function EventEditor (props : EventProps) {
   const [title, setTitle] = useState<string>(props.event?.title || '');
   const [start, setStart] = useState<Dayjs>(props.event?.start || defaultDateTime(props.date));
   const [end, setEnd] = useState<Dayjs | undefined>(props.event?.end);

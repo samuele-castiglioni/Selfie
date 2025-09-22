@@ -8,7 +8,8 @@ import { datetime, RRule, RRuleSet, rrulestr } from 'rrule';
 
 import RRuleEditor, {RRuleEditorProps} from '../RRule/RRuleEditor';
 
-import { CalendarEvent, EventProps } from './EventEditor';
+import EventEditor, { CalendarEvent, EventProps } from './EventEditor';
+import Box from '@mui/material/Box';
 
 
 function CalendarApp(){
@@ -33,7 +34,7 @@ function CalendarApp(){
   }
 
   return (
-    <div className='wrapper'>
+    <Box className='wrapper'>
       <FullCalendar
         plugins={[
           dayGridPlugin, 
@@ -47,7 +48,7 @@ function CalendarApp(){
         dateClick={handleDateClick}
         eventClick={handleEventClick}
       />
-    </div>
+    </Box>
   )
 }
 
