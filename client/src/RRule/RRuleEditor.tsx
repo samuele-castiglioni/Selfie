@@ -4,7 +4,8 @@ import { DateTimePicker, renderTimeViewClock } from '@mui/x-date-pickers';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import 'dayjs/locale/en-gb'
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
-import { Dayjs } from 'dayjs';
+import dayjs, { Dayjs } from 'dayjs';
+import utc from 'dayjs/plugin/utc';
 import NumberInput from '../Components/NumberInput.tsx';
 
 import Box from '@mui/material/Box';
@@ -26,7 +27,9 @@ import ListItemText from '@mui/material/ListItemText';
 import HighlightOffIcon from '@mui/icons-material/HighlightOff';
 import FormLabel from '@mui/material/FormLabel';
 import Button from '@mui/material/Button';
-import { prop } from '@mdxeditor/editor';
+import { ParsedOptions } from 'rrule/dist/esm/types';
+
+dayjs.extend(utc);
 
 export type RRuleEditorProps = {
   // include frequencies longer than and including Daily if true, combine Hourly and Minutely if false
@@ -50,6 +53,66 @@ export type RRuleData = {
   bymonthday?: number[],
   bymonth?: number[],
 }
+
+export const rruletoString = (rruleData: RRuleData) : string => {
+  const rrule = new RRule({
+    freq: rruleData.freq,
+    interval: rruleData.interval,
+    dtstart: rruleData.dtstart.utc().toDate(),
+    until: rruleData.until?.utc().toDate(),
+    count: rruleData.count,
+    byweekday: rruleData.byweekday?.slice(),
+    bymonthday: rruleData.bymonthday?.slice(),
+    bymonth: rruleData.bymonth?.slice()
+  });
+  return rrule.toString();
+}
+
+export const rrulefromString = (str : string) : RRuleData | undefined => {
+  let rrule: ParsedOptions;
+  try{
+    rrule = RRule.fromString(str).options;
+    console.log(rrule);
+  } catch (e) {
+    return undefined;
+  }
+  let byweekday: Weekday[] = [];
+  if (rrule.bynweekday) {
+    rrule.bynweekday.forEach(([day, n]) => {
+      byweekday.push(new Weekday(day, n));
+    })
+  } 
+  if (rrule.byweekday) {
+    rrule.byweekday.forEach((day) => {
+      byweekday.push(new Weekday(day));
+    })
+  }
+  let bymonthday: number[] = [];
+  if (rrule.bymonthday) {
+    rrule.bymonthday.forEach((day) => {
+      bymonthday.push(day);
+    })
+    bymonthday.sort((a, b) => a-b);
+  }
+  if (rrule.bynmonthday) {
+    rrule.bynmonthday.forEach((day) => {
+      bymonthday.push(day);
+    })
+  }
+  byweekday.sort(weekDaySort);
+  const rruleData : RRuleData = {
+    type: "fullData",
+    freq: rrule.freq,
+    interval: rrule.interval,
+    dtstart: dayjs(rrule.dtstart),
+    until: rrule.until ? dayjs(rrule.until) : undefined,
+    count: rrule.count || undefined,
+    byweekday: byweekday.length === 0 ? undefined : byweekday.slice(),
+    bymonthday: bymonthday.length === 0 ? undefined : bymonthday.slice(),
+    bymonth: rrule.bymonth && rrule.bymonth.length === 0 ? undefined : rrule.bymonth?.slice(),
+  }
+  return rruleData;
+} 
 
 enum EndType {
   NONE,
@@ -342,7 +405,6 @@ function RRuleEditor(props: RRuleEditorProps){
               }}/>} label='On the given days of the year' />
               {repetitionType === RepetitionType.DAYS ? (<Box>
                 <Box>
-                  <Box>On </Box>
                   <Select value={monthDay} onChange={(e) => {
                     setMonthDay(e.target.value)
                   }}>
@@ -506,6 +568,11 @@ function RRuleEditor(props: RRuleEditorProps){
                 <Button variant='contained' onClick={() => {
                   if (weekDay === undefined || weekNo === undefined) return;
                   let tmp = byweekday.slice();
+                  if (weekNo === 0) {
+                    tmp = tmp.filter((day) => {
+                      return weekDay.weekday !== day.weekday;
+                    })
+                  } 
                   if (!tmp.some((day) => {
                     return (weekDay.weekday === day.weekday && (weekDay.n === undefined || day.n === undefined || weekDay.n === day.n));
                   })) {
@@ -602,7 +669,6 @@ function RRuleEditor(props: RRuleEditorProps){
               </Box>
               </Box>) : null}
             </RadioGroup>
-
           </Box>) : null}
 
           {frequency === RRule.MONTHLY ? (<Box>
@@ -615,46 +681,89 @@ function RRuleEditor(props: RRuleEditorProps){
                 if (e.target.checked) setRepetitionType(RepetitionType.DAYS);
               }}/>} label='On the given days of the month'/>
               {repetitionType === RepetitionType.DAYS ? (<Box>
-                <NumberInput default={interval} label='Choose day of the month' min={1} max={31} onChange={(val, e) => {
-                  setMonthDay(val || undefined);
-                }}/>
+                <Select value={monthDay} onChange={(e) => {
+                  setMonthDay(e.target.value)
+                }}>
+                  <MenuItem value={0}>every day</MenuItem>
+                  <MenuItem value={1}>the 1st</MenuItem>
+                  <MenuItem value={2}>the 2nd</MenuItem>
+                  <MenuItem value={3}>the 3rd</MenuItem>
+                  <MenuItem value={4}>the 4th</MenuItem>
+                  <MenuItem value={5}>the 5th</MenuItem>
+                  <MenuItem value={6}>the 6th</MenuItem>
+                  <MenuItem value={7}>the 7th</MenuItem>
+                  <MenuItem value={8}>the 8th</MenuItem>
+                  <MenuItem value={9}>the 9th</MenuItem>
+                  <MenuItem value={10}>the 10th</MenuItem>
+                  <MenuItem value={11}>the 11th</MenuItem>
+                  <MenuItem value={12}>the 12th</MenuItem>
+                  <MenuItem value={13}>the 13th</MenuItem>
+                  <MenuItem value={14}>the 14th</MenuItem>
+                  <MenuItem value={15}>the 15th</MenuItem>
+                  <MenuItem value={16}>the 16th</MenuItem>
+                  <MenuItem value={17}>the 17th</MenuItem>
+                  <MenuItem value={18}>the 18th</MenuItem>
+                  <MenuItem value={19}>the 19th</MenuItem>
+                  <MenuItem value={20}>the 20th</MenuItem>
+                  <MenuItem value={21}>the 21st</MenuItem>
+                  <MenuItem value={22}>the 22nd</MenuItem>
+                  <MenuItem value={23}>the 23rd</MenuItem>
+                  <MenuItem value={24}>the 24th</MenuItem>
+                  <MenuItem value={25}>the 25th</MenuItem>
+                  <MenuItem value={26}>the 26th</MenuItem>
+                  <MenuItem value={27}>the 27th</MenuItem>
+                  <MenuItem value={28}>the 28th</MenuItem>
+                  <MenuItem value={29}>the 29th</MenuItem>
+                  <MenuItem value={30}>the 30th</MenuItem>
+                  <MenuItem value={31}>the 31st</MenuItem>
+                  <MenuItem value={-1}>the last day</MenuItem>
+                </Select>
                 <Button variant='contained' onClick={() => {
-                    if (monthDay === undefined) return;
-                    if (monthDay === 0) {
-                      setBymonthday([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31]);
-                      return;
-                    }
-                    let tmp = bymonthday.slice();
-                    if (!tmp.some((day) => {
-                      return day === monthDay;
-                    })) {
-                      tmp.push(monthDay);
-                      tmp.sort((a, b) => {
-                        if (a === b) return 0;
-                        if (a === -1) return 1;
-                        if (b === -1) return -1;
-                        return a-b;
-                      })
-                      setBymonthday(tmp);
-                    }
-                  }}>
+                  if (monthDay === undefined) return;
+                  if (monthDay === 0) {
+                    setBymonthday([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31]);
+                    return;
+                  }
+                  let tmp = bymonthday.slice();
+                  if (!tmp.some((day) => {
+                    return day === monthDay;
+                  })) {
+                    tmp.push(monthDay);
+                    tmp.sort((a, b) => {
+                      if (a === b) return 0;
+                      if (a === -1) return 1;
+                      if (b === -1) return -1;
+                      return a-b;
+                    })
+                    setBymonthday(tmp);
+                  }
+                }}>
                   Add day
                 </Button>
-                <List>
-                  {bymonthday.map((day, i) => {
-                    return (<ListItem disablePadding key={day}>
-                      <ListItemText primary={day}/>
-                      <ListItemButton onClick={() => {
-                        const [days, modified] = removeDay(day, bymonthday.slice());
-                        if (modified) setBymonthday(days);
-                      }}>
-                        <ListItemIcon>
-                          <HighlightOffIcon/>
-                        </ListItemIcon>
-                      </ListItemButton>
-                    </ListItem>);
-                  })}
-                </List>
+                <Box>
+                  <Box>On</Box>
+                  <List>
+                    {bymonthday.map((day, i) => {
+                      const suffix = day%10 === 1 && Math.floor(day/10) !== 1 ? 'st' :
+                                    day%10 === 2 && Math.floor(day/10) !== 1 ? 'nd' :
+                                    day%10 === 3 && Math.floor(day/10) !== 1 ? 'rd' :
+                                    day === -1 ? '' :
+                                    'th';
+                                    
+                      return (<ListItem disablePadding>
+                        <ListItemText primary={`The ${day === -1 ? 'last' : day}${suffix}`}/>
+                        <ListItemButton onClick={() => {
+                          const [days, modified] = removeDay(day, bymonthday.slice());
+                          if (modified) setBymonthday(days);
+                        }}>
+                          <ListItemIcon>
+                            <HighlightOffIcon/>
+                          </ListItemIcon>
+                        </ListItemButton>
+                      </ListItem>);
+                    })}
+                  </List>
+                </Box>
               </Box>) : null}
 
               <FormControlLabel value={RepetitionType.WEEKDAYS} control={<Radio onChange={(e) => {
@@ -689,6 +798,11 @@ function RRuleEditor(props: RRuleEditorProps){
                 <Button onClick={() => {
                   if (weekDay === undefined || weekNo === undefined) return;
                   let tmp = byweekday.slice();
+                  if (weekNo === 0) {
+                    tmp = tmp.filter((day) => {
+                      return weekDay.weekday !== day.weekday;
+                    })
+                  }
                   if (!tmp.some((day) => {
                     return (weekDay.weekday === day.weekday && (weekDay.n === undefined || day.n === undefined || weekDay.n === day.n));
                   })) {
@@ -809,7 +923,7 @@ function RRuleEditor(props: RRuleEditorProps){
         <Button onClick={() => {
           let rruleData: RRuleData = {type: 'fullData', freq: Frequency.DAILY, interval: 1, dtstart: dtStart};
           if (props.long) {
-            rruleData.freq = frequency || Frequency.DAILY;
+            rruleData.freq = frequency !== undefined ? frequency : Frequency.DAILY;
             rruleData.interval = interval;
             rruleData.byweekday = frequency !== undefined && 
                                   (frequency === Frequency.WEEKLY || (frequency < Frequency.WEEKLY && repetitionType === RepetitionType.WEEKDAYS)) ? 
