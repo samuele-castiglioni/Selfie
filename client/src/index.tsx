@@ -68,15 +68,6 @@ const router = createBrowserRouter([{
   path: '/calendar/',
   element: <CalendarApp/>,
   errorElement: <> internal_error </>
-},
-{
-  path: '/rrule',
-  element: <RRuleEditor long={true} initialState={{type: 'date', dtstart: dayjs()}} onSubmit={(rrule, offset) => {
-    console.log('RRule: ');
-    console.log(rrule);
-    console.log('Offset: ');
-    console.log(offset);
-  }}/>
 }]);
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
