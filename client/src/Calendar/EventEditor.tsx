@@ -20,7 +20,7 @@ export type CalendarEvent = {
   id: string,
   end?: Dayjs,
   activity?: boolean,
-  repeat?: RRuleData,
+  rrule?: RRuleData,
   notification?: NotificationData
 }
 
@@ -59,7 +59,7 @@ export default function EventEditor (props : EventProps) {
   const [title, setTitle] = useState<string>(props.event?.title || '');
   const [start, setStart] = useState<Dayjs>(props.event?.start || defaultDateTime(props.date));
   const [end, setEnd] = useState<Dayjs | undefined>(props.event?.end);
-  const [rrule, setRRule] = useState<RRuleData | undefined>(props.event?.repeat);
+  const [rrule, setRRule] = useState<RRuleData | undefined>(props.event?.rrule);
   const [notification, setNotification] = useState<NotificationData | undefined>(props.event?.notification);
   const [activity, setActivity] = useState<boolean>(props.event?.activity || props.activity || false);
   const [allDay, setAllDay] = useState<boolean>(props.event?.end ? false : !props.event?.activity);
@@ -82,7 +82,7 @@ export default function EventEditor (props : EventProps) {
   useEffect(() => {
     if (notify && notification) {
       setNotification({...notification, repeat: {
-        ...notification.repeat, dtStart: start.clone().subtract(notification.offset.days, 'day')
+        ...notification.repeat, dtstart: start.clone().subtract(notification.offset.days, 'day')
                                                       .subtract(notification.offset.hours, 'hour')
                                                       .subtract(notification.offset.minutes, 'minute')
       }});
@@ -136,7 +136,7 @@ export default function EventEditor (props : EventProps) {
       { repeat ?
         (<RRuleEditor
           long={true}
-          initialState={rrule || {type: 'date', dtStart: start}}
+          initialState={rrule || {type: 'date', dtstart: start}}
           onSubmit={(rruleData, offset) => {
             setRRule(rruleData);
           }}
@@ -149,6 +149,7 @@ export default function EventEditor (props : EventProps) {
       { notify ? 
         (<NotificationEditor 
           notification={notification}
+          baseDate={start}
           onSave={(notif) => {
             setNotification(notif);
           }}

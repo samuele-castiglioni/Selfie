@@ -34,7 +34,7 @@ dayjs.extend(utc);
 export type RRuleEditorProps = {
   // include frequencies longer than and including Daily if true, combine Hourly and Minutely if false
   long: boolean,
-  // undefined if dtStart is not relative to anything, otherwise set it to the amount of time that dtStart is set back relative to the relative date
+  // undefined if dtstart is not relative to anything, otherwise set it to the amount of time that dtstart is set back relative to the relative date
   offset?: {days: number, hours: number, minutes: number},
   // default state for the rrule in the Editor (either a full RRule or a start date)
   initialState: RRuleData | {type: 'date', dtstart: Dayjs},
@@ -870,19 +870,23 @@ function RRuleEditor(props: RRuleEditorProps){
           </Box>) : null}
 
           {frequency === RRule.DAILY || !props.long ? (<Box>
-            <NumberInput default={interval} label='Days between repetitions' min={1} onChange={(val, e) => {
-              setInterval(val || 1);
+            <NumberInput default={interval} label='Days between repetitions' min={props.long ? 1 : 0} onChange={(val, e) => {
+              setInterval(val !== null ? val : 1);
+              if (val) {
+                setHours(0);
+                setMinutes(0);
+              }
             }}/>
           </Box>) : null}
 
           {!props.long ? (<Box>
             <NumberInput default={hours} label='Hours between repetitions' min={0} onChange={(val, e) => {
               setHours(val || 0);
-              if (hours !== 0 || minutes !== 0) setInterval(0);
+              if (val !== 0 || minutes !== 0) setInterval(0);
             }}/>
             <NumberInput default={minutes} label='Minutes between repetitions' min={0} onChange={(val, e) => {
               setMinutes(val || 0);
-              if (hours !== 0 || minutes !== 0) setInterval(0);
+              if (hours !== 0 || val !== 0) setInterval(0);
             }}/>
           </Box>) : null}
         </Box>
@@ -933,6 +937,8 @@ function RRuleEditor(props: RRuleEditorProps){
           } else if (interval === 0){
             rruleData.freq = Frequency.MINUTELY;
             rruleData.interval = hours * 60 + minutes;
+          } else {
+            rruleData.interval = interval;
           }
           rruleData.until = endType === EndType.DATE ? until : undefined;
           rruleData.count = endType === EndType.COUNT ? count : undefined;
