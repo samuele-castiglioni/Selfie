@@ -33,11 +33,18 @@ exports.registerUser = async (req, res, next) => {
 
     // save user 
     await newUser.save();
+    console.log('new vers3');
+    console.log('newUser = ', newUser);
+
 
     const token = jwt.sign(
-      // TODO should objectid, name, surname, be passed with the token?
-      { userId: newUser._id, username: newUser.username },
-      process.env.JWT_SECRET, // secret key from .env
+      { 
+        userId: newUser._id, 
+        username: newUser.username, 
+        name: newUser.name, 
+        surname: newUser.surname, 
+      },
+      process.env.JWT_SECRET, // secret key from config.env
       { expiresIn: '1h' } 
     );
 
