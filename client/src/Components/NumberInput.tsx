@@ -12,7 +12,7 @@ export type NumberProps = {
 export default function NumberInput(props : NumberProps) {
   const id = React.useId();
   return (
-    <NumberField.Root id={id} defaultValue={props.default} min={props.min} max={props.max} onValueChange={(val, e) => {
+    <NumberField.Root id={id} value={props.default} min={props.min} max={props.max} onValueChange={(val, e) => {
       props.onChange(val, e);
     }}>
       <NumberField.ScrubArea>
