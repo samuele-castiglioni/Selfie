@@ -1,4 +1,4 @@
-// TODO need this??
+// TODO delete this file
 const fetchUserProfile = async () => {
   console.log('starting');
   const token = localStorage.getItem('token');

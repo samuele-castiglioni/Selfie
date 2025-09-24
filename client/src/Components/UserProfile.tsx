@@ -1,3 +1,4 @@
+// TODO need this?
 // TODO component --> export function
 import { useState, useEffect } from 'react';
 import { jwtDecode } from 'jwt-decode';
@@ -31,11 +32,14 @@ const UserProfile = () => {
     }
 
     try {
+      console.log('userid', userID);
       const response = await window.APIHost.get('/api/users/${userID}', {
         headers: {
           'Authorization': `Bearer ${token}`
         }
       });
+
+      console.log('response at', response);
 
       if (response.status < 200 || response.status >= 300)
         throw new Error(`HTTP error! status: ${response.status}`);

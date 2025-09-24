@@ -4,13 +4,14 @@ const userController = require('../controllers/userController');
 const eventController = require('../controllers/eventController');
 const noteController = require('../controllers/noteController');
 const subscriptionController = require('../controllers/subscriptionController');
+const authMiddleware = require('../middleware/AuthMiddleware');
 
 /* GET users listing. */
 router.get('/', userController.userList);
 
 router.post('/', userController.userPOST);
 
-router.get('/:userID', userController.userGET); 
+router.get('/:userID', authMiddleware, userController.userGET); 
 
 router.put('/:userID', userController.userPUT);
 

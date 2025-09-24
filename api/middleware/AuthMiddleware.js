@@ -15,6 +15,10 @@ function authMiddleware(req, res, next) {
 
     try {
         const decoded = jwt.verify(token, (process.env.JWT_SECRET).trim());
+        console.log('decoded', decoded);
+
+        // TODO this should pass useful data
+        req.user = decoded;
 
         next();
     } 

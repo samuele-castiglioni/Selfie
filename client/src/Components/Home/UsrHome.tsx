@@ -2,17 +2,24 @@ import React from 'react';
 import { BrowserRouter, Route, Routes, Link } from 'react-router-dom';
 import styles from './Header.module.css';
 import MonkeyPic from './images/Macaca_nigra_self-portrait_large.jpg';
-import UserProfile from '../UserProfile.tsx';
+import useUserProfile from '../../Hooks/useUserProfile.ts';
 
 const UsrHome: React.FC = () => {
+  const { userData, loading, error } = useUserProfile();
+
+  if (loading) 
+    return <div>Loading user profile...</div>;
+
+  if (error) 
+    return <div>Error: {error}</div>;
+
+  console.log(userData);
   return (
     <div>
 
     <header role="banner">
       <h1>Welcome</h1>
     </header>
-
-    <UserProfile/> 
 
       <nav>
         <Link to="/notes" className="home-button">
