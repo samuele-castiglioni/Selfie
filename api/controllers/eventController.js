@@ -1,4 +1,5 @@
 const Event = require('../models/event');
+const Notification = require('../models/notification')
 const asyncHandler = require('express-async-handler');
 
 exports.eventList =(req, res, next) => {
@@ -6,6 +7,7 @@ exports.eventList =(req, res, next) => {
 }
 
 exports.userEventList = (req, res, next) => {
+
     var tmp = [{id:3, start: new Date('2025-06-19T10:00:00'), end: new Date('2025-06-19T12:00:00'), location: 'here', notification:'none'}]
     res.json(tmp);
 }

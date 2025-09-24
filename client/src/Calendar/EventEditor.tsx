@@ -6,13 +6,14 @@ import 'dayjs/locale/en-gb'
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import dayjs, { Dayjs } from 'dayjs';
 import { Button, prop } from '@mdxeditor/editor';
-import RRuleEditor, { RRuleData } from '../RRule/RRuleEditor';
+import RRuleEditor, { RRuleData, rruletoString } from '../RRule/RRuleEditor';
 import NotificationEditor, { NotificationData } from '../Notifications/NotificationEditor';
 
 import Box from '@mui/material/Box';
 import Checkbox from '@mui/material/Checkbox';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import TextField from '@mui/material/TextField';
+import { EventInput } from '@fullcalendar/core/index.js';
 
 export type CalendarEvent = {
   start: Dayjs,
@@ -21,7 +22,8 @@ export type CalendarEvent = {
   end?: Dayjs,
   activity?: boolean,
   rrule?: RRuleData,
-  notification?: NotificationData
+  notification?: NotificationData,
+  location?: string
 }
 
 export type EventProps = {
@@ -31,8 +33,21 @@ export type EventProps = {
   onSave: (CalendarEvent) => void,
 }
 
-export const toFullCalendarEvent = (event: CalendarEvent) => {
-  
+export const toFullCalendarEvent = (event: CalendarEvent) : EventInput => {
+  const e: EventInput = {
+    interactive: true,
+    id: event.id,
+    title: event.title,
+    start: event.start.toDate(),
+    end: event.end?.toDate(),
+    allDay: !event.end && !event.activity,
+    rrule: event.rrule ? rruletoString(event.rrule) : undefined,
+    extendedProps: {
+      location: event.location,
+      notification: event.notification
+    }
+  };
+  return e;
 }
 
 // returns a "nice" time based on the clicked date
