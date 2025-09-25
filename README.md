@@ -22,11 +22,10 @@ client/ contains frontend through React
 4. in app.js, set const mongoDB to local 
 
 ### Run project locally
-1. change the variables in 
+1. change the variables under SWITCH in 
     - api/config.env
     - api/index.js
     - client/src/index.tsx
-   that are needed to configure your local network to run on your computer. they are marked with a SWITCH comment
 2. build the client if it has been changed
 3. In api/ 
 `node index.js`
@@ -52,11 +51,10 @@ client/ contains frontend through React
 `chmod -R 777 *`
 
 ### Run site on DISI Server
-1. change the variables in 
+1. change the variables under SWITCH in 
     - api/config.env
     - api/index.js
     - client/src/index.tsx
-   that are needed to configure your local network to run on DISI server. they are marked with a SWITCH comment
 2. build the client if it has been changed
 3. send code to DISI computer
 4. ssh to your uni account
@@ -68,13 +66,19 @@ client/ contains frontend through React
 `stop site site242509`
 7. start site with node
 `start node-22 site242509 index.js`
-8. verify if running
+8. running on:
 `https://site242509.tw.cs.unibo.it/`
 
 optional:
 - gocker help
 `help`
 `help [command]`
+- gocker logs
+`logs site242509`
+logs site242509
+`/home/web/site242509/log/`
+- password for mongosh:
+'ig0Zei9X'
 
 ## Authors
 - Samuele Castiglioni
