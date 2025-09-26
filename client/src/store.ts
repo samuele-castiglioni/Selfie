@@ -286,3 +286,8 @@ export interface Duration {
     minutes: number,
     seconds: number
 }
+
+export interface NotificationScheme {
+    id: number,
+    
+}

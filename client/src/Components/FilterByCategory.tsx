@@ -36,9 +36,9 @@ export default function FilterByCategory({ sendCategoryFilter } : {sendCategoryF
     const EditCategories = () => {
         return Object.keys(categories).map(c => { 
             return <button 
-            key={c}
-            onClick={() => removeCategory(c)}>
-                x {c} 
+                key={c}
+                onClick={() => removeCategory(c)}>
+                    x {c} 
             </button>})
     }
 

@@ -21,6 +21,7 @@ import dayjs, { Dayjs } from 'dayjs';
 import { subscribeToPushNotifications } from './subscribeToPushNotifications.ts';
 import RRuleEditor from './RRule/RRuleEditor.tsx';
 
+import "./subscribeToPushNotifications.ts";
 
 declare global {
   interface Window {
@@ -85,13 +86,5 @@ root.render(
 // to log results (for example: reportWebVitals(console.log))
 // or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
 reportWebVitals();
-
-if("serviceWorker" in navigator){
-  navigator.serviceWorker.register("/service-worker.js", { scope : '/' })
-    .then((registration) => console.log("Service worker registered with scope: ", registration.scope))
-    .catch((error) => console.log("Service worker registration failed.", error))
-}
-
-window.subscribe = async () => await subscribeToPushNotifications();
 
 window.subscribe();
