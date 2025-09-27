@@ -2,7 +2,7 @@
 import { useState } from "react";
 import dayjs, {Dayjs} from "dayjs";
 import utc from 'dayjs/plugin/utc';
-import RRuleEditor, { RRuleData, rrulefromString, rruletoString } from "../RRule/RRuleEditor";
+import RRuleEditor, { RRuleData, rrulefromString, rruletoString } from "../RRule/RRuleEditor.tsx";
 import Box from "@mui/material/Box";
 import Select from "@mui/material/Select";
 import MenuItem from "@mui/material/MenuItem";

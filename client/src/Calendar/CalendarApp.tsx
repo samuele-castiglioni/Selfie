@@ -10,8 +10,8 @@ import Box from '@mui/material/Box';
 import { Button, List, ListItem, ListItemButton, ListItemIcon, ListItemText, Modal } from '@mui/material';
 import AddCircleIcon from '@mui/icons-material/AddCircle';
 
-import RRuleEditor, {RRuleEditorProps} from '../RRule/RRuleEditor';
-import EventEditor, { CalendarEvent, DBEvent, EventProps, fromDBEvent, toDBEvent, toFullCalendarEvent } from './EventEditor';
+import RRuleEditor, {RRuleEditorProps} from '../RRule/RRuleEditor.tsx';
+import EventEditor, { CalendarEvent, DBEvent, EventProps, fromDBEvent, toDBEvent, toFullCalendarEvent } from './EventEditor.tsx';
 import dayjs, { Dayjs } from 'dayjs';
 
 function CalendarApp(){
@@ -78,7 +78,7 @@ function CalendarApp(){
         eventClick={handleEventClick}
       />
       <Modal
-        open={date !== undefined && !newEvent}
+        open={date !== undefined && !newEvent && event === undefined}
         aria-labelledby={`Event choice on date ${date?.date()}/${date?.month()}/${date?.year()}`}
       >
         <List>
@@ -115,7 +115,9 @@ function CalendarApp(){
         }}
         aria-labelledby={`Editing ${event ? `event ${event.title}` : 'new event'}`}
       >
-        <EventEditor date={event?.start || date || dayjs(window.timeMachine)} 
+        <EventEditor 
+          date={event?.start || date || dayjs(window.timeMachine)} 
+          event={event}
           onSave={async (e: CalendarEvent) => {
             const tmp = events.slice();
             if (newEvent) {

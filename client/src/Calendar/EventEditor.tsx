@@ -6,17 +6,24 @@ import 'dayjs/locale/en-gb'
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import dayjs, { Dayjs } from 'dayjs';
 import utc from 'dayjs/plugin/utc';
-import { Button, prop } from '@mdxeditor/editor';
-import RRuleEditor, { RRuleData, rrulefromString, rruletoString } from '../RRule/RRuleEditor';
-import NotificationEditor, { DBNotification, fromDBNotification, NotificationData, toDBNotification } from '../Notifications/NotificationEditor';
+import RRuleEditor, { RRuleData, rrulefromString, rruletoString } from '../RRule/RRuleEditor.tsx';
+import NotificationEditor, { DBNotification, fromDBNotification, NotificationData, toDBNotification } from '../Notifications/NotificationEditor.tsx';
 
+import Button from '@mui/material/Button'
 import Box from '@mui/material/Box';
 import Checkbox from '@mui/material/Checkbox';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import TextField from '@mui/material/TextField';
 import { EventInput } from '@fullcalendar/core/index.js';
+import { FormLabel, Radio, RadioGroup } from '@mui/material';
 
 dayjs.extend(utc);
+
+enum EventType {
+  NORM,
+  ALL,
+  ACT
+}
 
 export type CalendarEvent = {
   start: Dayjs,
@@ -43,7 +50,7 @@ export type EventProps = {
   event?: CalendarEvent,
   date: Dayjs,
   activity?: boolean,
-  onSave: (CalendarEvent) => void,
+  onSave: (calendarEvent: CalendarEvent) => void,
   onDelete: () => void,
 }
 
@@ -96,6 +103,7 @@ export const toFullCalendarEvent = (event: CalendarEvent) : EventInput => {
 
 // returns a "nice" time based on the clicked date
 const defaultDateTime = (date: Dayjs) => {
+  console.log('default');
   const today = dayjs(window.timeMachine);
   if (date.date() === today.date() && date.year() === today.year() && date.month() === today.month()) {
     // if the date is today, set the time 1 hour ahead of the current time, between 9:00 and 20:00, 
@@ -110,7 +118,7 @@ const defaultDateTime = (date: Dayjs) => {
   date.minute(0);
   date.second(0);
   date.millisecond(0);
-  
+  console.log('default no prob');
   return dayjs(date);
 }
 
@@ -120,20 +128,25 @@ export default function EventEditor (props : EventProps) {
   const [end, setEnd] = useState<Dayjs | undefined>(props.event?.end);
   const [rrule, setRRule] = useState<RRuleData | undefined>(props.event?.rrule);
   const [notification, setNotification] = useState<NotificationData | undefined>(props.event?.notification);
-  const [activity, setActivity] = useState<boolean>(props.event?.activity || props.activity || false);
-  const [allDay, setAllDay] = useState<boolean>(props.event?.end ? false : !props.event?.activity);
+  const [type, setType] = useState<EventType>(() => {
+    if (props.event?.end) return EventType.NORM;
+    if (props.event?.activity) return EventType.ACT;
+    return EventType.ALL;
+  })
+  const [location, setLocation] = useState<string | undefined>(props.event?.location);
   const [repeat, setRepeat] = useState<boolean>(rrule ? true : false);
   const [notify, setNotify] = useState<boolean>(notification ? true : false);
 
   const handleSave = () => {
-    const event = {
+    const event: CalendarEvent = {
       title: title,
       start: start,
-      end: end,
-      repeat: repeat ? rrule : undefined,
+      end: type === EventType.NORM ? end : undefined,
+      rrule: repeat ? rrule : undefined,
       notification: notify ? notification : undefined,
-      activity: activity,
-      id: props.event?.id || ''
+      activity: type === EventType.ACT,
+      id: props.event?.id || '',
+      location: location
     }
     props.onSave(event);
   }
@@ -150,9 +163,20 @@ export default function EventEditor (props : EventProps) {
 
   return (
     <Box>
-      <TextField variant='outlined' label='Title' onChange={(e) => {
+      <TextField variant='outlined' label='Title' value={title} onChange={(e) => {
         setTitle(e.target.value);
       }}/>
+
+      <FormLabel id="eventTypeChoice">Event type</FormLabel>
+      <RadioGroup
+        aria-labelledby="eventTypeChoice"
+        defaultValue="female"
+        name="radio-buttons-group"
+      >
+        <FormControlLabel value="normal" control={<Radio />} label="Normal" />
+        <FormControlLabel value="allday" control={<Radio />} label="All Day" />
+        <FormControlLabel value="activity" control={<Radio />} label="Activity" />
+      </RadioGroup>
 
       <FormControlLabel control={<Checkbox checked={allDay} onChange={(e) => {
         setAllDay(e.target.checked);
@@ -173,10 +197,10 @@ export default function EventEditor (props : EventProps) {
       </LocalizationProvider>
       
       {/* Datetime picker for end of event, only shown if this isn't an all day event */}
-      {allDay ? (
+      {!allDay ? (
       <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale='en-gb'>
         <DateTimePicker
-        value={start}
+        value={end}
         onChange={(newTime) => {
           if (newTime !== null) setEnd(newTime);
         }} 
