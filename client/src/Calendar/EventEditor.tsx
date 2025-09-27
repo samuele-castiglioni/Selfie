@@ -103,7 +103,6 @@ export const toFullCalendarEvent = (event: CalendarEvent) : EventInput => {
 
 // returns a "nice" time based on the clicked date
 const defaultDateTime = (date: Dayjs) => {
-  console.log('default');
   const today = dayjs(window.timeMachine);
   if (date.date() === today.date() && date.year() === today.year() && date.month() === today.month()) {
     // if the date is today, set the time 1 hour ahead of the current time, between 9:00 and 20:00, 
@@ -118,7 +117,6 @@ const defaultDateTime = (date: Dayjs) => {
   date.minute(0);
   date.second(0);
   date.millisecond(0);
-  console.log('default no prob');
   return dayjs(date);
 }
 
@@ -170,22 +168,24 @@ export default function EventEditor (props : EventProps) {
       <FormLabel id="eventTypeChoice">Event type</FormLabel>
       <RadioGroup
         aria-labelledby="eventTypeChoice"
-        defaultValue="female"
-        name="radio-buttons-group"
+        defaultValue={type}
       >
-        <FormControlLabel value="normal" control={<Radio />} label="Normal" />
-        <FormControlLabel value="allday" control={<Radio />} label="All Day" />
-        <FormControlLabel value="activity" control={<Radio />} label="Activity" />
+        <FormControlLabel value={EventType.NORM} control={<Radio onChange={(e) => {
+          if (e.target.checked) setType(EventType.NORM)
+        }} />} label="Normal" />
+        <FormControlLabel value={EventType.ALL} control={<Radio onChange={(e) => {
+          if (e.target.checked) setType(EventType.ALL)
+        }} />} label="All Day" />
+        <FormControlLabel value={EventType.ACT} control={<Radio onChange={(e) => {
+          if (e.target.checked) setType(EventType.ACT)
+        }} />} label="Activity" />
       </RadioGroup>
-
-      <FormControlLabel control={<Checkbox checked={allDay} onChange={(e) => {
-        setAllDay(e.target.checked);
-      }}/>} label='All day event'/>
 
       {/* Datetime picker for the start of the event */}
       <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale='en-gb'>
         <DateTimePicker 
-        value={start} 
+        value={start}
+        label='Start'
         onChange={(newTime) => {
           if (newTime !== null) setStart(newTime);
         }} 
@@ -196,11 +196,12 @@ export default function EventEditor (props : EventProps) {
         }}/>
       </LocalizationProvider>
       
-      {/* Datetime picker for end of event, only shown if this isn't an all day event */}
-      {!allDay ? (
+      {/* Datetime picker for end of event, only shown if this is a normal event */}
+      {type === EventType.NORM ? (
       <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale='en-gb'>
         <DateTimePicker
         value={end}
+        label='End'
         onChange={(newTime) => {
           if (newTime !== null) setEnd(newTime);
         }} 
