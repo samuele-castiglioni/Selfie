@@ -20,7 +20,7 @@ import dayjs, { Dayjs } from 'dayjs';
 
 import RRuleEditor from './RRule/RRuleEditor.tsx';
 
-import { getUserID } from './getUserID.ts';
+import { getUserID } from './utils/getUserID.ts';
 import "./subscribeToPushNotifications.ts";
 
 declare global {

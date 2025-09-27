@@ -33,7 +33,9 @@ function App()
         navigate('/home'); 
     }, [token, navigate]); 
 
+  // TODO is the AuthProvider here needed? 
   return (
+    <AuthProvider>
       <div className="App">
         <header role="banner">
           <h1>Selfie</h1>
@@ -61,6 +63,7 @@ function App()
         <Outlet />
 
       </div>
+    </AuthProvider>
   );
 }
 

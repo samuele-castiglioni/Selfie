@@ -5,7 +5,7 @@ import MonkeyPic from './images/Macaca_nigra_self-portrait_large.jpg';
 import useUserProfile from '../../Hooks/useUserProfile.ts';
 
 const UsrHome: React.FC = () => {
-  // TODO this function for blocking user-dependant content
+  // TODO this for blocking user-dependant content
   const { userData, loading, error } = useUserProfile();
 
   if (loading) 

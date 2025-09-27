@@ -67,7 +67,9 @@ export default function Registration()
       else if (error.request) 
         alert('Registration failed. Server did not respond.');
       else 
-        alert('Registration failed. An unexpected error occurred.');
+        // TODO uncomment
+//        alert('Registration failed. An unexpected error occurred.');
+        console.log('error = ', error);
     }
   }
 
