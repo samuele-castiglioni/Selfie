@@ -1,37 +1,63 @@
 import React, { useState, useEffect } from 'react';
 import FullCalendar from '@fullcalendar/react';
 import dayGridPlugin from '@fullcalendar/daygrid';
-import interactionPlugin from "@fullcalendar/interaction";
+import interactionPlugin, { DateClickArg } from "@fullcalendar/interaction";
 import rrulePlugin from '@fullcalendar/rrule';
+import { EventClickArg, EventInput } from '@fullcalendar/core/index.js';
 import ical from 'ical';
 import { datetime, RRule, RRuleSet, rrulestr } from 'rrule';
+import Box from '@mui/material/Box';
+import { Button, List, ListItem, ListItemButton, ListItemIcon, ListItemText, Modal } from '@mui/material';
+import AddCircleIcon from '@mui/icons-material/AddCircle';
 
 import RRuleEditor, {RRuleEditorProps} from '../RRule/RRuleEditor';
-
-import EventEditor, { CalendarEvent, EventProps } from './EventEditor';
-import Box from '@mui/material/Box';
-
+import EventEditor, { CalendarEvent, DBEvent, EventProps, fromDBEvent, toDBEvent, toFullCalendarEvent } from './EventEditor';
+import dayjs, { Dayjs } from 'dayjs';
 
 function CalendarApp(){
-  const [events, setEvents] = useState<Event[]>([])
+  const [events, setEvents] = useState<CalendarEvent[]>([]);
+  const [event, setEvent] = useState<CalendarEvent | undefined>(undefined);
+  const [date, setDate] = useState<Dayjs | undefined>(undefined);
+  const [newEvent, setNewEvent] = useState<boolean>(false);
   
   useEffect(() => {
-    window.APIHost.get<Event[]>(`/api/users/:${42}/events`)
+    window.APIHost.get<DBEvent[]>(`/api/users/${'42'}/events`)
     .then((res) => {
-      setEvents(res.data)
+      setEvents(res.data.map((e) => {
+        return fromDBEvent(e, '42');
+      }))
     })
     .catch((err) => {
       
     })
   }, []);
 
-  const handleDateClick = (arg) => {
-    
+  const handleDateClick = (arg: DateClickArg) => {
+    setDate(dayjs(arg.date));
   }
 
-  const handleEventClick = (arg) => {
-
+  const handleEventClick = (arg: EventClickArg) => {
+    setEvent(events.find((e) => e.id === arg.event.id));
   }
+
+  const postEvent = async (event: CalendarEvent) : Promise<string> => {
+    const e = toDBEvent(event);
+    return window.APIHost.post(`/api/users/${42}/events`, e);
+  }
+
+  const putEvent = async (event: CalendarEvent) => {
+    const e = toDBEvent(event);
+    window.APIHost.put(`/api/users/${42}/events/${event.id}`, e);
+  }
+
+  const deleteEvent = (event: CalendarEvent) => {
+    window.APIHost.delete(`/api/users/${42}/events/${event.id}`);
+    const tmp = events.slice();
+    tmp.splice(events.findIndex((val) => val.id === event.id), 1);
+    setEvents(tmp);
+  }
+
+
 
   return (
     <Box className='wrapper'>
@@ -41,13 +67,85 @@ function CalendarApp(){
           interactionPlugin,
           rrulePlugin
         ]}
-        events={{events}}
+        events={events.map((e) => {
+          return toFullCalendarEvent(e);
+        })}
+        initialDate={window.timeMachine?.toDate()}
         initialView='dayGridMonth'
         editable={true}
         selectable={true}
         dateClick={handleDateClick}
         eventClick={handleEventClick}
       />
+      <Modal
+        open={date !== undefined && !newEvent}
+        aria-labelledby={`Event choice on date ${date?.date()}/${date?.month()}/${date?.year()}`}
+      >
+        <List>
+          {events.filter((e) => {
+            return e.start.isSame(date);
+          }).map((e) => {
+            return (<ListItem>
+              <ListItemButton onClick={() => {
+                setEvent(e);
+                setDate(undefined);
+              }}>
+                <ListItemText primary={`Edit ${e.title}`}/>
+              </ListItemButton>
+            </ListItem>)
+          })}
+
+          <ListItem>
+            <ListItemButton onClick={() => {
+              setNewEvent(true);
+            }}>
+              <ListItemIcon>
+                <AddCircleIcon />
+              </ListItemIcon>
+              <ListItemText primary='Create new event'/>
+            </ListItemButton>
+          </ListItem>
+        </List>
+      </Modal>
+      <Modal
+        open={event !== undefined || newEvent}
+        onClose={() => {
+          setEvent(undefined);
+          setNewEvent(false);
+        }}
+        aria-labelledby={`Editing ${event ? `event ${event.title}` : 'new event'}`}
+      >
+        <EventEditor date={event?.start || date || dayjs(window.timeMachine)} 
+          onSave={async (e: CalendarEvent) => {
+            const tmp = events.slice();
+            if (newEvent) {
+              try {
+                e.id = await postEvent(e);
+                tmp.push(e);
+              } catch (err) {
+                
+              }
+            } else {
+              try {
+                putEvent(e);
+                tmp.splice(tmp.findIndex((val) => val.id === e.id), 1, e);
+              } catch (err) {
+
+              }
+            }
+            setEvents(tmp);
+            setEvent(undefined);
+            setNewEvent(false);
+          }}
+          onDelete={() => {
+            if (!newEvent && event){
+              deleteEvent({...event});
+            }
+            setEvent(undefined);
+            setNewEvent(false);
+          }}
+        />
+      </Modal>
     </Box>
   )
 }

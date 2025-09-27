@@ -32,7 +32,8 @@ export default function NotesApp() {
       })
   }
   
-  // API call
+
+
   useEffect(() => {
     loadNotes()
   }, [])
@@ -45,16 +46,13 @@ export default function NotesApp() {
     setCategoryFilter(category)
   }
 
+  
   return (
-    <div className="wrapper">
-      <aside className="sidebar">
+    <div>
         <OrderNotes/>
         <FilterByCategory sendCategoryFilter={handleFilter}/>
-      </aside> 
-      <div className="note-box-wrapper wrapper">
         <CreateNewNote/>
         <NoteBox category={CategoryFilter}/>
-      </div>
     </div>
   );
 }

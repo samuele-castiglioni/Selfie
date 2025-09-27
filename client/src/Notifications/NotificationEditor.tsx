@@ -1,7 +1,8 @@
 
 import { useState } from "react";
 import dayjs, {Dayjs} from "dayjs";
-import RRuleEditor, { RRuleData } from "../RRule/RRuleEditor";
+import utc from 'dayjs/plugin/utc';
+import RRuleEditor, { RRuleData, rrulefromString, rruletoString } from "../RRule/RRuleEditor";
 import Box from "@mui/material/Box";
 import Select from "@mui/material/Select";
 import MenuItem from "@mui/material/MenuItem";
@@ -12,7 +13,8 @@ import ListItemButton from '@mui/material/ListItemButton';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import HighlightOffIcon from '@mui/icons-material/HighlightOff';
-
+import { RRule } from "rrule";
+dayjs.extend(utc);
 
 export type NotificationData = {
   repeat: RRuleData | {type: 'date', dtstart: Dayjs},
@@ -20,10 +22,75 @@ export type NotificationData = {
   methods: string[]
 }
 
+export type DBNotification = {
+  methods: string[];
+  repeat?: string;
+  date: string;
+}
+
 export type NotificationProps = {
   notification?: NotificationData,
   baseDate: Dayjs,
   onSave: (notificationData: NotificationData) => void;
+  onDelete: () => void
+}
+
+export const toDBNotification = (n: NotificationData) : DBNotification | undefined => {
+  let date: string; 
+  if (n.repeat.type === 'date') {
+    date = n.repeat.dtstart.utc().toISOString();
+  } else {
+    const rrule = new RRule({
+      freq: n.repeat.freq,
+      interval: n.repeat.interval,
+      dtstart: n.repeat.dtstart.utc().toDate(),
+      until: n.repeat.until?.utc().toDate(),
+      count: n.repeat.count,
+      byweekday: n.repeat.byweekday?.slice(),
+      bymonthday: n.repeat.bymonthday?.slice(),
+      bymonth: n.repeat.bymonth?.slice()
+    });
+    const next = rrule.after(dayjs(window.timeMachine).utc().toDate(), true);
+    if (next === null) return undefined;
+    date = next.toISOString();
+  }
+
+  const notification: DBNotification = {
+    methods: n.methods.slice(),
+    repeat: n.repeat.type === 'fullData' ? rruletoString(n.repeat) : undefined,
+    date: date
+  }
+
+  return notification;
+}
+
+export const fromDBNotification = (e: DBNotification, base: Dayjs) : NotificationData | undefined => {
+  let repeat: RRuleData | {type: 'date', dtstart: Dayjs} | undefined;
+  let offset: {days: number, hours: number, minutes: number};
+  if (e.repeat) {
+    repeat = rrulefromString(e.repeat);
+    if (!repeat) return;
+    offset = {
+      days: repeat.dtstart.diff(base, 'day'),
+      hours: repeat.dtstart.diff(base, 'hour') % 24,
+      minutes: repeat.dtstart.diff(base, 'minute') % 60
+    }
+  } else {
+    const date = dayjs(e.date);
+    repeat = {type: 'date', dtstart: date}
+    offset = {
+      days: date.diff(base, 'day'),
+      hours: date.diff(base, 'hour') % 24,
+      minutes: date.diff(base, 'minute') % 60
+    }
+  }
+
+  const notification: NotificationData = {
+    methods: e.methods.slice(),
+    repeat: repeat,
+    offset: offset
+  }
+  return notification;
 }
 
 export default function NotificationEditor(props: NotificationProps){
@@ -34,9 +101,14 @@ export default function NotificationEditor(props: NotificationProps){
 
   return (<Box>
     <RRuleEditor long={false} initialState={repeat} offset={offset} onSubmit={(rruleData, rruleOffset) => {
-      setRepeat(rruleData);
-      setOffset(rruleOffset);
-    }}/>
+        setRepeat(rruleData);
+        setOffset(rruleOffset);
+      }}
+      onDelete={() => {
+        setRepeat({type: 'date', dtstart: props.baseDate})
+        setOffset({days: 0, hours: 0, minutes: 0});
+      }}
+    />
     <Box>
       <Select value={method} onChange={(e) => {
         setMethod(e.target.value);
@@ -91,6 +163,9 @@ export default function NotificationEditor(props: NotificationProps){
         props.onSave(notif);
       }}>
         Save notification settings
+      </Button>
+      <Button onClick={props.onDelete}>
+        Remove notifications
       </Button>
     </Box>
   </Box>)

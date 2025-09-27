@@ -18,10 +18,10 @@ import Registration from './Components/Home/Registration.tsx';
 import UsrHome from './Components/Home/UsrHome.tsx';
 import dayjs, { Dayjs } from 'dayjs';
 
-import { subscribeToPushNotifications } from './subscribeToPushNotifications.ts';
 import RRuleEditor from './RRule/RRuleEditor.tsx';
 
 import { getUserID } from './getUserID.ts';
+import "./subscribeToPushNotifications.ts";
 
 declare global {
   interface Window {
@@ -46,31 +46,33 @@ const router = createBrowserRouter([{
   path : '/',
   element : <App/>,
   errorElement : <> internal_error </>,
-},{
-  path : '/login',
-  element : <Login/>,
-  errorElement : <> internal_error </>,
-},{
-  path : '/home',
-  element : <UsrHome/>,
-  errorElement : <> internal_error </>,
-},{
-  path : '/registration',
-  element : <Registration/>,
-  errorElement : <> internal_error </>,
-},{
-  path : '/notes',
   children: [
-    {index: true, Component: NotesApp},
-    {path:':noteId', Component: NotePage}
-  ],
-  errorElement : <> internal_error </>
-},
-{
-  path: '/calendar/',
-  element: <CalendarApp/>,
-  errorElement: <> internal_error </>
-}]);
+  {
+    path : '/login',
+    element : <Login/>,
+    errorElement : <> internal_error </>,
+  },{
+    path : '/home',
+    element : <UsrHome/>,
+    errorElement : <> internal_error </>,
+  },{
+    path : '/registration',
+    element : <Registration/>,
+    errorElement : <> internal_error </>,
+  },{
+    path : '/notes',
+    children: [
+      {index: true, Component: NotesApp},
+      {path:':noteId', Component: NotePage}
+    ],
+    errorElement : <> internal_error </>
+  },
+  {
+    path: '/calendar/',
+    element: <CalendarApp/>,
+    errorElement: <> internal_error </>
+  }
+]}]);
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(

@@ -21,14 +21,20 @@ export const subscribeToPushNotifications = async () => {
     return;
   }
 
-  const registration = await navigator.serviceWorker.register('/service-worker.js');
-  console.log('Service Worker registered:', registration);
-  
-  await navigator.serviceWorker.ready;
-
   const permission = await Notification.requestPermission();
   if (permission !== 'granted') {
     console.warn('Notification permission not granted');
+    return;
+  }
+
+  await navigator.serviceWorker.register('/service-worker.js');
+
+  const registration = await navigator.serviceWorker.ready;
+  console.log('Service Worker registered:', registration);
+
+  const existingSubscription = await registration.pushManager.getSubscription();
+  if (existingSubscription !== null) {
+    console.log('Already subscribed. Existing subscription:', existingSubscription);
     return;
   }
 
@@ -42,3 +48,5 @@ export const subscribeToPushNotifications = async () => {
     .then((response : any) => console.log(response.data))
     .catch((error: string) => console.log(error))
 };
+
+window.subscribe = async () => await subscribeToPushNotifications();

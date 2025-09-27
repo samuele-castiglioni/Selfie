@@ -40,6 +40,8 @@ export type RRuleEditorProps = {
   initialState: RRuleData | {type: 'date', dtstart: Dayjs},
 
   onSubmit: (rruleData: RRuleData, offset?: {days: number, hours: number, minutes: number}) => void;
+
+  onDelete: () => void;
 }
 
 export type RRuleData = {
@@ -399,7 +401,7 @@ function RRuleEditor(props: RRuleEditorProps){
               setInterval(val || 1);
             }}/>
 
-            <RadioGroup aria-label='Choice of year repetition type'>
+            <RadioGroup aria-label='Choice of year repetition type' defaultValue={repetitionType}>
               <FormControlLabel value={RepetitionType.DAYS} control={<Radio onChange={(e) => {
                 if (e.target.checked) setRepetitionType(RepetitionType.DAYS);
               }}/>} label='On the given days of the year' />
@@ -504,11 +506,11 @@ function RRuleEditor(props: RRuleEditorProps){
                                       'th';
                                       
                         return (<ListItem disablePadding>
-                          <ListItemText primary={`The ${day === -1 ? 'last' : day}${suffix}`}/>
                           <ListItemButton onClick={() => {
                             const [days, modified] = removeDay(day, bymonthday.slice());
                             if (modified) setBymonthday(days);
                           }}>
+                            <ListItemText primary={`The ${day === -1 ? 'last' : day}${suffix}`}/>
                             <ListItemIcon>
                               <HighlightOffIcon/>
                             </ListItemIcon>
@@ -522,11 +524,11 @@ function RRuleEditor(props: RRuleEditorProps){
                     <List>
                       {bymonth.map((mon, i) => {
                         return (<ListItem disablePadding>
-                          <ListItemText primary={`${getMonthString(mon)}`}/>
                           <ListItemButton onClick={() => {
                             const [months, modified] = removeDay(mon, bymonth.slice());
                             if (modified) setBymonth(months);
                           }}>
+                            <ListItemText primary={`${getMonthString(mon)}`}/>
                             <ListItemIcon>
                               <HighlightOffIcon/>
                             </ListItemIcon>
@@ -632,7 +634,6 @@ function RRuleEditor(props: RRuleEditorProps){
                       }
                       
                       return (<ListItem disablePadding>
-                        <ListItemText primary={str}/>
                         <ListItemButton onClick={() => {
                           let tmp = byweekday.slice();
                           tmp.splice(tmp.findIndex((wday) => {
@@ -640,6 +641,7 @@ function RRuleEditor(props: RRuleEditorProps){
                           }), 1);
                           setByweekday(tmp);
                         }}>
+                          <ListItemText primary={str}/>
                           <ListItemIcon>
                             <HighlightOffIcon/>
                           </ListItemIcon>
@@ -653,11 +655,11 @@ function RRuleEditor(props: RRuleEditorProps){
                   <List>
                     {bymonth.map((mon, i) => {
                       return (<ListItem disablePadding>
-                        <ListItemText primary={`${getMonthString(mon)}`}/>
                         <ListItemButton onClick={() => {
                           const [months, modified] = removeDay(mon, bymonth.slice());
                           if (modified) setBymonth(months);
                         }}>
+                          <ListItemText primary={`${getMonthString(mon)}`}/>
                           <ListItemIcon>
                             <HighlightOffIcon/>
                           </ListItemIcon>
@@ -676,7 +678,7 @@ function RRuleEditor(props: RRuleEditorProps){
               setInterval(val || 1);
             }}/>
             
-            <RadioGroup aria-label='Choice of month repetition type' id='monthRepetitionChoice'>
+            <RadioGroup aria-label='Choice of month repetition type' id='monthRepetitionChoice' defaultValue={repetitionType}>
               <FormControlLabel value={RepetitionType.DAYS} control={<Radio onChange={(e) => {
                 if (e.target.checked) setRepetitionType(RepetitionType.DAYS);
               }}/>} label='On the given days of the month'/>
@@ -751,11 +753,11 @@ function RRuleEditor(props: RRuleEditorProps){
                                     'th';
                                     
                       return (<ListItem disablePadding>
-                        <ListItemText primary={`The ${day === -1 ? 'last' : day}${suffix}`}/>
                         <ListItemButton onClick={() => {
                           const [days, modified] = removeDay(day, bymonthday.slice());
                           if (modified) setBymonthday(days);
                         }}>
+                          <ListItemText primary={`The ${day === -1 ? 'last' : day}${suffix}`}/>
                           <ListItemIcon>
                             <HighlightOffIcon/>
                           </ListItemIcon>
@@ -830,7 +832,6 @@ function RRuleEditor(props: RRuleEditorProps){
                   }
                   
                   return (<ListItem disablePadding>
-                    <ListItemText primary={str}/>
                     <ListItemButton onClick={() => {
                       let tmp = byweekday.slice();
                       tmp.splice(tmp.findIndex((wday) => {
@@ -838,6 +839,7 @@ function RRuleEditor(props: RRuleEditorProps){
                       }), 1);
                       setByweekday(tmp);
                     }}>
+                      <ListItemText primary={str}/>
                       <ListItemIcon>
                         <HighlightOffIcon/>
                       </ListItemIcon>
@@ -893,10 +895,10 @@ function RRuleEditor(props: RRuleEditorProps){
 
         {/* Datetime picker to choose when the repetition ends, in local time, or how many repetitions to do, with an option to set it to indefinite */}
         <FormLabel id='repetitionEndCheckLabel'>Choose end of repetition</FormLabel>
-        <RadioGroup aria-labelledby='repetitionEndCheckLabel' name='repetitionEndCheck' id='repetitionEndCheck'>
+        <RadioGroup aria-labelledby='repetitionEndCheckLabel' name='repetitionEndCheck' id='repetitionEndCheck' defaultValue={endType}>
           <FormControlLabel value={EndType.NONE} control={<Radio onChange={(e) => {
             if (e.target.checked) setEndType(EndType.NONE);
-          }} />} label='Indefinite'/>
+          }} />} label={offset ? 'Until stopped' : 'Indefinite'}/>
 
           <FormControlLabel value={EndType.COUNT} control={<Radio onChange={(e) => {
             if (e.target.checked) setEndType(EndType.COUNT);
@@ -944,7 +946,10 @@ function RRuleEditor(props: RRuleEditorProps){
           rruleData.count = endType === EndType.COUNT ? count : undefined;
           props.onSubmit(rruleData, offset);
         }}>
-          Save
+          Save repetition
+        </Button>
+        <Button onClick={props.onDelete}>
+          Delete repetition
         </Button>
     </Box>
   )

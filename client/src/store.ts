@@ -3,6 +3,7 @@ import { useLocalStorage } from './Hooks/useLocalStorage.ts'
 import { datetime, RRule, RRuleSet, rrulestr } from 'rrule'
 import type {} from '@mui/x-date-pickers/themeAugmentation';
 import {createTheme} from '@mui/material';
+import { Dayjs } from 'dayjs';
 
 const theme = createTheme({
   components: {
@@ -25,8 +26,8 @@ const theme = createTheme({
 export interface Note {
     id : number,
     title : string,
-    creationDate : Date,
-    lastEdited : Date,
+    creationDate : Dayjs,
+    lastEdited : Dayjs,
     categories : string[],
     text : string,
     user : number
@@ -126,7 +127,12 @@ export const useNoteStore = create<Notes>((set, get) => ({
                 .entries(state.notes)
                 .map(([noteId, note]) => [
                     noteId, 
-                    { ...note, categories : note.categories.filter((c) => c !== trimmed_category)}]));
+                    { 
+                        ...note, 
+                        categories : note.categories.filter((c) => c !== trimmed_category),
+                        lastEdited: note.lastEdited ?? (window.timeMachine as Dayjs) // ensure lastEdited is always Dayjs
+                    }
+                ]));
 
             const newState = ({
                 notes : {...newNotes},
@@ -141,13 +147,23 @@ export const useNoteStore = create<Notes>((set, get) => ({
 
     updateText(noteId, text) {
         set((state) => {
-            const newState = ({
-                notes : {...state.notes, [noteId] : {...state.notes[noteId], text : text, lastEdited : new Date()}}
-            })
+            const note = state.notes[noteId];
+            if (!note) return state;
+            const newState = {
+                notes: {
+                    ...state.notes,
+                    [noteId]: {
+                        ...note,
+                        text: text,
+                        lastEdited: window.timeMachine as Dayjs 
+                    }
+                }
+            };
 
-            useLocalStorage('notes').setItem(newState)
+            useLocalStorage('notes').setItem(newState);
 
-            return newState});
+            return newState;
+        });
     },
 
     addCategoryToNote(noteId, category) {
@@ -201,7 +217,7 @@ export const useNoteStore = create<Notes>((set, get) => ({
     setTitle(noteId, newTitle) {
         set((state) => {
             const newState = {
-                notes : {...state.notes, [noteId] : {...state.notes[noteId], title : newTitle, lastEdited : new Date()}}
+                notes : {...state.notes, [noteId] : {...state.notes[noteId], title : newTitle, lastEdited : window.timeMachine as Dayjs}}
             }
 
             useLocalStorage('notes').setItem(newState)
@@ -285,4 +301,9 @@ export interface Duration {
     hours: number,
     minutes: number,
     seconds: number
+}
+
+export interface NotificationScheme {
+    id: number,
+    
 }

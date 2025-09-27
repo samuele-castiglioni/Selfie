@@ -11,6 +11,7 @@ import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
 import MonkeyPic from './Components/Home/images/Macaca_nigra_self-portrait_large.jpg';
 import TimeMachineApp from './Calendar/TimeMachineApp.tsx';
+import { Outlet } from "react-router";
 
 function App() 
 {
@@ -33,7 +34,6 @@ function App()
     }, [token, navigate]); 
 
   return (
-    <AuthProvider>
       <div className="App">
         <header role="banner">
           <h1>Selfie</h1>
@@ -58,9 +58,9 @@ function App()
           </Link>
         </nav>
 
-      </div>
-    </AuthProvider>
+        <Outlet />
 
+      </div>
   );
 }
 

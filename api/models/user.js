@@ -25,6 +25,18 @@ const userSchema = new mongoose.Schema({
     type: String,
     required: true,
   },
+  email: {
+    type: String,
+    required: false
+  },
+  cellphone: {
+    type: String,
+    required: false
+  },
+  subscriptions: {
+    type: [Schema.Types.ObjectId],
+    required: false,
+  }
 });
 
 module.exports = mongoose.model('User', userSchema);

@@ -31,7 +31,8 @@ export default function NoteBox ({currentNoteId, category} : props) {
             </div>
     }
     
-    return(<>
+    return(
+        <>
             {filteredList().map((noteId) => <BoxContent key={noteId} noteId={noteId}/>)}
         </>
     );
