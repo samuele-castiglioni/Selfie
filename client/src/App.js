@@ -11,6 +11,7 @@ import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
 import MonkeyPic from './Components/Home/images/Macaca_nigra_self-portrait_large.jpg';
 import TimeMachineApp from './Calendar/TimeMachineApp.tsx';
+import { Outlet } from "react-router";
 
 function App() 
 {
@@ -57,6 +58,8 @@ function App()
             Go to login page
           </Link>
         </nav>
+
+        <Outlet />
 
       </div>
     </AuthProvider>
