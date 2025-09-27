@@ -17,57 +17,68 @@ client/ contains frontend through React
 `sudo docker run -d -p 27017:27017 --name mongodb mongo:6.0`
 2. start
 `sudo docker start mongodb`
-3. verify if running
+3. use
 `mongosh`
 4. in app.js, set const mongoDB to local 
 
 ### Run project locally
-1. change the variables under // SWITCH to config for your local network in api/index.js and client/src/index.tsx 
-2. in .env
-`MONGODB_URI=mongodb://localhost:27017/`
-3. build the client if it has been changed
-4. In api/ 
+1. change the variables under SWITCH in 
+    - api/config.env
+    - api/index.js
+    - client/src/index.tsx
+2. build the client if it has been changed
+3. In api/ 
 `node index.js`
-5. launch mongodb
+4. launch mongodb
 6. on your browser
 `http://localhost:8000` 
 
 ## Connect to Uni network
 
 ### Send code to DISI computer
-1. Delete the project from DISI computer
-2. `ssh your.name@computer_name.cs.unibo.it`
-3. `cd /home/web/site242509/html`
-4. delete everything (except /demo_prof)
+1. connect to DISI computer
+`ssh your.name@computer_name.cs.unibo.it`
+2. `cd /home/web/site242509/html`
+3. delete project from DISI computer
 `ls | grep -xvF demo_prof | xargs rm -rf --` 
-5. build the client (if it has been changed)
-6. delete server.tar.gz on local
-7. in api/
-`tar -czvf server.tar.gz *`
-8. `scp server.tar.gz your.name@computer_name.cs.unibo.it:/home/web/site242509/html`
-9. `tar -xzvf server.tar.gz`
-10. change permissions so others can delete and upgrade the project 
-`chmod 777 *`
+4. build the client (if it has been changed)
+5. delete server.tar.gz on local
+6. in api/
+`tar -czvf ~/server.tar.gz *`
+7. `scp server.tar.gz your.name@computer_name.cs.unibo.it:/home/web/site242509/html`
+8. `tar -xzvf server.tar.gz`
+9. change permissions so others can delete and upgrade the project 
+`chmod -R 777 *`
 
 ### Run site on DISI Server
-1. change the variables under // SWITCH to config for the DISI network 
-2. in .env
-`MONGODB_URI=mongodb://site242509:ig0Zei9X@mongo_site242509:27017/admin`
-3. ssh to your uni account
+1. change the variables under SWITCH in 
+    - api/config.env
+    - api/index.js
+    - client/src/index.tsx
+2. build the client if it has been changed
+3. send code to DISI computer
+4. ssh to your uni account
 `ssh your.name@computer_name.cs.unibo.it`
-2. connect to gocker
+5. connect to gocker
 `ssh your.name@gocker.cs.unibo.it`
-5. if an old version is running, stop it with
+  password: your university password
+6. if an old version is running, stop it with
 `stop site site242509`
-6. start site with node
+7. start site with node
 `start node-22 site242509 index.js`
+8. running on:
+`https://site242509.tw.cs.unibo.it/`
 
 optional:
 - gocker help
 `help`
 `help [command]`
-- verify if running
-`https://site242509.tw.cs.unibo.it/`
+- gocker logs
+`logs site242509`
+logs site242509
+`/home/web/site242509/log/`
+- password for mongosh:
+'ig0Zei9X'
 
 ## Authors
 - Samuele Castiglioni

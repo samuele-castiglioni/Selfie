@@ -15,14 +15,14 @@ const useUserProfile = () => {
         setLoading(false);
         return;
       }
-      console.log('token1 =', token);
+      console.log('token =', token);
 
   // decode Token --> Object Id
       let userID;
       try {
         const decodedToken = jwtDecode(token);
         userID = decodedToken.userId;
-        console.log('userID1=', userID);
+        console.log('userID =', userID);
       } 
       catch (error) {
         setError('Failed to decode JWT.');
