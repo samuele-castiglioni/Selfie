@@ -12,8 +12,8 @@ const userIdRouter = require('./routes/users');
 // delete alternative at deployment
 
 // SWITCH
-require('dotenv').config({ path: '/Users/antoniotarnita/Documents/GitHub/Progetto_TW/api/config.env' }) 
-require('dotenv').config({ path: '/home/web/site242509/html/config.env' })
+require('dotenv').config({ path: 'config.env' }) 
+//require('dotenv').config({ path: '/home/web/site242509/html/config.env' })
 
 const db = require('./config/dbConfig');
 

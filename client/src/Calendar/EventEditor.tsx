@@ -6,7 +6,6 @@ import 'dayjs/locale/en-gb'
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import dayjs, { Dayjs } from 'dayjs';
 import utc from 'dayjs/plugin/utc';
-import { Button, prop } from '@mdxeditor/editor';
 import RRuleEditor, { RRuleData, rrulefromString, rruletoString } from '../RRule/RRuleEditor.tsx';
 import NotificationEditor, { DBNotification, fromDBNotification, NotificationData, toDBNotification } from '../Notifications/NotificationEditor.tsx';
 
