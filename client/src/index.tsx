@@ -21,6 +21,7 @@ import dayjs, { Dayjs } from 'dayjs';
 import { subscribeToPushNotifications } from './subscribeToPushNotifications.ts';
 import RRuleEditor from './RRule/RRuleEditor.tsx';
 
+import { getUserID } from './getUserID.ts';
 
 declare global {
   interface Window {
@@ -28,6 +29,7 @@ declare global {
     timeMachine: Dayjs | undefined, // this global variable sets the current time used by the application, if undefined use system time
     subscribe: () => Promise<void>;
     broadcast: () => Promise<void>;
+    getUserID: () => Promise<string>;
   }
 }
 
@@ -93,5 +95,6 @@ if("serviceWorker" in navigator){
 }
 
 window.subscribe = async () => await subscribeToPushNotifications();
+window.getUserID = async () => await getUserID();
 
 window.subscribe();
