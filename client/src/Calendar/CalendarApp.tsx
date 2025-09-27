@@ -78,73 +78,85 @@ function CalendarApp(){
         eventClick={handleEventClick}
       />
       <Modal
-        open={date !== undefined && !newEvent}
+        open={date !== undefined && !newEvent && event === undefined}
+        onClose={() => {
+          setDate(undefined);
+        }}
         aria-labelledby={`Event choice on date ${date?.date()}/${date?.month()}/${date?.year()}`}
       >
-        <List>
-          {events.filter((e) => {
-            return e.start.isSame(date);
-          }).map((e) => {
-            return (<ListItem>
-              <ListItemButton onClick={() => {
-                setEvent(e);
-                setDate(undefined);
-              }}>
-                <ListItemText primary={`Edit ${e.title}`}/>
-              </ListItemButton>
-            </ListItem>)
-          })}
+        <Box sx={{bgcolor: 'white'}}>
+          <List>
+            {events.filter((e) => {
+              return e.start.isSame(date);
+            }).map((e) => {
+              return (<ListItem>
+                <ListItemButton onClick={() => {
+                  setEvent(e);
+                  setDate(undefined);
+                }}>
+                  <ListItemText primary={`Edit ${e.title}`}/>
+                </ListItemButton>
+              </ListItem>)
+            })}
 
-          <ListItem>
-            <ListItemButton onClick={() => {
-              setNewEvent(true);
-            }}>
-              <ListItemIcon>
-                <AddCircleIcon />
-              </ListItemIcon>
-              <ListItemText primary='Create new event'/>
-            </ListItemButton>
-          </ListItem>
-        </List>
+            <ListItem>
+              <ListItemButton onClick={() => {
+                setNewEvent(true);
+              }}>
+                <ListItemIcon>
+                  <AddCircleIcon />
+                </ListItemIcon>
+                <ListItemText primary='Create new event'/>
+              </ListItemButton>
+            </ListItem>
+          </List>
+        </Box>
       </Modal>
       <Modal
         open={event !== undefined || newEvent}
         onClose={() => {
+          setDate(undefined);
           setEvent(undefined);
           setNewEvent(false);
         }}
         aria-labelledby={`Editing ${event ? `event ${event.title}` : 'new event'}`}
-      >
-        <EventEditor date={event?.start || date || dayjs(window.timeMachine)} 
-          onSave={async (e: CalendarEvent) => {
-            const tmp = events.slice();
-            if (newEvent) {
-              try {
-                e.id = await postEvent(e);
-                tmp.push(e);
-              } catch (err) {
-                
-              }
-            } else {
-              try {
-                putEvent(e);
-                tmp.splice(tmp.findIndex((val) => val.id === e.id), 1, e);
-              } catch (err) {
+        disableScrollLock={false}
+        sx={{overflowY: 'scroll'}}
+        >
+        <Box sx={{bgcolor: 'white'}}>
+          <EventEditor 
+            date={event?.start || date || dayjs(window.timeMachine)} 
+            event={event}
+            onSave={async (e: CalendarEvent) => {
+              const tmp = events.slice();
+              if (newEvent) {
+                try {
+                  e.id = await postEvent(e);
+                  tmp.push(e);
+                } catch (err) {
+                  
+                }
+              } else {
+                try {
+                  putEvent(e);
+                  tmp.splice(tmp.findIndex((val) => val.id === e.id), 1, e);
+                } catch (err) {
 
+                }
               }
-            }
-            setEvents(tmp);
-            setEvent(undefined);
-            setNewEvent(false);
-          }}
-          onDelete={() => {
-            if (!newEvent && event){
-              deleteEvent({...event});
-            }
-            setEvent(undefined);
-            setNewEvent(false);
-          }}
-        />
+              setEvents(tmp);
+              setEvent(undefined);
+              setNewEvent(false);
+            }}
+            onDelete={() => {
+              if (!newEvent && event){
+                deleteEvent({...event});
+              }
+              setEvent(undefined);
+              setNewEvent(false);
+            }}
+          />
+        </Box>
       </Modal>
     </Box>
   )

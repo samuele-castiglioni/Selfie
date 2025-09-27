@@ -19,6 +19,7 @@ async function connectDB()
   {
     console.error('Error connecting to MongoDB:', err);
     console.log('Log errore:', err);
+    // TODO keep or delete?
     //process.exit(1); // Exit process with failure
   }
 }

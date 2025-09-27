@@ -20,6 +20,7 @@ import dayjs, { Dayjs } from 'dayjs';
 
 import RRuleEditor from './RRule/RRuleEditor.tsx';
 
+import { getUserID } from './getUserID.ts';
 import "./subscribeToPushNotifications.ts";
 
 declare global {
@@ -28,6 +29,7 @@ declare global {
     timeMachine: Dayjs | undefined, // this global variable sets the current time used by the application, if undefined use system time
     subscribe: () => Promise<void>;
     broadcast: () => Promise<void>;
+    getUserID: () => Promise<string>;
   }
 }
 
@@ -87,5 +89,14 @@ root.render(
 // to log results (for example: reportWebVitals(console.log))
 // or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
 reportWebVitals();
+
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("/service-worker.js", { scope : '/' })
+    .then((registration) => console.log("Service worker registered with scope: ", registration.scope))
+    .catch((error) => console.log("Service worker registration failed.", error))
+}
+
+window.subscribe = async () => await subscribeToPushNotifications();
+window.getUserID = async () => await getUserID();
 
 window.subscribe();

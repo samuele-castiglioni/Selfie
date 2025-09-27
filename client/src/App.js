@@ -34,7 +34,6 @@ function App()
     }, [token, navigate]); 
 
   return (
-    <AuthProvider>
       <div className="App">
         <header role="banner">
           <h1>Selfie</h1>
@@ -62,8 +61,6 @@ function App()
         <Outlet />
 
       </div>
-    </AuthProvider>
-
   );
 }
 
