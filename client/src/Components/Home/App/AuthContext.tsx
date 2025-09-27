@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const AuthContext = createContext(null);
 
@@ -21,8 +22,18 @@ export const AuthProvider = ({ children }) => {
     setToken: saveToken, // Expose the saveToken function as setToken
   };
 
+//  // TODO working here
+//  // TODO add it to button
+//  const logout = () => {
+//    localStorage.removeItem('token');
+//    
+//    alert('You are being redirected to login page');
+//    navigate('/login');
+//};
+
+//    <AuthContext.Provider value={ contextValue, logout }>
   return (
-    <AuthContext.Provider value={contextValue}>
+    <AuthContext.Provider value={ contextValue }>
       {children}
     </AuthContext.Provider>
   );

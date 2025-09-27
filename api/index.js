@@ -12,7 +12,7 @@ const userIdRouter = require('./routes/users');
 // delete alternative at deployment
 
 // SWITCH
-require('dotenv').config({ path: 'config.env' }) 
+require('dotenv').config({ path: '/home/samuele/Projects/Progetto_TW/api/config.env' }); // Sam's local
 //require('dotenv').config({ path: '/home/web/site242509/html/config.env' })
 
 const db = require('./config/dbConfig');
@@ -73,7 +73,7 @@ async function startServer()
 {
   
   // connect to mongo
-  //await db.connectDB();
+  await db.connectDB();
 
   const PORT = process.env.PORT || 8000;
   app.listen(PORT);
