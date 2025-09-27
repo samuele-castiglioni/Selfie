@@ -1,29 +1,138 @@
+const mongoose = require('mongoose');
 const Event = require('../models/event');
-const Notification = require('../models/notification')
+const Notification = require('../models/notification');
+const User = require('../models/user');
 const asyncHandler = require('express-async-handler');
 
 exports.eventList =(req, res, next) => {
     res.send(`Requested all events`);
 }
 
-exports.userEventList = (req, res, next) => {
-
-    var tmp = [{id:3, start: new Date('2025-06-19T10:00:00'), end: new Date('2025-06-19T12:00:00'), location: 'here', notification:'none'}]
-    res.json(tmp);
+exports.userEventList = async (req, res, next) => {
+    const eventsD = await Event.find({user: req.params.userID});
+    let eventIDs = [];
+    const events = eventsD.map((doc) => {
+        let event = doc.toObject();
+        eventIDs.push(event._id);
+        return event;
+    })
+    const notificationsD = await Notification.find({event: {$in: eventIDs}});
+    notificationsD.forEarch((doc) => {
+        let notification = doc.toObject();
+        const i = events.findIndex((e) => {
+            return e._id === notification.event;
+        });
+        notification.ack = undefined;
+        notification.event = undefined;
+        notification._id = undefined;
+        notification.__v = undefined;
+        events[i].notification = notification;
+    });
+    res.json(events.map((e) => {
+        e._id = undefined;
+        e.__v = undefined;
+        e.user = undefined;
+        return e;
+    }));
 }
 
 exports.eventGET = (req, res, next) => {
     res.send(`Requested event ${req.params.eventID} of user ${req.params.userID}`);
 }
 
-exports.eventPOST = (req, res, next) => {
-    
+exports.eventPOST = async (req, res, next) => {
+    if (!User.exists({_id: req.params.userID})) {
+        return next(new Error('Nonexistent user'));
+    }
+
+    const e = {
+        title: req.body.title,
+        start: req.body.start,
+        end: req.body.end,
+        rrule: req.body.rrule,
+        location: req.body.location,
+        activity: req.body.activity,
+        user: req.params.userID
+    }
+    const event = new Event(e);
+    await event.save();
+    if (req.body.notification){
+        const n = {
+            date: req.body.notification.date,
+            repeat: req.body.notification.repeat,
+            methods: req.body.notification.methods.slice(),
+            ack: false,
+            event: event._id
+        }
+        const notification = new Notification(n);
+        await notification.save();
+    }
+    res.send(event.id);
 }
 
-exports.eventPUT = (req, res, next) => {
+exports.eventPUT = async (req, res, next) => {
+    if (!User.exists({_id: req.params.userID})) {
+        return next(new Error('Nonexistent user'));
+    }
+    const event = await Event.findById(req.params.eventID);
+    if (event === null) {
+        return next(new Error('Nonexistent event'))
+    }
+    if (event.user !== req.params.userID) {
+        return next(new Error('Mismatching user and event'));
+    }
+    const e = {
+        title: req.body.title,
+        start: req.body.start,
+        end: req.body.end,
+        rrule: req.body.rrule,
+        location: req.body.location,
+        activity: req.body.activity,
+    }
+    event.set(e);
+
+    if (!req.body.notification) {
+        await Notification.findOneAndDelete({event: req.params.eventID});
+        return next();
+    }
+    const n = {
+        methods: req.body.notification.methods.slice(),
+        repeat: req.body.notification.repeat,
+        date: req.body.notification.date,
+        ack: false,
+        event: event._id
+    }
+    const notif = await Notification.findOne({event: event._id})
     
+    if (notif === null) {
+        await new Notification(n).save();
+        return next();
+    }
+
+    const notification = notif.toObject();
+    let mod = false;
+    if (n.repeat !== notification.repeat) {
+        mod = true;
+        notif.set('repeat', n.repeat);
+    }
+    if (n.date !== notification.date) {
+        mod = true;
+        notif.set('date', n.date);
+    }
+    if (n.methods.length !== notif.methods.length || n.methods.some(m => notif.methods.every(method => m !== method))){
+        mod = true;
+        notif.set('methods', n.methods);
+    }
+    if (mod) {
+        notif.set('ack', false);
+    }
+    await notif.save();
+    res.send(event.id);
 }
 
-exports.eventDELETE = (req, res, next) => {
-
+exports.eventDELETE = async (req, res, next) => {
+    const event = await Event.findById(req.params.eventID);
+    if (event.user.toString() !== req.params.userID) return next(new Error('Mismatching user and event'))
+    await Notification.findOneAndDelete({event: req.params.eventID});
+    await Event.findByIdAndDelete(req.params.eventID);
 }

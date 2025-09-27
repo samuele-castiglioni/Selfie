@@ -5,15 +5,18 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import 'dayjs/locale/en-gb'
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import dayjs, { Dayjs } from 'dayjs';
+import utc from 'dayjs/plugin/utc';
 import { Button, prop } from '@mdxeditor/editor';
-import RRuleEditor, { RRuleData, rruletoString } from '../RRule/RRuleEditor';
-import NotificationEditor, { NotificationData } from '../Notifications/NotificationEditor';
+import RRuleEditor, { RRuleData, rrulefromString, rruletoString } from '../RRule/RRuleEditor';
+import NotificationEditor, { DBNotification, fromDBNotification, NotificationData, toDBNotification } from '../Notifications/NotificationEditor';
 
 import Box from '@mui/material/Box';
 import Checkbox from '@mui/material/Checkbox';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import TextField from '@mui/material/TextField';
 import { EventInput } from '@fullcalendar/core/index.js';
+
+dayjs.extend(utc);
 
 export type CalendarEvent = {
   start: Dayjs,
@@ -26,11 +29,52 @@ export type CalendarEvent = {
   location?: string
 }
 
+export type DBEvent = {
+    title: string;
+    start: string;
+    end?: string;
+    rrule?: string;
+    location?: string;
+    activity?: boolean;
+    notification?: DBNotification;
+}
+
 export type EventProps = {
   event?: CalendarEvent,
   date: Dayjs,
   activity?: boolean,
   onSave: (CalendarEvent) => void,
+  onDelete: () => void,
+}
+
+export const toDBEvent = (event: CalendarEvent) : DBEvent => {
+  const e: DBEvent = {
+    title: event.title,
+    start: event.start.utc().toISOString(),
+    end: event.end?.utc().toISOString(),
+    rrule: event.rrule ? rruletoString(event.rrule) : undefined,
+    location: event.location,
+    activity: event.activity,
+    notification: event.notification ? toDBNotification(event.notification) : undefined
+  }
+
+  return e;
+}
+
+export const fromDBEvent = (event: DBEvent, id: string) : CalendarEvent => {
+  const start = dayjs(event.start);
+  const e: CalendarEvent= {
+    id: id,
+    title: event.title,
+    start: start,
+    end: event.end ? dayjs(event.end) : undefined,
+    activity: event.activity,
+    location: event.location,
+    rrule: event.rrule ? rrulefromString(event.rrule) : undefined,
+    notification: event.notification ? fromDBNotification(event.notification, start) : undefined
+  }
+
+  return e;
 }
 
 export const toFullCalendarEvent = (event: CalendarEvent) : EventInput => {
@@ -152,8 +196,11 @@ export default function EventEditor (props : EventProps) {
         (<RRuleEditor
           long={true}
           initialState={rrule || {type: 'date', dtstart: start}}
-          onSubmit={(rruleData, offset) => {
+          onSubmit={(rruleData) => {
             setRRule(rruleData);
+          }}
+          onDelete={() => {
+            setRRule(undefined);
           }}
         />) : null
       }
@@ -168,10 +215,13 @@ export default function EventEditor (props : EventProps) {
           onSave={(notif) => {
             setNotification(notif);
           }}
+          onDelete={() => {
+            setNotification(undefined);
+          }}
         />) : null}
 
-
       <Button onClick={handleSave}>Save Event</Button>
+      <Button onClick={props.onDelete}>Delete Event</Button>
     </Box>
   )
 }

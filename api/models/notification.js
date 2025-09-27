@@ -6,7 +6,7 @@ const NotificationSchema = new Schema({
     methods: {type: [String], required: true},
     repeat: {type: String, required: false},
     ack: {type: Boolean, required: false},
-    event: {type: Schema.Types.ObjectId, required: true},
+    event: {type: Schema.Types.ObjectId, required: true, unique: true},
 });
 
 module.exports = mongoose.model('Notification', NotificationSchema);
