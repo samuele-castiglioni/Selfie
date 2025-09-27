@@ -33,37 +33,35 @@ function App()
         navigate('/home'); 
     }, [token, navigate]); 
 
-  // TODO is the AuthProvider here needed? 
+  // TODO is the AuthProvider in return needed? 
   return (
-    <AuthProvider>
-      <div className="App">
-        <header role="banner">
-          <h1>Selfie</h1>
-        </header>
+    <div className="App">
+      <header role="banner">
+        <h1>Selfie</h1>
+      </header>
 
-        <img src={MonkeyPic} alt="monkey smiling to camera" style={{ position: 'absolute', top: 0, left: 0, width: '20%', height: 'auto' }} />
+      <img src={MonkeyPic} alt="monkey smiling to camera" style={{ position: 'absolute', top: 0, left: 0, width: '20%', height: 'auto' }} />
 
-        <TimeMachineApp/>
+      <TimeMachineApp/>
 
-        <GetNotificationsPermission/>
-        <button
-          onClick={() => {
-            // TODO FIXME for deployment
-            new Notification("HEY", {
-              body : "BRUHH"
-            })
-        }}> NOTIFICATION </button>
+      <GetNotificationsPermission/>
+      <button
+        onClick={() => {
+          // TODO FIXME for deployment
+          new Notification("HEY", {
+            body : "BRUHH"
+          })
+      }}> NOTIFICATION </button>
 
-        <nav>
-          <Link to="/login" className="home-button">
-            Go to login page
-          </Link>
-        </nav>
+      <nav>
+        <Link to="/login" className="home-button">
+          Go to login page
+        </Link>
+      </nav>
 
-        <Outlet />
+      <Outlet />
 
-      </div>
-    </AuthProvider>
+    </div>
   );
 }
 
