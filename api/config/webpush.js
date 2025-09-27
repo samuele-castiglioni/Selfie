@@ -1,9 +1,18 @@
-const webpush = require('web-push'); // npm i --save web-push @types/web-push
+const webpush = require('web-push');
 
 module.exports = () => {
+  const publicKey = process.env.PUBLIC_VAPID_KEY;
+  const privateKey = process.env.PRIVATE_VAPID_KEY;
+
+  if (!publicKey || !privateKey) throw new Error('VAPID keys are missing. Please check your .env file.');
+
+  try{
     webpush.setVapidDetails(
-        'mailto:your-email@example.com', // additional for error handling
-        process.env.PUBLIC_VAPID_KEY,
-        process.env.PRIVATE_VAPID_KEY
-    )
-}
+        `mailto:${process.env.GMAIL_USER}`, 
+        publicKey,
+        privateKey
+    );
+  }catch(error){
+    console.error('Error setting VAPID details:', error);
+  }
+};

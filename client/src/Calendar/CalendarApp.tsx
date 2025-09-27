@@ -10,8 +10,8 @@ import Box from '@mui/material/Box';
 import { Button, List, ListItem, ListItemButton, ListItemIcon, ListItemText, Modal } from '@mui/material';
 import AddCircleIcon from '@mui/icons-material/AddCircle';
 
-import RRuleEditor, {RRuleEditorProps} from '../RRule/RRuleEditor';
-import EventEditor, { CalendarEvent, DBEvent, EventProps, fromDBEvent, toDBEvent, toFullCalendarEvent } from './EventEditor';
+import RRuleEditor, {RRuleEditorProps} from '../RRule/RRuleEditor.tsx';
+import EventEditor, { CalendarEvent, DBEvent, EventProps, fromDBEvent, toDBEvent, toFullCalendarEvent } from './EventEditor.tsx';
 import dayjs, { Dayjs } from 'dayjs';
 
 function CalendarApp(){

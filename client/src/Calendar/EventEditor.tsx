@@ -7,8 +7,8 @@ import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import dayjs, { Dayjs } from 'dayjs';
 import utc from 'dayjs/plugin/utc';
 import { Button, prop } from '@mdxeditor/editor';
-import RRuleEditor, { RRuleData, rrulefromString, rruletoString } from '../RRule/RRuleEditor';
-import NotificationEditor, { DBNotification, fromDBNotification, NotificationData, toDBNotification } from '../Notifications/NotificationEditor';
+import RRuleEditor, { RRuleData, rrulefromString, rruletoString } from '../RRule/RRuleEditor.tsx';
+import NotificationEditor, { DBNotification, fromDBNotification, NotificationData, toDBNotification } from '../Notifications/NotificationEditor.tsx';
 
 import Box from '@mui/material/Box';
 import Checkbox from '@mui/material/Checkbox';
