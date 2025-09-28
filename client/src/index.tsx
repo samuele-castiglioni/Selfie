@@ -71,6 +71,11 @@ const router = createBrowserRouter([{
     path: '/calendar/',
     element: <CalendarApp/>,
     errorElement: <> internal_error </>
+  },
+  {
+    path: '/pomodoro',
+    element: <iframe src='/Pomodoro/pomodoro.html' title='pomodoro' style={{width: '100%', height: '100%', border: 'none'}}></iframe>,
+    errorElement: <> internal_error </>
   }
 ]}]);
 

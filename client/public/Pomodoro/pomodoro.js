@@ -1,11 +1,16 @@
 import dayjs from 'dayjs';
 
 const studyForm = document.getElementById('studyForm');
-const studyCyclesEl= document.getElementById('studyCycles');
+const studyCyclesEl = document.getElementById('studyCycles');
+const recommendedButton = document.getElementById('recommendedButton');
+
+
 // Al caricamento della pagina rimuove restTime se il numero di cicli non è ancora impostato o se è 1
 if (studyCyclesEl.value <= 1){
   document.getElementById('restTime').parentElement.remove();
 }
+
+
 // Aggiunge e rimuove dinamicamente l'input per il tempo di riposo
 studyCyclesEl.addEventListener('change', (event) => {
   event.preventDefault();
@@ -21,15 +26,30 @@ studyCyclesEl.addEventListener('change', (event) => {
   } else if(restEl && studyCyclesEl.value <= 1){
     restEl.parentElement.remove();
   }
+});
+
+
+// Il pulsante consigliato genera impostazioni di default in base al tempo disponibile inserito
+recommendedButton.addEventListener('click', (event) => {
+  const unit = document.getElementById('availableUnit').value;
+  if (!unit || (unit !== 'minutes' && unit!=='hours')) return;
+  const availableTime = unit === 'minutes' ? parseInt(document.getElementById('availableTime').value, 10) : 
+                        parseInt(document.getElementById('availableTime').value, 10) * 60;
+  const studyTime = document.getElementById('studyTime');
+  const restTime = document.getElementById('restTime');
+  if (availableTime < 40){
+  }
 })
+
+
 let working = false;
-let firstStart = 0;
+let firstStart = undefined;
 // Aggiunge un listener per l'evento di submit al form con id 'studyForm'
 studyForm.addEventListener('submit', (event) => {
   // Previene il comportamento di default dell'evento, che sarebbe il submit del form
   event.preventDefault();
   let delta = 0;
-  if (firstStart) delta = (dayjs(window.timeMachine()) - firstStart)/1000;
+  if (firstStart) delta = (firstStart.diff(dayjs(window.timeMachine)))/1000;
   else firstStart = dayjs(window.timeMachine());
   if (working) return;
   working = true;
@@ -54,7 +74,7 @@ studyForm.addEventListener('submit', (event) => {
   // Aggiunge il foglio di stile creato all'elemento head del documento
   document.head.appendChild(styleSheet)
   // Calcola il tempo di fine aggiungendo la durata del timer al tempo corrente
-  const start = dayjs(window.timeMachine());
+  const start = dayjs(window.timeMachine()).unix();
   const cycleTime = studyTime*60000 + restTime*60000;
   let passedCycles = 0;
   let resting;
@@ -62,7 +82,7 @@ studyForm.addEventListener('submit', (event) => {
   // Imposta un intervallo che si ripete ogni secondo
   
   let studyTimer = () => {
-    const now = dayjs(window.timeMachine());
+    const now = dayjs(window.timeMachine()).unix();
     // Calcola la differenza tra il tempo di fine di questo periodo di studio e il tempo corrente
     const difference = studyTime*60000 + start + passedCycles * cycleTime - now;
     // Se la differenza è minore o uguale a 0, ferma l'intervallo
@@ -100,7 +120,7 @@ studyForm.addEventListener('submit', (event) => {
   }
 
   let restTimer = () => {
-    const now = dayjs(window.timeMachine());
+    const now = dayjs(window.timeMachine()).unix();
     // Calcola la differenza tra il tempo di fine di questo periodo di pausa e il tempo corrente
     const difference = start + passedCycles * cycleTime - now;
     // Se la differenza è minore o uguale a 0, ferma l'intervallo

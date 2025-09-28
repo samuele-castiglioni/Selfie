@@ -39,6 +39,7 @@ export type CalendarEvent = {
 export type DBEvent = {
     title: string;
     start: string;
+    id?: string;
     end?: string;
     rrule?: string;
     location?: string;
@@ -62,16 +63,17 @@ export const toDBEvent = (event: CalendarEvent) : DBEvent => {
     rrule: event.rrule ? rruletoString(event.rrule) : undefined,
     location: event.location,
     activity: event.activity,
-    notification: event.notification ? toDBNotification(event.notification) : undefined
+    notification: event.notification ? toDBNotification(event.notification) : undefined,
+    id: event.id
   }
 
   return e;
 }
 
-export const fromDBEvent = (event: DBEvent, id: string) : CalendarEvent => {
+export const fromDBEvent = (event: DBEvent) : CalendarEvent => {
   const start = dayjs(event.start);
   const e: CalendarEvent= {
-    id: id,
+    id: event.id || '',
     title: event.title,
     start: start,
     end: event.end ? dayjs(event.end) : undefined,
@@ -117,13 +119,13 @@ const defaultDateTime = (date: Dayjs) => {
   date.minute(0);
   date.second(0);
   date.millisecond(0);
-  return dayjs(date);
+  return date;
 }
 
 export default function EventEditor (props : EventProps) {
   const [title, setTitle] = useState<string>(props.event?.title || '');
   const [start, setStart] = useState<Dayjs>(props.event?.start || defaultDateTime(props.date));
-  const [end, setEnd] = useState<Dayjs | undefined>(props.event?.end);
+  const [end, setEnd] = useState<Dayjs | undefined>(props.event?.end || start);
   const [rrule, setRRule] = useState<RRuleData | undefined>(props.event?.rrule);
   const [notification, setNotification] = useState<NotificationData | undefined>(props.event?.notification);
   const [type, setType] = useState<EventType>(() => {
@@ -212,6 +214,10 @@ export default function EventEditor (props : EventProps) {
         }}/>
       </LocalizationProvider>
       ) : null}
+
+      <TextField variant='outlined' label='Location (optional)' value={location} onChange={(e) => {
+        setLocation(e.target.value || undefined);
+      }}/>
 
       <FormControlLabel control={<Checkbox checked={repeat} onChange={(e) => {
         setRepeat(e.target.checked);

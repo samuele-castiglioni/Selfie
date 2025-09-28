@@ -38,14 +38,14 @@ function CalendarApp(props: CalendarProps){
   
   useEffect(() => {
     if (loading || error) return;
-    window.APIHost.get<DBEvent[]>(`/api/users/${userData}/events`)
+    window.APIHost.get<DBEvent[]>(`/api/users/${userData?.id}/events`)
     .then((res) => {
       setEvents(res.data.map((e) => {
-        return fromDBEvent(e, userData);
+        return fromDBEvent(e);
       }))
       console.log(`Got events for user ${userData}`);
       console.log(res.data.map((e) => {
-        return fromDBEvent(e, userData);
+        return fromDBEvent(e);
       }))
     })
     .catch((err) => {
@@ -64,16 +64,20 @@ function CalendarApp(props: CalendarProps){
 
   const postEvent = async (event: CalendarEvent) : Promise<string> => {
     const e = toDBEvent(event);
-    return window.APIHost.post(`/api/users/${userData}/events`, e);
+    return window.APIHost.post(`/api/users/${userData?.id}/events`, e);
   }
 
   const putEvent = async (event: CalendarEvent) => {
+    console.log('modifying event');
+    console.log(event);
     const e = toDBEvent(event);
-    window.APIHost.put(`/api/users/${userData}/events/${event.id}`, e);
+    window.APIHost.put(`/api/users/${userData?.id}/events/${event.id}`, e);
   }
 
   const deleteEvent = (event: CalendarEvent) => {
-    window.APIHost.delete(`/api/users/${userData}/events/${event.id}`);
+    console.log('deleting event');
+    console.log(event);
+    window.APIHost.delete(`/api/users/${userData?.id}/events/${event.id}`);
     const tmp = events.slice();
     tmp.splice(events.findIndex((val) => val.id === event.id), 1);
     setEvents(tmp);
@@ -104,21 +108,21 @@ function CalendarApp(props: CalendarProps){
       />
       {props.small ? null : 
       <Modal
-      open={date !== undefined && !newEvent && event === undefined}
-      onClose={() => {
-        setDate(undefined);
-      }}
-      aria-labelledby={`Event choice on date ${date?.date()}/${date?.month()}/${date?.year()}`}
+        open={date !== undefined && !newEvent && event === undefined}
+        onClose={() => {
+          setDate(undefined);
+        }}
+        aria-labelledby={`Event choice on date ${date?.date()}/${date?.month()}/${date?.year()}`}
       >
         <Box sx={{bgcolor: 'white'}}>
           <List>
             {events.filter((e) => {
-              return e.start.isSame(date);
+              return (e.start.year() === date?.year() && e.start.month() === date.month() && e.start.date() === date.date());
             }).map((e) => {
               return (<ListItem>
                 <ListItemButton onClick={() => {
-                  setEvent(e);
                   setDate(undefined);
+                  setEvent(e);
                 }}>
                   <ListItemText primary={`Edit ${e.title}`}/>
                 </ListItemButton>
@@ -141,15 +145,15 @@ function CalendarApp(props: CalendarProps){
       }
       {props.small ? null :
       <Modal
-      open={event !== undefined || newEvent}
-      onClose={() => {
-        setDate(undefined);
-        setEvent(undefined);
-        setNewEvent(false);
-      }}
-      aria-labelledby={`Editing ${event ? `event ${event.title}` : 'new event'}`}
-      disableScrollLock={false}
-      sx={{overflowY: 'scroll'}}
+        open={event !== undefined || newEvent}
+        onClose={() => {
+          setDate(undefined);
+          setEvent(undefined);
+          setNewEvent(false);
+        }}
+        aria-labelledby={`Editing ${event ? `event ${event.title}` : 'new event'}`}
+        disableScrollLock={false}
+        sx={{overflowY: 'scroll'}}
       >
         <Box sx={{bgcolor: 'white'}}>
           <EventEditor 
@@ -159,7 +163,7 @@ function CalendarApp(props: CalendarProps){
               const tmp = events.slice();
               if (newEvent) {
                 try {
-                  e.id = await postEvent(e);
+                  e.id = await postEvent({...e});
                   tmp.push(e);
                   console.log(`created new event with id ${e.id}`);
                 } catch (err) {
@@ -167,12 +171,14 @@ function CalendarApp(props: CalendarProps){
                 }
               } else {
                 try {
-                  putEvent(e);
+                  putEvent({...e});
                   tmp.splice(tmp.findIndex((val) => val.id === e.id), 1, e);
                 } catch (err) {
                   console.error(err);
                 }
               }
+              console.log('All events');
+              console.log(tmp);
               setEvents(tmp);
               setEvent(undefined);
               setNewEvent(false);
@@ -184,7 +190,7 @@ function CalendarApp(props: CalendarProps){
               setEvent(undefined);
               setNewEvent(false);
             }}
-            />
+          />
         </Box>
       </Modal>
       }

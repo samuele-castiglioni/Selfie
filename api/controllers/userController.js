@@ -5,10 +5,14 @@ exports.userList = (req, res, next) => {
     res.send(`@Everyone`);
 }
 
-exports.userGET = (req, res, next) => {
-  // TODO delete
-    console.log('in route');
-    res.send(req.params.userID);
+exports.userGET = async (req, res, next) => {
+  const userD = await User.findById(req.params.userID);
+  let user = userD.toObject()
+  user.password = undefined;
+  user.id = userD.id;
+  user._id = undefined;
+  user.__v = undefined;
+  res.json(user);
 }
 
 exports.userPOST = (req, res, next) => {

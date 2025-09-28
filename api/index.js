@@ -12,7 +12,8 @@ const userIdRouter = require('./routes/users');
 // delete alternative at deployment
 
 // SWITCH
-require('dotenv').config({ path: '/home/samuele/Projects/Progetto_TW/api/config.env' }); // Sam's local
+//require('dotenv').config({ path: '/home/samuele/Projects/Progetto_TW/api/config.env' }); // Sam's local
+require('dotenv').config({path: 'config.env'});
 //require('dotenv').config({ path: '/webapp/config.env' })
 
 const db = require('./config/dbConfig');

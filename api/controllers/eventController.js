@@ -9,15 +9,17 @@ exports.eventList =(req, res, next) => {
 }
 
 exports.userEventList = async (req, res, next) => {
+    console.log('requested all events of user ' + req.params.userID);
     const eventsD = await Event.find({user: req.params.userID});
     let eventIDs = [];
     const events = eventsD.map((doc) => {
         let event = doc.toObject();
+        event.id = doc.id;
         eventIDs.push(event._id);
         return event;
     })
     const notificationsD = await Notification.find({event: {$in: eventIDs}});
-    notificationsD.forEarch((doc) => {
+    for (const doc of notificationsD) {
         let notification = doc.toObject();
         const i = events.findIndex((e) => {
             return e._id === notification.event;
@@ -27,7 +29,8 @@ exports.userEventList = async (req, res, next) => {
         notification._id = undefined;
         notification.__v = undefined;
         events[i].notification = notification;
-    });
+    };
+    console.log(events);
     res.json(events.map((e) => {
         e._id = undefined;
         e.__v = undefined;
@@ -67,6 +70,7 @@ exports.eventPOST = async (req, res, next) => {
         const notification = new Notification(n);
         await notification.save();
     }
+    console.log(`created event with id ${event.id}`);
     res.send(event.id);
 }
 
@@ -78,7 +82,7 @@ exports.eventPUT = async (req, res, next) => {
     if (event === null) {
         return next(new Error('Nonexistent event'))
     }
-    if (event.user !== req.params.userID) {
+    if (event.user.toString() !== req.params.userID) {
         return next(new Error('Mismatching user and event'));
     }
     const e = {
@@ -89,6 +93,8 @@ exports.eventPUT = async (req, res, next) => {
         location: req.body.location,
         activity: req.body.activity,
     }
+    console.log(e);
+    console.log()
     event.set(e);
 
     if (!req.body.notification) {
