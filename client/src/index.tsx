@@ -21,7 +21,7 @@ import dayjs, { Dayjs } from 'dayjs';
 import RRuleEditor from './RRule/RRuleEditor.tsx';
 
 import { getUserID } from './utils/getUserID.ts';
-import "./subscribeToPushNotifications.ts";
+import {subscribeToPushNotifications} from "./subscribeToPushNotifications.ts";
 
 declare global {
   interface Window {
@@ -37,7 +37,7 @@ window.APIHost = axios.create({
   // TODO delete alternative at deployment
   // SWITCH
   baseURL: 'http://localhost:8000',
-//  baseURL: 'https://site242509.tw.cs.unibo.it:8000',
+  //baseURL: 'https://site242509.tw.cs.unibo.it',
 });
 
 window.timeMachine = undefined;
