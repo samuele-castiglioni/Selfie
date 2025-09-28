@@ -49,7 +49,6 @@ export default function Registration()
         password: regPassword
       });
 
-
       setToken(token); 
       alert('Registration successful! You are being transferred to your home page.');
       navigate('/home');
@@ -67,9 +66,7 @@ export default function Registration()
       else if (error.request) 
         alert('Registration failed. Server did not respond.');
       else 
-        // TODO uncomment
-//        alert('Registration failed. An unexpected error occurred.');
-        console.log('error = ', error);
+        alert('Registration failed. An unexpected error occurred.');
     }
   }
 

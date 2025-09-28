@@ -44,8 +44,9 @@ exports.registerUser = async (req, res, next) => {
         name: newUser.name, 
         surname: newUser.surname, 
       },
-      process.env.JWT_SECRET, // secret key from config.env
-      { expiresIn: '1h' } 
+      process.env.JWT_SECRET // secret key from config.env
+   // uncommenting this will make the token expire
+   // { expiresIn: '1h' } 
     );
 
     res.status(201).send({ token: token, message: 'User registered successfully!' });
