@@ -1,9 +1,9 @@
 const mongoose = require('mongoose');
 
-// TODO delete, not used
-const sitename = 'mongo_site242509'
-const username = 'site242509'
-const password = 'ig0Zei9X'
+// TODO delete
+//const sitename = 'mongo_site242509'
+//const username = 'site242509'
+//const password = 'ig0Zei9X'
 
 // TODO delete alternative at deployment
 const mongoDB = `${process.env.MONGODB_URI}`; 

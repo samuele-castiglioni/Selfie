@@ -77,10 +77,11 @@ optional:
 `logs site242509`
 logs site242509
 `/home/web/site242509/log/`
-- password for mongosh:
-'ig0Zei9X'
+- mongosh:
+`mongosh site242509`
+password: 'ig0Zei9X'
 
 ## Authors
-- Samuele Castiglioni
-- Mauro Vergnani
-- Antonio ?
+- Samuele Castiglioni: user page, user access (login/registration), deployment on DISI server
+- Mauro Vergnani: setting up, calendar, deployment on DISI server
+- Antonio ?: notes, notifications
