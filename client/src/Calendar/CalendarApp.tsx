@@ -17,7 +17,11 @@ import dayjs, { Dayjs } from 'dayjs';
 import useUserProfile from '../Hooks/useUserProfile.ts';
 import { useNavigate } from 'react-router-dom';
 
-function CalendarApp(small?: boolean){
+export type CalendarProps = {
+  small?: boolean;
+}
+
+function CalendarApp(props: CalendarProps){
   const [events, setEvents] = useState<CalendarEvent[]>([]);
   const [event, setEvent] = useState<CalendarEvent | undefined>(undefined);
   const [date, setDate] = useState<Dayjs | undefined>(undefined);
@@ -28,8 +32,9 @@ function CalendarApp(small?: boolean){
   useEffect(() => {
     if (error){
       navigate('/login');
+      console.error(error);
     }
-  }, [error, navigate])
+  }, [error, navigate]);
   
   useEffect(() => {
     if (loading || error) return;
@@ -38,11 +43,15 @@ function CalendarApp(small?: boolean){
       setEvents(res.data.map((e) => {
         return fromDBEvent(e, userData);
       }))
+      console.log(`Got events for user ${userData}`);
+      console.log(res.data.map((e) => {
+        return fromDBEvent(e, userData);
+      }))
     })
     .catch((err) => {
       
     })
-  }, []);
+  }, [userData]);
 
   
   const handleDateClick = (arg: DateClickArg) => {
@@ -87,13 +96,13 @@ function CalendarApp(small?: boolean){
           return toFullCalendarEvent(e);
         })}
         initialDate={window.timeMachine?.toDate()}
-        initialView={small ? 'dayGridWeek' : 'dayGridMonth'}
+        initialView={props.small ? 'dayGridWeek' : 'dayGridMonth'}
         editable={true}
         selectable={true}
-        dateClick={small ? () => {navigate('/calendar')} : handleDateClick}
-        eventClick={small ? () => {navigate('/calendar')} : handleEventClick}
+        dateClick={props.small ? () => {navigate('/calendar')} : handleDateClick}
+        eventClick={props.small ? () => {navigate('/calendar')} : handleEventClick}
       />
-      {small ? null : 
+      {props.small ? null : 
       <Modal
       open={date !== undefined && !newEvent && event === undefined}
       onClose={() => {
@@ -130,7 +139,7 @@ function CalendarApp(small?: boolean){
         </Box>
       </Modal>
       }
-      {small ? null :
+      {props.small ? null :
       <Modal
       open={event !== undefined || newEvent}
       onClose={() => {
@@ -152,6 +161,7 @@ function CalendarApp(small?: boolean){
                 try {
                   e.id = await postEvent(e);
                   tmp.push(e);
+                  console.log(`created new event with id ${e.id}`);
                 } catch (err) {
                   console.error(err);
                 }

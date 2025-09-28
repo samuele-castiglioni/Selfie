@@ -8,7 +8,7 @@ exports.userList = (req, res, next) => {
 exports.userGET = (req, res, next) => {
   // TODO delete
     console.log('in route');
-    res.send(`Contacted user ${req.params.userID}`);
+    res.send(req.params.userID);
 }
 
 exports.userPOST = (req, res, next) => {
