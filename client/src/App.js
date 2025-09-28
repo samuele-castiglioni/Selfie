@@ -26,12 +26,7 @@ function App()
     return <button onClick={askPermission}> notification </button>
   }
 
-  const token = localStorage.getItem('token');
 
-    useEffect(() => {
-      if (token) 
-        navigate('/home'); 
-    }, [token, navigate]); 
 
   // TODO is the AuthProvider in return needed? 
   return (

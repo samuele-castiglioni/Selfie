@@ -14,50 +14,75 @@ import RRuleEditor, {RRuleEditorProps} from '../RRule/RRuleEditor.tsx';
 import EventEditor, { CalendarEvent, DBEvent, EventProps, fromDBEvent, toDBEvent, toFullCalendarEvent } from './EventEditor.tsx';
 import dayjs, { Dayjs } from 'dayjs';
 
-function CalendarApp(){
+import useUserProfile from '../Hooks/useUserProfile.ts';
+import { useNavigate } from 'react-router-dom';
+
+export type CalendarProps = {
+  small?: boolean;
+}
+
+function CalendarApp(props: CalendarProps){
   const [events, setEvents] = useState<CalendarEvent[]>([]);
   const [event, setEvent] = useState<CalendarEvent | undefined>(undefined);
   const [date, setDate] = useState<Dayjs | undefined>(undefined);
   const [newEvent, setNewEvent] = useState<boolean>(false);
+  const {userData, loading, error} = useUserProfile();
+  const navigate = useNavigate();
   
   useEffect(() => {
-    window.APIHost.get<DBEvent[]>(`/api/users/${'42'}/events`)
+    if (error){
+      navigate('/login');
+      console.error(error);
+    }
+  }, [error, navigate]);
+  
+  useEffect(() => {
+    if (loading || error) return;
+    window.APIHost.get<DBEvent[]>(`/api/users/${userData}/events`)
     .then((res) => {
       setEvents(res.data.map((e) => {
-        return fromDBEvent(e, '42');
+        return fromDBEvent(e, userData);
+      }))
+      console.log(`Got events for user ${userData}`);
+      console.log(res.data.map((e) => {
+        return fromDBEvent(e, userData);
       }))
     })
     .catch((err) => {
       
     })
-  }, []);
+  }, [userData]);
 
+  
   const handleDateClick = (arg: DateClickArg) => {
     setDate(dayjs(arg.date));
   }
-
+  
   const handleEventClick = (arg: EventClickArg) => {
     setEvent(events.find((e) => e.id === arg.event.id));
   }
 
   const postEvent = async (event: CalendarEvent) : Promise<string> => {
     const e = toDBEvent(event);
-    return window.APIHost.post(`/api/users/${42}/events`, e);
+    return window.APIHost.post(`/api/users/${userData}/events`, e);
   }
 
   const putEvent = async (event: CalendarEvent) => {
     const e = toDBEvent(event);
-    window.APIHost.put(`/api/users/${42}/events/${event.id}`, e);
+    window.APIHost.put(`/api/users/${userData}/events/${event.id}`, e);
   }
 
   const deleteEvent = (event: CalendarEvent) => {
-    window.APIHost.delete(`/api/users/${42}/events/${event.id}`);
+    window.APIHost.delete(`/api/users/${userData}/events/${event.id}`);
     const tmp = events.slice();
     tmp.splice(events.findIndex((val) => val.id === event.id), 1);
     setEvents(tmp);
   }
 
-
+  
+  if (loading) {
+    return <div>Loading user profile...</div>
+  }
 
   return (
     <Box className='wrapper'>
@@ -71,18 +96,19 @@ function CalendarApp(){
           return toFullCalendarEvent(e);
         })}
         initialDate={window.timeMachine?.toDate()}
-        initialView='dayGridMonth'
+        initialView={props.small ? 'dayGridWeek' : 'dayGridMonth'}
         editable={true}
         selectable={true}
-        dateClick={handleDateClick}
-        eventClick={handleEventClick}
+        dateClick={props.small ? () => {navigate('/calendar')} : handleDateClick}
+        eventClick={props.small ? () => {navigate('/calendar')} : handleEventClick}
       />
+      {props.small ? null : 
       <Modal
-        open={date !== undefined && !newEvent && event === undefined}
-        onClose={() => {
-          setDate(undefined);
-        }}
-        aria-labelledby={`Event choice on date ${date?.date()}/${date?.month()}/${date?.year()}`}
+      open={date !== undefined && !newEvent && event === undefined}
+      onClose={() => {
+        setDate(undefined);
+      }}
+      aria-labelledby={`Event choice on date ${date?.date()}/${date?.month()}/${date?.year()}`}
       >
         <Box sx={{bgcolor: 'white'}}>
           <List>
@@ -112,17 +138,19 @@ function CalendarApp(){
           </List>
         </Box>
       </Modal>
+      }
+      {props.small ? null :
       <Modal
-        open={event !== undefined || newEvent}
-        onClose={() => {
-          setDate(undefined);
-          setEvent(undefined);
-          setNewEvent(false);
-        }}
-        aria-labelledby={`Editing ${event ? `event ${event.title}` : 'new event'}`}
-        disableScrollLock={false}
-        sx={{overflowY: 'scroll'}}
-        >
+      open={event !== undefined || newEvent}
+      onClose={() => {
+        setDate(undefined);
+        setEvent(undefined);
+        setNewEvent(false);
+      }}
+      aria-labelledby={`Editing ${event ? `event ${event.title}` : 'new event'}`}
+      disableScrollLock={false}
+      sx={{overflowY: 'scroll'}}
+      >
         <Box sx={{bgcolor: 'white'}}>
           <EventEditor 
             date={event?.start || date || dayjs(window.timeMachine)} 
@@ -133,15 +161,16 @@ function CalendarApp(){
                 try {
                   e.id = await postEvent(e);
                   tmp.push(e);
+                  console.log(`created new event with id ${e.id}`);
                 } catch (err) {
-                  
+                  console.error(err);
                 }
               } else {
                 try {
                   putEvent(e);
                   tmp.splice(tmp.findIndex((val) => val.id === e.id), 1, e);
                 } catch (err) {
-
+                  console.error(err);
                 }
               }
               setEvents(tmp);
@@ -155,9 +184,10 @@ function CalendarApp(){
               setEvent(undefined);
               setNewEvent(false);
             }}
-          />
+            />
         </Box>
       </Modal>
+      }
     </Box>
   )
 }
