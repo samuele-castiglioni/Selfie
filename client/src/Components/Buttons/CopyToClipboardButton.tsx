@@ -1,7 +1,7 @@
 import React from "react";
 import { useNoteStore } from "../../store.ts";
 
-export default function CopyToClipboard({noteId} : {noteId : number}) {
+export default function CopyToClipboard({noteId} : {noteId : string}) {
     return <button 
         onClick={() => {
         navigator.clipboard.writeText(

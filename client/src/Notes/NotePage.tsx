@@ -16,13 +16,24 @@ import { OptionsCategories } from '../Components/OptionsCategories.tsx';
 import Editor from '../Components/Editor/Editor.tsx';
 import { useLocalStorage } from "../Hooks/useLocalStorage.ts";
 import NavigateNextIcon from '@mui/icons-material/NavigateNext';
+import useUserProfile from '../Hooks/useUserProfile.ts';
+import { useNavigate } from "react-router-dom";
 
 export default function NotePage() {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const notes = useNoteStore((state) => state.notes);
-  const noteId = Number(useParams().noteId);
+  const noteId = useParams().noteId as string;
   const currentNote = notes[noteId];
+  const {userData, loading, error} = useUserProfile();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+      if (error){
+        navigate('/login');
+        console.error(error);
+      }
+    }, [error, navigate]);
 
   useEffect(() => {
     const interval = setInterval(() => { SaveOnDB(); }, 300000);
@@ -37,25 +48,18 @@ export default function NotePage() {
     );
   }
 
-  const SaveOnDB = () => {
-    const note: Notes = useLocalStorage('notes').getItem();
-    window.APIHost.put(`/api/users/:${42}/notes/:${noteId}`, {
-      id: currentNote.id,
-      title: currentNote.title,
-      creationDate: currentNote.creationDate,
-      lastEdited: currentNote.lastEdited,
-      categories: currentNote.categories,
-      text: currentNote.text,
-      user: currentNote.user
-    })
-    .then(response => console.log(response));
+  const SaveOnDB = async () => {
+    try{
+      const note = useNoteStore.getState().notes[noteId];
+      const response = await window.APIHost.put(`/api/users/${window.getUserID}/notes/${noteId}`, currentNote);
+      console.log("Note updated on DB: ", response.data);
+    }catch(error){
+      console.log("Error while updating note on DB: ", error)
+    }
   };
-
-
 
   return (
     <Container maxWidth="lg" sx={{ py: 3 }}>
-      {/* Breadcrumb e controlli */}
       <Box sx={{ mb: 3 }}>
         <Breadcrumbs 
           separator={<NavigateNextIcon fontSize="small" />} 
@@ -75,9 +79,7 @@ export default function NotePage() {
           flexDirection: isMobile ? 'column' : 'row',
           gap: 2
         }}>
-          <Typography variant="h4" component="h1">
-            {currentNote.title || 'Nuova Nota'}
-          </Typography>
+
           
           <Box sx={{ display: 'flex', gap: 1 }}>
             <OptionsCategories noteId={noteId} />
@@ -92,14 +94,13 @@ export default function NotePage() {
         </Box>
       </Box>
 
-      {/* Editor */}
+
       <Paper 
         elevation={1} 
         sx={{ 
           p: isMobile ? 1 : 3,
           minHeight: '400px'
-        }}
-      >
+        }}>
         <Editor noteId={noteId} editable={true} />
       </Paper>
     </Container>

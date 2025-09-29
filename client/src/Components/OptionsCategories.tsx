@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useNoteStore } from '../store.ts';
 
-export const OptionsCategories = ({noteId} : {noteId : number}) => {
+export const OptionsCategories = ({noteId} : {noteId : string}) => {
     const notes = useNoteStore((state) => state.notes); 
     const categories = useNoteStore((state) => state.categories);
     const addCategory = useNoteStore((state) => state.addCategory);

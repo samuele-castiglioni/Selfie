@@ -35,7 +35,7 @@ function App()
         <h1>Selfie</h1>
       </header>
 
-      <img src={MonkeyPic} alt="monkey smiling to camera" style={{ position: 'absolute', top: 0, left: 0, width: '20%', height: 'auto' }} />
+      {/*<img src={MonkeyPic} alt="monkey smiling to camera" style={{ position: 'absolute', top: 0, left: 0, width: '20%', height: 'auto' }} />*/}
 
       <TimeMachineApp/>
 

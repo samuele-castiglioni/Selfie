@@ -24,31 +24,31 @@ const theme = createTheme({
 
 
 export interface Note {
-    id : number,
+    id : string,
     title : string,
     creationDate : Dayjs,
     lastEdited : Dayjs,
     categories : string[],
     text : string,
-    user : number
+    user : string
 };
 
 type orderBy = 'title' | 'newest' | 'oldest' | 'longest' | 'shortest'
 
 export interface Notes {
-    notes : Record<number, Note>,
-    list : number[],
-    categories : Record<string, number[]>,
+    notes : Record<string, Note>,
+    list : string[],
+    categories : Record<string, string[]>,
     addNote : (newNote : Note) => void,
-    deleteNote : (id : number) => void,
+    deleteNote : (noteId : string) => void,
     addCategory : (category : string) => void,
     removeCategory : (category : string) => void,
-    updateText : (noteId : number ,text : string) => void,
-    addCategoryToNote : (noteId : number, category : string) => void,
-    removeCategoryFromNote : (noteId : number, category : string) => void,
-    getText : (noteId : number) => string,
-    getTitle : (noteId : number) => string,
-    setTitle : (noteId : number, newTitle : string) => void,
+    updateText : (noteId : string ,text : string) => void,
+    addCategoryToNote : (noteId : string, category : string) => void,
+    removeCategoryFromNote : (noteId : string, category : string) => void,
+    getText : (noteId : string) => string,
+    getTitle : (noteId : string) => string,
+    setTitle : (noteId : string, newTitle : string) => void,
     orderNotesList : (criteria : orderBy ) => void
 };
 
@@ -130,7 +130,7 @@ export const useNoteStore = create<Notes>((set, get) => ({
                     { 
                         ...note, 
                         categories : note.categories.filter((c) => c !== trimmed_category),
-                        lastEdited: note.lastEdited ?? (window.timeMachine as Dayjs) // ensure lastEdited is always Dayjs
+                        lastEdited: note.lastEdited ?? (window.timeMachine as Dayjs) 
                     }
                 ]));
 
