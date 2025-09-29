@@ -1,9 +1,18 @@
+html {
+  height: 100%;
+}
+
 body {
   font-family: Arial, sans-serif;
+  height: 100%;
+  margin: 0;
+}
+
+#pomodoro-wrapper {
   display: flex;
   justify-content: end;
   align-items: center;
-  height: 100vh;
+  height: 100%;
   flex-direction: column;
   z-index: 2;
   overflow: hidden;
@@ -18,12 +27,12 @@ body {
 }
 
 #clock {
-  width: 10vw;
-  height: 10vh;
+  width: 10%;
+  height: 10%;
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: 20px auto 46vh auto;
+  margin: auto auto auto auto;
 }
 
 .timer {
@@ -49,8 +58,8 @@ body {
   width: 100%; /* Larghezza: occupa tutto lo spazio disponibile nel contenitore .blob */
   height: 100%; /* Altezza: occupa tutto lo spazio disponibile nel contenitore .blob */
   position: absolute; /* Posizionamento assoluto: posizionato rispetto al primo antenato posizionato (in questo caso .blob) */
-  left: -2px; /* Allineato a sinistra del contenitore .blob */
-  top: -2px; /* Allineato in alto del contenitore .blob */
+  left: 0; /* Allineato a sinistra del contenitore .blob */
+  top: 0; /* Allineato in alto del contenitore .blob */
   animation-fill-mode: forwards; /* Mantiene lo stile dell'ultimo frame dell'animazione dopo che è finita */
 }
 
@@ -83,24 +92,8 @@ body {
   }
 }
 
-@keyframes blobbing-up{
-  15% {
-    
-  }
-  20% {
-    border-radius: 27% 63% 56% 44% / 22% 69% 37% 69%;
-  }
-  40% {
-    border-radius: 42% 23% 56% 34% / 37% 79% 17% 65%;
-  }
-  60%{
-    border-radius: 52% 43% 36% 34% / 47% 29% 86% 45%;
-  }
-  80%{
-    border-radius: 22% 73% 41% 54% / 37% 49% 56% 65%;
-  }
+@keyframes blobbing-up {
   100% {
-    transform: scale(10);
-    border-radius: 0;
+    transform: scale(6);
   }
 }
