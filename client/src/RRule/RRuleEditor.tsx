@@ -74,7 +74,6 @@ export const rrulefromString = (str : string) : RRuleData | undefined => {
   let rrule: ParsedOptions;
   try{
     rrule = RRule.fromString(str).options;
-    console.log(rrule);
   } catch (e) {
     return undefined;
   }
@@ -340,7 +339,6 @@ function RRuleEditor(props: RRuleEditorProps){
                       .subtract(offset.hours, 'hour')
                       .subtract(offset.minutes, 'minute')
     );
-    console.log('offset');
   }, [offset]);
 
   useEffect(() => {
@@ -348,7 +346,6 @@ function RRuleEditor(props: RRuleEditorProps){
     const n = weekNo === 0 ? undefined : weekNo;
     const tmp = new Weekday(weekDay.weekday, n);
     setWeekDay(wkday => tmp);
-    console.log('weekday');
   }, [weekNo])
 
 

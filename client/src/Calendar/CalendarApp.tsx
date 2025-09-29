@@ -64,6 +64,11 @@ function CalendarApp(props: CalendarProps){
 
   const postEvent = async (event: CalendarEvent) : Promise<{data: string}> => {
     const e = toDBEvent(event);
+    if (!e.title || !e.start || (e.notification && (!e.notification.date || e.notification.methods === 0))) {
+      return new Promise((resolve, reject) => {
+        reject('Invalid event');
+      })
+    }
     return window.APIHost.post(`/api/users/${userData?.id}/events`, e);
   }
 
@@ -71,6 +76,11 @@ function CalendarApp(props: CalendarProps){
     console.log('modifying event');
     console.log(event);
     const e = toDBEvent(event);
+    if (!e.title || !e.start || (e.notification && (!e.notification.date || e.notification.methods.length === 0))) {
+      return new Promise((resolve, reject) => {
+        reject('Invalid event');
+      })
+    }
     return window.APIHost.put(`/api/users/${userData?.id}/events/${event.id}`, e);
   }
 
@@ -169,7 +179,7 @@ function CalendarApp(props: CalendarProps){
                 }).catch((err) => console.error(err));
               } else {
                 try {
-                  putEvent({...e});
+                  await putEvent({...e});
                   tmp.splice(tmp.findIndex((val) => val.id === e.id), 1, e);
                 } catch (err) {
                   console.error(err);

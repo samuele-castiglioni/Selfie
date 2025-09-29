@@ -22,12 +22,15 @@ exports.userEventList = async (req, res, next) => {
     for (const doc of notificationsD) {
         let notification = doc.toObject();
         const i = events.findIndex((e) => {
-            return e._id === notification.event;
+            return e._id.equals(notification.event);
         });
+        console.log(notification);
         notification.ack = undefined;
         notification.event = undefined;
         notification._id = undefined;
         notification.__v = undefined;
+        console.log(i);
+        console.log(events[i]);
         events[i].notification = notification;
     };
     console.log(events);
@@ -75,7 +78,6 @@ exports.eventPOST = async (req, res, next) => {
 }
 
 exports.eventPUT = async (req, res, next) => {
-    console.log('entered PUT');
     const event = await Event.findById(req.params.eventID);
     if (event === null) {
         return next(new Error('Nonexistent event'))
@@ -140,7 +142,9 @@ exports.eventPUT = async (req, res, next) => {
 
 exports.eventDELETE = async (req, res, next) => {
     const event = await Event.findById(req.params.eventID);
+    if (event === null) return next(new Error('Nonexistent user'));
     if (event.user.toString() !== req.params.userID) return next(new Error('Mismatching user and event'))
     await Notification.findOneAndDelete({event: req.params.eventID});
     await Event.findByIdAndDelete(req.params.eventID);
+
 }

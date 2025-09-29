@@ -11,7 +11,7 @@ function TimeMachineApp(){
         <div className='wrapper'>
             <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale='en-gb'>
                 <DateTimePicker value={window.timeMachine} onChange={(newTime) => {
-                    if (newTime !== undefined && newTime !== null) window.timeMachine = newTime;
+                    if (newTime !== undefined && newTime !== null) window.timeMachine = newTime.clone();
                     console.log(window.timeMachine);
                 }} viewRenderers={{
                     hours: renderTimeViewClock,

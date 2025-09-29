@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from 'react';
-import { datetime, RRule, RRuleSet, rrulestr } from 'rrule';
+import { useState, useEffect } from 'react';
 import { DateTimePicker, renderTimeViewClock } from '@mui/x-date-pickers';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import 'dayjs/locale/en-gb'
@@ -14,7 +13,7 @@ import Box from '@mui/material/Box';
 import Checkbox from '@mui/material/Checkbox';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import TextField from '@mui/material/TextField';
-import { EventInput } from '@fullcalendar/core/index.js';
+import {EventInput } from '@fullcalendar/core/index.js';
 import { FormLabel, Radio, RadioGroup } from '@mui/material';
 
 dayjs.extend(utc);
@@ -95,6 +94,7 @@ export const toFullCalendarEvent = (event: CalendarEvent) : EventInput => {
     end: event.end?.toDate(),
     allDay: !event.end && !event.activity,
     rrule: event.rrule ? rruletoString(event.rrule) : undefined,
+    duration: event.rrule && event.end ? event.end.diff(event.start) : undefined, 
     extendedProps: {
       location: event.location,
       notification: event.notification
@@ -136,6 +136,7 @@ export default function EventEditor (props : EventProps) {
   const [location, setLocation] = useState<string | undefined>(props.event?.location);
   const [repeat, setRepeat] = useState<boolean>(rrule ? true : false);
   const [notify, setNotify] = useState<boolean>(notification ? true : false);
+  const [duration, setDuration] = useState<number>(end?.diff(start) || 0);
 
   const handleSave = () => {
     const event: CalendarEvent = {
@@ -160,6 +161,12 @@ export default function EventEditor (props : EventProps) {
       }});
     }
   }, [start]);
+
+  useEffect(() => {
+    if (type === EventType.NORM){
+      setEnd(start.add(duration, 'ms'));
+    }
+  }, [start])
 
   return (
     <Box>
@@ -193,6 +200,7 @@ export default function EventEditor (props : EventProps) {
           if (type === EventType.ALL) {
             newTime.hour(8);
           }
+          console.log(newTime.toISOString());
           setStart(newTime);
         }} 
         views={type !== EventType.ALL ?
@@ -222,7 +230,11 @@ export default function EventEditor (props : EventProps) {
         value={end}
         label='End'
         onChange={(newTime) => {
-          if (newTime !== null && newTime.isAfter(start)) setEnd(newTime);
+          if (newTime !== null && newTime.isAfter(start)) {
+            setEnd(newTime);
+            setDuration(newTime.diff(start));
+            console.log(newTime.diff(start));
+          }
         }} 
         viewRenderers={{
           hours: renderTimeViewClock,

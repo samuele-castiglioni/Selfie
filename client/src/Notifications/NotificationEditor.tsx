@@ -14,6 +14,7 @@ import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import HighlightOffIcon from '@mui/icons-material/HighlightOff';
 import { RRule } from "rrule";
+import { ToggleButton, ToggleButtonGroup } from "@mui/material";
 dayjs.extend(utc);
 
 export type NotificationData = {
@@ -35,11 +36,21 @@ export type NotificationProps = {
   onDelete: () => void
 }
 
-export const toDBNotification = (n: NotificationData) : DBNotification | undefined => {
+export const toDBNotification = (n: NotificationData, evRRule?: RRule) : DBNotification | undefined => {
   let date: string; 
   if (n.repeat.type === 'date') {
     date = n.repeat.dtstart.utc().toISOString();
   } else {
+    /*
+    const evDate = evRRule ? 
+      evRRule.after(dayjs(window.timeMachine).add(n.offset.days, 'day').add(n.offset.hours, 'hour').add(n.offset.minutes, 'minute').utc().toDate()) :
+      n.repeat.dtstart.add(n.offset.days, 'day').add(n.offset.hours, 'hour').add(n.offset.minutes, 'minute').utc().toDate();
+    if (evDate === null){
+      console.log('notification gone');
+      return undefined;
+    }
+    const notifDate = dayjs(evDate).subtract(n.offset.days, 'day').subtract(n.offset.hours, 'hour').subtract(n.offset.minutes, 'minute');
+    */
     const rrule = new RRule({
       freq: n.repeat.freq,
       interval: n.repeat.interval,
@@ -50,8 +61,14 @@ export const toDBNotification = (n: NotificationData) : DBNotification | undefin
       bymonthday: n.repeat.bymonthday?.slice(),
       bymonth: n.repeat.bymonth?.slice()
     });
-    const next = rrule.after(dayjs(window.timeMachine).utc().toDate(), true);
-    if (next === null) return undefined;
+    let next = rrule.after(dayjs(window.timeMachine).utc().toDate(), true);
+    if (next === null) {
+      next = n.repeat.dtstart.utc().toDate();
+      /*
+      console.log('notification gone');
+      return undefined;
+      */
+    }
     date = next.toISOString();
   }
 
@@ -71,17 +88,17 @@ export const fromDBNotification = (e: DBNotification, base: Dayjs) : Notificatio
     repeat = rrulefromString(e.repeat);
     if (!repeat) return;
     offset = {
-      days: repeat.dtstart.diff(base, 'day'),
-      hours: repeat.dtstart.diff(base, 'hour') % 24,
-      minutes: repeat.dtstart.diff(base, 'minute') % 60
+      days: base.diff(repeat.dtstart, 'day'),
+      hours: base.diff(repeat.dtstart, 'hour') % 24,
+      minutes: base.diff(repeat.dtstart, 'minute') % 60
     }
   } else {
     const date = dayjs(e.date);
     repeat = {type: 'date', dtstart: date}
     offset = {
-      days: date.diff(base, 'day'),
-      hours: date.diff(base, 'hour') % 24,
-      minutes: date.diff(base, 'minute') % 60
+      days: base.diff(date, 'day'),
+      hours: base.diff(date, 'hour') % 24,
+      minutes: base.diff(date, 'minute') % 60
     }
   }
 
@@ -96,16 +113,15 @@ export const fromDBNotification = (e: DBNotification, base: Dayjs) : Notificatio
 export default function NotificationEditor(props: NotificationProps){
   const [repeat, setRepeat] = useState<RRuleData | {type: 'date', dtstart: Dayjs}>(props.notification ? props.notification.repeat : {type: 'date', dtstart: props.baseDate});
   const [methods, setMethods] = useState<string[]>(props.notification ? props.notification.methods : new Array<string>())
-  const [method, setMethod] = useState<string | undefined>(undefined);
   const [offset, setOffset] = useState<{days: number, hours: number, minutes: number}>(props.notification?.offset || {days: 0, hours: 0, minutes: 0})
 
   return (<Box>
     <RRuleEditor long={false} initialState={repeat} offset={offset} onSubmit={(rruleData, rruleOffset) => {
         setRepeat(rruleData);
         setOffset(rruleOffset || {
-          days: rruleData.dtstart.diff(props.baseDate, 'days'), 
-          hours: rruleData.dtstart.diff(props.baseDate, 'hours') % 24,
-          minutes: rruleData.dtstart.diff(props.baseDate, 'minutes') % 60,
+          days: props.baseDate.diff(rruleData.dtstart, 'days'), 
+          hours: props.baseDate.diff(rruleData.dtstart, 'hours') % 24,
+          minutes: props.baseDate.diff(rruleData.dtstart, 'minutes') % 60,
         });
       }}
       onDelete={() => {
@@ -114,50 +130,12 @@ export default function NotificationEditor(props: NotificationProps){
       }}
     />
     <Box>
-      <Select value={method} onChange={(e) => {
-        setMethod(e.target.value);
+      <ToggleButtonGroup value={methods} aria-label="choice of notification methods" onChange={(e, val) => {
+        setMethods(val);
       }}>
-        <MenuItem value='e-mail'>Via e-mail</MenuItem>
-        <MenuItem value='whatsapp'>Via a Whatsapp message</MenuItem>
-      </Select>
-      <Button variant="contained" onClick={() => {
-        if (method === undefined) return;
-        if (methods.includes(method)) return;
-        let tmp = methods.slice();
-        tmp.push(method);
-        setMethods(tmp);
-      }}>
-        Add notification method
-      </Button>
-      <List>
-        {methods.map((val, i) => {
-          let msg: String;
-          switch(method) {
-            case 'e-mail':
-              msg = 'Via e-mail';
-              break;
-            case 'whatsapp':
-              msg = 'Via a Whatsapp message';
-              break;
-            default:
-              return null;
-          }
-          return (
-            <ListItem disablePadding key={val}>
-              <ListItemButton onClick={() => {
-                let tmp = methods.slice();
-                tmp.splice(tmp.indexOf(val), 1);
-                setMethods(tmp);
-              }}>
-                <ListItemText primary={msg}/>
-                <ListItemIcon>
-                  <HighlightOffIcon/>
-                </ListItemIcon>
-              </ListItemButton>
-            </ListItem>
-          );
-        })}
-      </List>
+        <ToggleButton value={'e-mail'} aria-label="e-mail">e-mail</ToggleButton>
+        <ToggleButton value={'whatsapp'} aria-label="whatsapp">Whatsapp</ToggleButton>
+      </ToggleButtonGroup>
       <Button variant="contained" onClick={() => {
         const notif: NotificationData = {
           repeat: repeat.type === 'date' || repeat.count === 1 ? {type: 'date', dtstart: repeat.dtstart} : repeat,
