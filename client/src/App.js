@@ -37,17 +37,6 @@ function App()
 
       {/*<img src={MonkeyPic} alt="monkey smiling to camera" style={{ position: 'absolute', top: 0, left: 0, width: '20%', height: 'auto' }} />*/}
 
-      <TimeMachineApp/>
-
-      <GetNotificationsPermission/>
-      <button
-        onClick={() => {
-          // TODO FIXME for deployment
-          new Notification("HEY", {
-            body : "BRUHH"
-          })
-      }}> NOTIFICATION </button>
-
       <nav>
         <Link to="/login" className="home-button">
           Go to login page
@@ -56,6 +45,7 @@ function App()
 
       <Outlet />
 
+      <TimeMachineApp/>
     </div>
   );
 }
