@@ -14,7 +14,9 @@ export const getUserID = async () => {
 
   if (!token) {
     console.log('No token found. User is not authenticated.');
-    return;
+    return new Promise((resolve, reject) => {
+      reject('No token found');
+    });
   }
 
   let userID;
@@ -24,7 +26,9 @@ export const getUserID = async () => {
   } 
   catch (error) {
     console.error('Failed to decode JWT.');
-    return;
+    return new Promise((resolve, reject) => {
+      reject(error);
+    });
   }
 
   return userID;
