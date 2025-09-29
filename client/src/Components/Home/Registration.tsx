@@ -31,6 +31,8 @@ export default function Registration()
   const [regUsername, setRegUsername] = useState('');
   const [regPassword, setRegPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState(''); 
+  const [regEmail, setEmail] = useState(''); 
+  const [regCellphone, setCellphone] = useState(''); 
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -46,7 +48,9 @@ export default function Registration()
         name: regName,
         surname: regSurname,
         username: regUsername,
-        password: regPassword
+        password: regPassword,
+        email: regEmail,
+        cellphone: regCellphone,
       });
 
       setToken(token); 
@@ -121,6 +125,24 @@ export default function Registration()
               value={confirmPassword}
               onChange={e => setConfirmPassword(e.target.value)} 
             />
+        </label>
+
+        <label>
+          <p>Email</p>
+          <input 
+            type="text" 
+            value={regEmail}
+            onChange={e => setEmail(e.target.value)}
+          />
+        </label>
+
+        <label>
+          <p>Cellphone</p>
+          <input 
+            type="text" 
+            value={regCellphone}
+            onChange={e => setCellphone(e.target.value)}
+          />
         </label>
 
         <div>
