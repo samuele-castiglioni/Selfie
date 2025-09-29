@@ -22,6 +22,7 @@ import RRuleEditor from './RRule/RRuleEditor.tsx';
 
 import { getUserID } from './utils/getUserID.ts';
 import {subscribeToPushNotifications} from "./subscribeToPushNotifications.ts";
+import NotificationEditor from './Notifications/NotificationEditor.tsx';
 
 declare global {
   interface Window {
@@ -66,15 +67,13 @@ const router = createBrowserRouter([{
       {path:':noteId', Component: NotePage}
     ],
     errorElement : <> internal_error </>
-  },
-  {
-    path: '/calendar/',
+  },{
+    path: '/calendar',
     element: <CalendarApp/>,
     errorElement: <> internal_error </>
-  },
-  {
+  },{
     path: '/pomodoro',
-    element: <iframe src='/Pomodoro/pomodoro.html' title='pomodoro' style={{width: '100%', height: '100%', border: 'none'}}></iframe>,
+    element: <iframe src='/Pomodoro/pomodoro.html' title='pomodoro' style={{width: '100%', height: '100%', border: 'none'}}/>,
     errorElement: <> internal_error </>
   }
 ]}]);

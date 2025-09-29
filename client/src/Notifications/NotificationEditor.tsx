@@ -97,12 +97,16 @@ export default function NotificationEditor(props: NotificationProps){
   const [repeat, setRepeat] = useState<RRuleData | {type: 'date', dtstart: Dayjs}>(props.notification ? props.notification.repeat : {type: 'date', dtstart: props.baseDate});
   const [methods, setMethods] = useState<string[]>(props.notification ? props.notification.methods : new Array<string>())
   const [method, setMethod] = useState<string | undefined>(undefined);
-  const [offset, setOffset] = useState<{days: number, hours: number, minutes: number} | undefined>(props.notification?.offset)
+  const [offset, setOffset] = useState<{days: number, hours: number, minutes: number}>(props.notification?.offset || {days: 0, hours: 0, minutes: 0})
 
   return (<Box>
     <RRuleEditor long={false} initialState={repeat} offset={offset} onSubmit={(rruleData, rruleOffset) => {
         setRepeat(rruleData);
-        setOffset(rruleOffset);
+        setOffset(rruleOffset || {
+          days: rruleData.dtstart.diff(props.baseDate, 'days'), 
+          hours: rruleData.dtstart.diff(props.baseDate, 'hours') % 24,
+          minutes: rruleData.dtstart.diff(props.baseDate, 'minutes') % 60,
+        });
       }}
       onDelete={() => {
         setRepeat({type: 'date', dtstart: props.baseDate})
@@ -140,12 +144,12 @@ export default function NotificationEditor(props: NotificationProps){
           }
           return (
             <ListItem disablePadding key={val}>
-              <ListItemText primary={msg}/>
-                <ListItemButton onClick={() => {
-                  let tmp = methods.slice();
-                  tmp.splice(tmp.indexOf(val), 1);
-                  setMethods(tmp);
-                }}>
+              <ListItemButton onClick={() => {
+                let tmp = methods.slice();
+                tmp.splice(tmp.indexOf(val), 1);
+                setMethods(tmp);
+              }}>
+                <ListItemText primary={msg}/>
                 <ListItemIcon>
                   <HighlightOffIcon/>
                 </ListItemIcon>
@@ -154,7 +158,7 @@ export default function NotificationEditor(props: NotificationProps){
           );
         })}
       </List>
-      <Button onClick={() => {
+      <Button variant="contained" onClick={() => {
         const notif: NotificationData = {
           repeat: repeat.type === 'date' || repeat.count === 1 ? {type: 'date', dtstart: repeat.dtstart} : repeat,
           offset: offset || {days: 0, hours: 0, minutes: 0},
@@ -164,7 +168,7 @@ export default function NotificationEditor(props: NotificationProps){
       }}>
         Save notification settings
       </Button>
-      <Button onClick={props.onDelete}>
+      <Button variant="contained" onClick={props.onDelete}>
         Remove notifications
       </Button>
     </Box>

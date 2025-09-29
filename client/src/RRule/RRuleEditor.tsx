@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { datetime, Frequency, RRule, RRuleSet, rrulestr, Weekday } from 'rrule';
 import { DateTimePicker, renderTimeViewClock } from '@mui/x-date-pickers';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
@@ -286,7 +286,14 @@ function RRuleEditor(props: RRuleEditorProps){
   // Tempo di inizio della ripetizione
   const [dtStart, setDtStart] = useState<Dayjs>(props.initialState.dtstart);
   const [offset, setOffset] = useState<{days: number, hours: number, minutes: number} | undefined>(props.offset);
-  const baseDate = offset ? dtStart.clone().add(offset.days, 'day').add(offset.hours, 'hour').add(offset.minutes, 'minute') : dtStart.clone();
+  const baseDateRef = useRef(() => {
+    return offset ? 
+            dtStart.clone().add(offset.days, 'day').add(offset.hours, 'hour').add(offset.minutes, 'minute') : 
+            dtStart.clone();
+  }) 
+  const baseDate = useMemo(() => {
+    return baseDateRef.current();
+  }, [])
 
   const [endType, setEndType] = useState<EndType>((() => {
     if (props.initialState.type === 'fullData') {
@@ -333,19 +340,21 @@ function RRuleEditor(props: RRuleEditorProps){
                       .subtract(offset.hours, 'hour')
                       .subtract(offset.minutes, 'minute')
     );
-  }, [offset, baseDate]);
+    console.log('offset');
+  }, [offset]);
 
   useEffect(() => {
     if (weekDay === undefined || weekNo === undefined) return;
     const n = weekNo === 0 ? undefined : weekNo;
     const tmp = new Weekday(weekDay.weekday, n);
     setWeekDay(wkday => tmp);
+    console.log('weekday');
   }, [weekNo])
 
 
   return (
     <Box>
-        {offset ? 
+        {offset !== undefined ? 
         <Box>
           <Box>Start early by</Box>
           <NumberInput default={offset.days} label='Days' min={0} onChange={(val, e) => {
@@ -354,7 +363,7 @@ function RRuleEditor(props: RRuleEditorProps){
           <NumberInput default={offset.hours} label='Hours' min={0} max={23} onChange={(val, e) => {
             setOffset({...offset, hours: val || 0});
           }}/>
-          <NumberInput default={offset.minutes} label='Days' min={0} max={59} onChange={(val, e) => {
+          <NumberInput default={offset.minutes} label='Minutes' min={0} max={59} onChange={(val, e) => {
             setOffset({...offset, minutes: val || 0});
           }}/>
         </Box>
@@ -873,6 +882,10 @@ function RRuleEditor(props: RRuleEditorProps){
 
           {frequency === RRule.DAILY || !props.long ? (<Box>
             <NumberInput default={interval} label='Days between repetitions' min={props.long ? 1 : 0} onChange={(val, e) => {
+              if ((val || 0) + hours + minutes === 0) {
+                setInterval(1);
+                return;
+              }
               setInterval(val !== null ? val : 1);
               if (val) {
                 setHours(0);
@@ -883,10 +896,18 @@ function RRuleEditor(props: RRuleEditorProps){
 
           {!props.long ? (<Box>
             <NumberInput default={hours} label='Hours between repetitions' min={0} onChange={(val, e) => {
+              if ((val || 0) + interval + minutes === 0) {
+                setHours(1);
+                return;
+              }
               setHours(val || 0);
               if (val !== 0 || minutes !== 0) setInterval(0);
             }}/>
             <NumberInput default={minutes} label='Minutes between repetitions' min={0} onChange={(val, e) => {
+              if ((val || 0) + hours + interval === 0) {
+                setMinutes(1);
+                return;
+              }
               setMinutes(val || 0);
               if (hours !== 0 || val !== 0) setInterval(0);
             }}/>
@@ -898,7 +919,7 @@ function RRuleEditor(props: RRuleEditorProps){
         <RadioGroup aria-labelledby='repetitionEndCheckLabel' name='repetitionEndCheck' id='repetitionEndCheck' defaultValue={endType}>
           <FormControlLabel value={EndType.NONE} control={<Radio onChange={(e) => {
             if (e.target.checked) setEndType(EndType.NONE);
-          }} />} label={offset ? 'Until stopped' : 'Indefinite'}/>
+          }} />} label={offset !== undefined ? 'Until stopped' : 'Indefinite'}/>
 
           <FormControlLabel value={EndType.COUNT} control={<Radio onChange={(e) => {
             if (e.target.checked) setEndType(EndType.COUNT);
@@ -909,9 +930,11 @@ function RRuleEditor(props: RRuleEditorProps){
             }}/>
           </Box>) : null}
 
+          {offset === undefined ? 
           <FormControlLabel value={EndType.DATE} control={<Radio onChange={(e) => {
             if (e.target.checked) setEndType(EndType.DATE);
           }}/>} label='On a specified date'/>
+          : null}
           {endType === EndType.DATE ? (<LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale='en-gb'>
             <DateTimePicker
             value={until}
@@ -926,7 +949,7 @@ function RRuleEditor(props: RRuleEditorProps){
           </LocalizationProvider>) : null}
         </RadioGroup>
         
-        <Button onClick={() => {
+        <Button variant='contained' onClick={() => {
           let rruleData: RRuleData = {type: 'fullData', freq: Frequency.DAILY, interval: 1, dtstart: dtStart};
           if (props.long) {
             rruleData.freq = frequency !== undefined ? frequency : Frequency.DAILY;
@@ -948,7 +971,7 @@ function RRuleEditor(props: RRuleEditorProps){
         }}>
           Save repetition
         </Button>
-        <Button onClick={props.onDelete}>
+        <Button variant='contained' onClick={props.onDelete}>
           Delete repetition
         </Button>
     </Box>

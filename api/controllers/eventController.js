@@ -44,7 +44,7 @@ exports.eventGET = (req, res, next) => {
 }
 
 exports.eventPOST = async (req, res, next) => {
-    if (!User.exists({_id: req.params.userID})) {
+    if (!await User.exists({_id: req.params.userID})) {
         return next(new Error('Nonexistent user'));
     }
 
@@ -71,13 +71,11 @@ exports.eventPOST = async (req, res, next) => {
         await notification.save();
     }
     console.log(`created event with id ${event.id}`);
-    res.send(event.id);
+    res.json(event.id);
 }
 
 exports.eventPUT = async (req, res, next) => {
-    if (!User.exists({_id: req.params.userID})) {
-        return next(new Error('Nonexistent user'));
-    }
+    console.log('entered PUT');
     const event = await Event.findById(req.params.eventID);
     if (event === null) {
         return next(new Error('Nonexistent event'))
@@ -94,13 +92,14 @@ exports.eventPUT = async (req, res, next) => {
         activity: req.body.activity,
     }
     console.log(e);
-    console.log()
     event.set(e);
-
+    await event.save();
     if (!req.body.notification) {
-        await Notification.findOneAndDelete({event: req.params.eventID});
+        await Notification.findOneAndDelete({event: event._id});
+        res.json(event.id);
         return next();
     }
+    console.log('entered notification exclusive zone');
     const n = {
         methods: req.body.notification.methods.slice(),
         repeat: req.body.notification.repeat,
@@ -108,32 +107,35 @@ exports.eventPUT = async (req, res, next) => {
         ack: false,
         event: event._id
     }
-    const notif = await Notification.findOne({event: event._id})
+    const notificationD = await Notification.findOne({event: event._id})
     
-    if (notif === null) {
+    if (notificationD === null) {
         await new Notification(n).save();
+        res.json(event.id);
         return next();
     }
 
-    const notification = notif.toObject();
+    const notification = notificationD.toObject();
     let mod = false;
     if (n.repeat !== notification.repeat) {
         mod = true;
-        notif.set('repeat', n.repeat);
+        notificationD.set('repeat', n.repeat);
     }
     if (n.date !== notification.date) {
         mod = true;
-        notif.set('date', n.date);
+        notificationD.set('date', n.date);
     }
-    if (n.methods.length !== notif.methods.length || n.methods.some(m => notif.methods.every(method => m !== method))){
+    if (n.methods.length !== notification.methods.length || n.methods.some(m => notification.methods.every(method => m !== method))){
         mod = true;
-        notif.set('methods', n.methods);
+        notificationD.set('methods', n.methods);
     }
     if (mod) {
-        notif.set('ack', false);
+        notificationD.set('ack', false);
     }
-    await notif.save();
-    res.send(event.id);
+    const saved = await notificationD.save();
+    console.log('updated notification');
+    console.log(saved.toObject());
+    res.json(event.id);
 }
 
 exports.eventDELETE = async (req, res, next) => {

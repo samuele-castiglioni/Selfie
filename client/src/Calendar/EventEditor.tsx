@@ -189,8 +189,25 @@ export default function EventEditor (props : EventProps) {
         value={start}
         label='Start'
         onChange={(newTime) => {
-          if (newTime !== null) setStart(newTime);
+          if (newTime === null) return; 
+          if (type === EventType.ALL) {
+            newTime.hour(8);
+          }
+          setStart(newTime);
         }} 
+        views={type !== EventType.ALL ?
+        [
+          'year',
+          'month',
+          'day',
+          'hours',
+          'minutes',
+        ] :
+        [
+          'year',
+          'month',
+          'day'
+        ]}
         viewRenderers={{
           hours: renderTimeViewClock,
           minutes: renderTimeViewClock,
@@ -205,7 +222,7 @@ export default function EventEditor (props : EventProps) {
         value={end}
         label='End'
         onChange={(newTime) => {
-          if (newTime !== null) setEnd(newTime);
+          if (newTime !== null && newTime.isAfter(start)) setEnd(newTime);
         }} 
         viewRenderers={{
           hours: renderTimeViewClock,

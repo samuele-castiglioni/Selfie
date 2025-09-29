@@ -43,7 +43,7 @@ function CalendarApp(props: CalendarProps){
       setEvents(res.data.map((e) => {
         return fromDBEvent(e);
       }))
-      console.log(`Got events for user ${userData}`);
+      console.log(`Got events for user ${userData?.id}`);
       console.log(res.data.map((e) => {
         return fromDBEvent(e);
       }))
@@ -62,16 +62,16 @@ function CalendarApp(props: CalendarProps){
     setEvent(events.find((e) => e.id === arg.event.id));
   }
 
-  const postEvent = async (event: CalendarEvent) : Promise<string> => {
+  const postEvent = async (event: CalendarEvent) : Promise<{data: string}> => {
     const e = toDBEvent(event);
     return window.APIHost.post(`/api/users/${userData?.id}/events`, e);
   }
 
-  const putEvent = async (event: CalendarEvent) => {
+  const putEvent = async (event: CalendarEvent) : Promise<{data: string}> => {
     console.log('modifying event');
     console.log(event);
     const e = toDBEvent(event);
-    window.APIHost.put(`/api/users/${userData?.id}/events/${event.id}`, e);
+    return window.APIHost.put(`/api/users/${userData?.id}/events/${event.id}`, e);
   }
 
   const deleteEvent = (event: CalendarEvent) => {
@@ -101,7 +101,7 @@ function CalendarApp(props: CalendarProps){
         })}
         initialDate={window.timeMachine?.toDate()}
         initialView={props.small ? 'dayGridWeek' : 'dayGridMonth'}
-        editable={true}
+        editable={false}
         selectable={true}
         dateClick={props.small ? () => {navigate('/calendar')} : handleDateClick}
         eventClick={props.small ? () => {navigate('/calendar')} : handleEventClick}
@@ -162,13 +162,11 @@ function CalendarApp(props: CalendarProps){
             onSave={async (e: CalendarEvent) => {
               const tmp = events.slice();
               if (newEvent) {
-                try {
-                  e.id = await postEvent({...e});
+                postEvent({...e}).then((res) => {
+                  e.id=res.data;
                   tmp.push(e);
                   console.log(`created new event with id ${e.id}`);
-                } catch (err) {
-                  console.error(err);
-                }
+                }).catch((err) => console.error(err));
               } else {
                 try {
                   putEvent({...e});
