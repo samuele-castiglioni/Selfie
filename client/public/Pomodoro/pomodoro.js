@@ -1,18 +1,15 @@
-import dayjs from 'dayjs';
-
+// elemento form che contiene le info finali del pomodoro
 const studyForm = document.getElementById('studyForm');
-const studyCyclesEl = document.getElementById('studyCycles');
-const recommendedButton = document.getElementById('recommendedButton');
-
+// elemento che contiene il numero di cicli
+const studyCyclesEl= document.getElementById('studyCycles');
 
 // Al caricamento della pagina rimuove restTime se il numero di cicli non è ancora impostato o se è 1
 if (studyCyclesEl.value <= 1){
   document.getElementById('restTime').parentElement.remove();
 }
 
-
 // Aggiunge e rimuove dinamicamente l'input per il tempo di riposo
-studyCyclesEl.addEventListener('change', (event) => {
+studyCyclesEl.addEventListener('change', function(event){
   event.preventDefault();
 
   let restEl = document.getElementById('restTime');
@@ -26,31 +23,25 @@ studyCyclesEl.addEventListener('change', (event) => {
   } else if(restEl && studyCyclesEl.value <= 1){
     restEl.parentElement.remove();
   }
-});
-
-
-// Il pulsante consigliato genera impostazioni di default in base al tempo disponibile inserito
-recommendedButton.addEventListener('click', (event) => {
-  const unit = document.getElementById('availableUnit').value;
-  if (!unit || (unit !== 'minutes' && unit!=='hours')) return;
-  const availableTime = unit === 'minutes' ? parseInt(document.getElementById('availableTime').value, 10) : 
-                        parseInt(document.getElementById('availableTime').value, 10) * 60;
-  const studyTime = document.getElementById('studyTime');
-  const restTime = document.getElementById('restTime');
-  if (availableTime < 40){
-  }
 })
 
 
+// indica se il timer è attivo, usato per prevenire submit durante l'esecuzione del pomodoro
 let working = false;
-let firstStart = undefined;
+// firstStart indica il millisecondo unix in cui è stata caricata la pagina per la prima volta
+// (usando dayjs è Dayjs.unix(), con Date è Date.now())
+let firstStart = 0;
 // Aggiunge un listener per l'evento di submit al form con id 'studyForm'
-studyForm.addEventListener('submit', (event) => {
+studyForm.addEventListener('submit', function(event) {
   // Previene il comportamento di default dell'evento, che sarebbe il submit del form
   event.preventDefault();
+
+  // delta rappresenta il tempo in secondi passato dal caricamento della pagina
+  // viene usato per aggiungere un delay all'animazione su css, una soluzione un po' alla buona
+  // se trovate di meglio ottimo ma non so se ci sia tanto meglio
   let delta = 0;
-  if (firstStart) delta = (firstStart.diff(dayjs(window.timeMachine)))/1000;
-  else firstStart = dayjs(window.timeMachine());
+  if (firstStart) delta = (Date.now() - firstStart)/1000;
+  else firstStart = Date.now();
   if (working) return;
   working = true;
 
@@ -60,7 +51,10 @@ studyForm.addEventListener('submit', (event) => {
   const animationDuration = studyTime * 60; 
 
   let cycles = parseInt(studyCyclesEl.value, 10);
-  let restTime = cycles > 1 ? parseInt(document.getElementById('restTime').value, 10) : 1;
+  let restTime = 1;
+  if (cycles > 1){
+    restTime = parseInt(document.getElementById('restTime').value, 10);
+  }
   
   
   // Imposta l'animazione con durata dinamica per gli pseudo-elementi ::before e ::after
@@ -71,27 +65,38 @@ studyForm.addEventListener('submit', (event) => {
       animation-delay: ${delta}s;
     }
   `;
+
   // Aggiunge il foglio di stile creato all'elemento head del documento
   document.head.appendChild(styleSheet)
+
   // Calcola il tempo di fine aggiungendo la durata del timer al tempo corrente
-  const start = dayjs(window.timeMachine()).unix();
+  const start = Date.now();
   const cycleTime = studyTime*60000 + restTime*60000;
+  // cicli di studio completati
   let passedCycles = 0;
+  // due variabili su cui verrà chiamato setInterval e clearInterval,
+  // a seconda se si sia in fase di studio o di pausa
+  // in fondo a questa funzione viene eseguito studying = setInterval(studyTimer, 1000);
   let resting;
   let studying;
-  // Imposta un intervallo che si ripete ogni secondo
   
-  let studyTimer = () => {
-    const now = dayjs(window.timeMachine()).unix();
+  // funzione che aggiorna il timer al centro dello schermo e
+  // e l'animazione del pomodoro
+  let studyTimer = function() {
+    const now = Date.now();
     // Calcola la differenza tra il tempo di fine di questo periodo di studio e il tempo corrente
     const difference = studyTime*60000 + start + passedCycles * cycleTime - now;
     // Se la differenza è minore o uguale a 0, ferma l'intervallo
     if (difference <= 0) {
       clearInterval(studying);
       
-      // Pulisce il testo dell'elemento con id 'timerDisplay'
       passedCycles += 1;
 
+      /**
+       * POTENZIALE PROBLEMA: qui imposto l'animazione supponendo 
+       * che ogni ciclo sia stato completato, ma nelle specifiche
+       * del progetto si possono saltare cicli in vari punti diversi
+       */
       styleSheet.innerText = `
         .blob::before, .blob::after {
           animation: blobbing-up ${passedCycles < cycles ? (restTime * 60) : 1}s ease reverse forwards;
@@ -99,7 +104,9 @@ studyForm.addEventListener('submit', (event) => {
         }
       `;
       
+      // se ci sono ancora cicli da completare
       if (passedCycles < cycles) {
+      // Pulisce il testo dell'elemento con id 'timerDisplay'
         document.getElementById('timerDisplay').textContent = `${String(restTime).padStart(2, '0')}:00`;
         resting = setInterval(restTimer, 1000);
       }
@@ -119,8 +126,10 @@ studyForm.addEventListener('submit', (event) => {
     document.getElementById('timerDisplay').textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
   }
 
-  let restTimer = () => {
-    const now = dayjs(window.timeMachine()).unix();
+  // funzione che aggiorna il timer al centro dello schermo
+  // e l'animazione del pomodoro
+  let restTimer = function(){
+    const now = Date.now();
     // Calcola la differenza tra il tempo di fine di questo periodo di pausa e il tempo corrente
     const difference = start + passedCycles * cycleTime - now;
     // Se la differenza è minore o uguale a 0, ferma l'intervallo
@@ -147,5 +156,7 @@ studyForm.addEventListener('submit', (event) => {
     //padstart aggiunge uno zero prima della stringa se non raggiunge almeno una lunghezza di 2
     document.getElementById('timerDisplay').textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
   }
+
+  // Imposta un intervallo che si ripete ogni secondo
   studying = setInterval(studyTimer, 1000);
 });
