@@ -29,12 +29,24 @@ function CalendarApp(props: CalendarProps){
   const {userData, loading, error} = useUserProfile();
   const navigate = useNavigate();
   
+  
   useEffect(() => {
     if (error){
       navigate('/login');
       console.error(error);
     }
   }, [error, navigate]);
+
+  const validEventCheck = (e: DBEvent): boolean => {
+    return (userData && e.title && e.start && 
+      (!e.notification || (
+        e.notification.date && 
+        e.notification.methods.length !== 0 && 
+        (!e.notification.methods.includes('e-mail') || userData.email) &&
+        (!e.notification.methods.includes('whatsapp') || userData.cellphone)
+      ))
+    ) || false;
+  } 
   
   useEffect(() => {
     if (loading || error) return;
@@ -64,7 +76,7 @@ function CalendarApp(props: CalendarProps){
 
   const postEvent = async (event: CalendarEvent) : Promise<{data: string}> => {
     const e = toDBEvent(event);
-    if (!e.title || !e.start || (e.notification && (!e.notification.date || e.notification.methods === 0))) {
+    if (!validEventCheck(e)) {
       return new Promise((resolve, reject) => {
         reject('Invalid event');
       })
@@ -76,7 +88,7 @@ function CalendarApp(props: CalendarProps){
     console.log('modifying event');
     console.log(event);
     const e = toDBEvent(event);
-    if (!e.title || !e.start || (e.notification && (!e.notification.date || e.notification.methods.length === 0))) {
+    if (!validEventCheck(e)) {
       return new Promise((resolve, reject) => {
         reject('Invalid event');
       })
