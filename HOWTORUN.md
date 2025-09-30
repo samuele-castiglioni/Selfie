@@ -40,7 +40,7 @@ client/ contains frontend through React
 `ssh your.name@computer_name.cs.unibo.it`
 2. `cd /home/web/site242509/html`
 3. delete project from DISI computer
-`ls | grep -xvF demo_prof | xargs rm -rf --` 
+`rm -rf *` 
 4. build the client (if it has been changed)
 5. delete server.tar.gz on local
 6. in api/
