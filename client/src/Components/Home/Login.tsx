@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import registration from './Registration.tsx'; 
 import { useAuth } from './App/AuthContext.tsx';
 
@@ -34,6 +34,7 @@ export default function Login()
       });
       setToken(token); 
       navigate('/home');
+      window.location.reload()
     } 
     catch (error) {
       alert('Login failed. Please check your credentials.');

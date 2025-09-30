@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter, Route, Routes, Link } from 'react-router-dom';
 import styles from './Header.module.css';
-import MonkeyPic from './images/Macaca_nigra_self-portrait_large.jpg';
 import useUserProfile from '../../Hooks/useUserProfile.ts';
 import LogoutButton from '../../utils/logout.js';
 import { useNavigate } from 'react-router-dom';

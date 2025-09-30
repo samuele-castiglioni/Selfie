@@ -1,6 +1,5 @@
 import './App.css';
 import React, { useEffect, useState } from 'react';
-import Home from './Components/Home/Home.tsx';
 import Login from './Components/Home/Login.tsx';
 import Calendar from './Calendar/CalendarApp.tsx';
 import Notes from './Notes/NotesApp.tsx';
@@ -13,6 +12,8 @@ import MonkeyPic from './Components/Home/images/Macaca_nigra_self-portrait_large
 import TimeMachineApp from './Calendar/TimeMachineApp.tsx';
 import { Outlet } from "react-router";
 import useUserProfile from './Hooks/useUserProfile.ts';
+import DefaultNavbar from './Components/Navbar/DefaultNavbar.tsx';
+import LoggedInNavbar from './Components/Navbar/LoggedInNavbar.tsx';
 
 function App() 
 {
@@ -27,24 +28,33 @@ function App()
     return <button onClick={askPermission}> notification </button>
   }
 
-  // TODO is the AuthProvider in return needed? 
+  // set correct Navbar
+  const { userData, loading, error } = useUserProfile();
+
+  if (error) 
+  {
+    console.log('default nav');
+    // case: Navbar for non-authenticated users
+    return (
+      <div className="App">
+        <DefaultNavbar />
+
+          <Outlet />
+
+        </div>
+    )
+  }
+
+  if (loading) 
+    return <div>Loading user profile...</div>;
+
+  // case: Navbar for authenticated users
   return (
     <div className="App">
-      <header role="banner">
-        <h1>Selfie</h1>
-      </header>
-
-      {/*<img src={MonkeyPic} alt="monkey smiling to camera" style={{ position: 'absolute', top: 0, left: 0, width: '20%', height: 'auto' }} />*/}
-
-      <nav>
-        <Link to="/login" className="home-button">
-          Go to login page
-        </Link>
-      </nav>
+      <LoggedInNavbar />
 
       <Outlet />
 
-      <TimeMachineApp/>
     </div>
   );
 }

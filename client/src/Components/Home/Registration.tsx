@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from './App/AuthContext.tsx';
 
 async function registerUser(credentials) 
@@ -56,6 +56,7 @@ export default function Registration()
       setToken(token); 
       alert('Registration successful! You are being transferred to your home page.');
       navigate('/home');
+      window.location.reload();
     } 
     catch (error) {
       if (error.response && error.response.data && error.response.data.message) 
