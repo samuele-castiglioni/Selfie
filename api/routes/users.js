@@ -41,4 +41,12 @@ router.get('/:userID/notes/categories', noteController.categoriesGET);
 
 router.post('/:userID/subscription', subscriptionController.subscriptionPOST);
 
+// TIME MACHINE
+
+router.post('/:userID/time', userController.userTimePOST);
+
+router.get('/:userID/time', userController.userTimeGET);
+
+router.put('/:userID/time', userController.userTimePUT);
+
 module.exports = router;
