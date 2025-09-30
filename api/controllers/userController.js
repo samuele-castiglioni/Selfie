@@ -40,10 +40,10 @@ exports.userPUT = async (req, res, next) => {
     }
 
     const updateFields = {};
-    if (name !== undefined) updateFields.name = name;
-    if (surname !== undefined) updateFields.surname = surname;
-    if (email !== undefined) updateFields.email = email;
-    if (cellphone !== undefined) updateFields.cellphone = cellphone;
+    if (name) updateFields.name = name;
+    if (surname) updateFields.surname = surname;
+    if (email) updateFields.email = email;
+    if (cellphone) updateFields.cellphone = cellphone;
  
     const updatedUser = await User.findByIdAndUpdate(
       userID,
