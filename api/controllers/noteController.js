@@ -15,7 +15,6 @@ exports.userNoteList = async (req, res, next) => {
     });
     res.json(Notes);
    }catch(error){
-    console.log("Something went wrong fetching notes from DB: ", error);
    }
 }
 
@@ -36,7 +35,6 @@ exports.notePOST = async (req, res, next) => {
         await note.save()
         res.status(201).json(note.id);
     }catch(error){
-        console.log("Error saving note on DB: ", error)
         res.status(500).json({ error: "Failed to create note" });
     }
 }
@@ -54,7 +52,6 @@ exports.notePUT = async (req, res, next) => {
         if (response.matchedCount === 0) return res.status(404).json({ error: "Note not found" });
         res.status(200).json({ message: "Note updated on DB successfully" });
     }catch(error){
-        console.log("Error updating note on DB: ", error);
         res.status(500).json({ error: "Error updating note on DB" });
     }
 }
@@ -64,7 +61,6 @@ exports.noteDELETE = async (req, res, next) => {
         await Note.deleteOne({_id: req.params.noteID});
         res.status(200).json({ message: "Note deleted from DB successfully" });
     }catch(error){
-        console.log("Error deleting note from DB: ", error);
         res.status(500).json({ error: "Failed to delete note on DB" });
     }
 }

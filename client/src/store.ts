@@ -260,7 +260,6 @@ export const useNoteStore = create<Notes>((set, get) => ({
                         })
                     }
                 default:
-                    console.error('Criteria for ordering list is wrong')
                     return state
             }
         })

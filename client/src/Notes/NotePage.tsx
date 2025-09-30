@@ -31,7 +31,6 @@ export default function NotePage() {
   useEffect(() => {
       if (error){
         navigate('/login');
-        console.error(error);
       }
     }, [error, navigate]);
 
@@ -52,9 +51,7 @@ export default function NotePage() {
     try{
       const note = useNoteStore.getState().notes[noteId];
       const response = await window.APIHost.put(`/api/users/${window.getUserID}/notes/${noteId}`, currentNote);
-      console.log("Note updated on DB: ", response.data);
     }catch(error){
-      console.log("Error while updating note on DB: ", error)
     }
   };
 

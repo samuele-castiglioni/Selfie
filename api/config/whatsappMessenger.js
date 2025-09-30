@@ -9,6 +9,6 @@ module.exports = (cellphone, eventTitle, eventDate) => {
             body: `Reminder: You have an upcoming event titled "${eventTitle}" scheduled for ${eventDate}.`,
             to: `whatsapp:+${cellphone}`
         })
-        .then(message => console.log(message.sid))
+        .then()
         .done();
 }

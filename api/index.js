@@ -8,10 +8,7 @@ const cors = require('cors');
 const mongoose = require('mongoose');
 const userIdRouter = require('./routes/users');
 
-// SWITCH
-require('dotenv').config({ path: '/home/samuele/Projects/Progetto_TW/api/config.env' }); // Sam's local
-//require('dotenv').config({path: 'config.env'});
-//require('dotenv').config({ path: '/webapp/config.env' }) // DISI
+require('dotenv').config({ path: '/webapp/config.env' }) // DISI
 
 const db = require('./config/dbConfig');
 
@@ -34,30 +31,18 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
-const corsOptions = {
-// SWITCH 
-  origin: 'http://localhost:8000',  
-  //origin: 'https://site242509.tw.cs.unibo.it',  
-}
-
 app.use(cors());
 
 mongoose.set('strictQuery', false);
 
 app.use('/api', apiRouter);
 
-// SWITCH
-
-/*
 global.rootDir = __dirname;
 
 app.use('/js',express.static(global.rootDir + '/public/js'));
 app.use('/css',express.static(global.rootDir + '/public/css'));
 app.use('/fonts',express.static(global.rootDir + '/public/fonts'));
 app.use('/img',express.static(global.rootDir + '/public/img'));
-*/
-
-// END SWITCH
 
 app.get('*',async function (req,res){
   res.sendFile(path.join(__dirname, '/views', 'index.html')); 

@@ -39,7 +39,6 @@ function CalendarApp(props: CalendarProps){
   useEffect(() => {
     if (error){
       navigate('/login');
-      console.error(error);
     }
   }, [error, navigate]);
 
@@ -158,7 +157,6 @@ function CalendarApp(props: CalendarProps){
   }
 
   const deletePom = (pom: PomodoroPlan) => {
-    console.log(pom);
     window.APIHost.delete(`/api/users/${userData?.id}/pomodoros/${pom.id}`);
     const tmp = pomodoros.slice();
     tmp.splice(pomodoros.findIndex((val) => val.id === pom.id), 1);
@@ -272,13 +270,12 @@ function CalendarApp(props: CalendarProps){
                 postEvent({...e}).then((res) => {
                   e.id=res.data;
                   tmp.push(e);
-                }).catch((err) => console.error(err));
+                }).catch();
               } else {
                 try {
                   await putEvent({...e});
                   tmp.splice(tmp.findIndex((val) => val.id === e.id), 1, e);
                 } catch (err) {
-                  console.error(err);
                 }
               }
               setEvents(tmp);
@@ -314,13 +311,12 @@ function CalendarApp(props: CalendarProps){
               postPom({...p}).then((res) => {
                 p.id=res.data;
                 tmp.push(p);
-              }).catch((err) => console.error(err));
+              }).catch();
             } else {
               try {
                 await putPom({...p});
                 tmp.splice(tmp.findIndex((val) => val.id === p.id), 1, p);
               } catch (err) {
-                console.error(err);
               }
             }
             setPomodoros(tmp);

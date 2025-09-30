@@ -17,3 +17,4 @@ Project for the Web Technologies course at Unibo, year 2024/2025
 - Antonio Tarnita: notes, notifications
     email: @studio.unibo.it 
     contributions: notes, notifications
+

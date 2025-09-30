@@ -32,7 +32,6 @@ exports.loginUser = async (req, res, next) => {
     res.status(200).send({ token: token, message: 'Login successful!' });
 
   } catch (error) {
-    console.error('Login error:', error);
     res.status(500).send({ message: 'Internal server error during login.' });
   }
 };

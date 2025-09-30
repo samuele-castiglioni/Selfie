@@ -54,7 +54,6 @@ exports.registerUser = async (req, res, next) => {
 
   } 
   catch (error) {
-    console.error('Registration error:', error);
     res.status(500).send({message: 'Error registering user.'});
   }
 };

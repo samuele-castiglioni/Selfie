@@ -22,7 +22,6 @@ function authMiddleware(req, res, next) {
     } 
 
     catch (error) {
-        console.error('Invalid or expired token:', error.message);
         return res.status(401).json({ message: 'Invalid or expired token' });
     }
 }

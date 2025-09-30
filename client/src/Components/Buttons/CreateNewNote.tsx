@@ -19,10 +19,8 @@ const defaultNewNote = {
 export const SaveNewNoteOnDb = async (note: Note) => {
     try {
         const response = await window.APIHost.post(`/api/users/${window.getUserID}/notes/`, note);
-        console.log("New note created with id: ", response.data);
         return response.data;
     } catch (error) {
-        console.error('Error saving note on DB:', error);
     }
 }  
 
@@ -34,23 +32,20 @@ export default function CreateNewNote () {
     useEffect(() => {
         if (error){
             navigate('/login');
-            console.error(error);
         }
     }, [error, navigate]);
 
     const SaveNewNoteOnDb = async (note: Note) => {
         try {
             const response = await window.APIHost.post(`/api/users/${window.getUserID}/notes/`, note);
-            console.log("New note created with id: ", response.data);
             return response.data;
         } catch (error) {
-            console.error('Error saving note on DB:', error);
     }   
 }
 
     const handleClck = async () => {
         const newId = await SaveNewNoteOnDb({...defaultNewNote, user: userData?.id});
-        if(!newId) return console.log("Error creating new note on client. NewId is undefined");
+        if(!newId) return;
         const newNote = {...defaultNewNote, id: newId};
         addNote(newNote);
         navigate(`./${newId}`);

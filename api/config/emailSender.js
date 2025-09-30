@@ -17,10 +17,8 @@ module.exports = async (recepient, subject, body) => {
             text: body,
         });
 
-        console.log("Email sent:", info.messageId);
         return("Success");
   } catch (error) {
-        console.error("Error sending email:", error);
         return("Error");
   }
 }

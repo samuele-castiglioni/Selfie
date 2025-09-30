@@ -13,6 +13,5 @@ module.exports = () => {
         privateKey
     );
   }catch(error){
-    console.error('Error setting VAPID details:', error);
   }
 };

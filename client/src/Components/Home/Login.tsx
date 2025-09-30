@@ -12,7 +12,6 @@ async function loginUser(credentials)
     return response.data;
   } 
   catch (error) {
-    console.error('Login failed:', error);
     throw error; // Re-throw the error to be caught by handleSubmit
   }
 }

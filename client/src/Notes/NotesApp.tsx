@@ -25,7 +25,6 @@ export default function NotesApp() {
   useEffect(() => {
     if (error){
       navigate('/login');
-      console.error(error);
     }
   }, [error, navigate]);
   
@@ -51,9 +50,7 @@ export default function NotesApp() {
       Object.values(temp).forEach((note) => {
         useNoteStore.getState().addNote(note);
         loadCategories(note.categories, note.id);});
-      console.log("Notes loaded from DB: ", response.data);
     }catch(error){
-      console.error("Error loading notes from DB: ", error);
     }
   }
 

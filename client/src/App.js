@@ -1,6 +1,7 @@
 import './App.css';
 import React, { useEffect, useState } from 'react';
 import Login from './Components/Home/Login.tsx';
+import Calendar from './Calendar/CalendarApp.tsx';
 import Notes from './Notes/NotesApp.tsx';
 import { AuthProvider } from './Components/Home/App/AuthContext.tsx';
 import styles from './Components/Styles/LinkStyle.modules.css';
@@ -19,7 +20,6 @@ function App()
   const GetNotificationsPermission = () => {
     const askPermission = () => {
       Notification.requestPermission().then((result) => {
-        console.log(result);
       });
     }
     return <button onClick={askPermission}> notification </button>

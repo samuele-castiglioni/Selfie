@@ -41,16 +41,6 @@ export const toDBNotification = (n: NotificationData, evRRule?: RRule) : DBNotif
   if (n.repeat.type === 'date') {
     date = n.repeat.dtstart.utc().toISOString();
   } else {
-    /*
-    const evDate = evRRule ? 
-      evRRule.after(dayjs(window.timeMachine).add(n.offset.days, 'day').add(n.offset.hours, 'hour').add(n.offset.minutes, 'minute').utc().toDate()) :
-      n.repeat.dtstart.add(n.offset.days, 'day').add(n.offset.hours, 'hour').add(n.offset.minutes, 'minute').utc().toDate();
-    if (evDate === null){
-      console.log('notification gone');
-      return undefined;
-    }
-    const notifDate = dayjs(evDate).subtract(n.offset.days, 'day').subtract(n.offset.hours, 'hour').subtract(n.offset.minutes, 'minute');
-    */
     const rrule = new RRule({
       freq: n.repeat.freq,
       interval: n.repeat.interval,
@@ -64,10 +54,6 @@ export const toDBNotification = (n: NotificationData, evRRule?: RRule) : DBNotif
     let next = rrule.after(dayjs(window.timeMachine).utc().toDate(), true);
     if (next === null) {
       next = n.repeat.dtstart.utc().toDate();
-      /*
-      console.log('notification gone');
-      return undefined;
-      */
     }
     date = next.toISOString();
   }

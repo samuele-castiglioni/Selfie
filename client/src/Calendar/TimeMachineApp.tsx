@@ -16,22 +16,18 @@ function TimeMachineApp(){
         try{
             const payload = newTime ? { time: newTime.toISOString() } : { time: null };
             const response = await window.APIHost.put(`/api/users/${userData?.id}/time/`, payload);
-            console.log(response.data)
         }catch(error){
-            console.log("Error while syncing TimeMachine time to backend: ", error);
         }
     }
 
     const fetchTimeFromBackend = async () => {
         try{
             const response = await window.APIHost.get(`/api/users/${userData?.id}/time/`);
-            if (!response.data) return console.log("No time in user:", response.data);
+            if (!response.data) return;
             if(response.data.time == null) return setTime(undefined);
             const newTime = dayjs(response.data.time);
             setTime(newTime);
-            console.log("Time fetched from DB, now client TimeMachine is synced with the user's time saved on DB", newTime.format());
         }catch(error){
-            console.log("Error while fetch user's TimeMachine time from DB", error);
         }
     }
 
@@ -42,7 +38,6 @@ function TimeMachineApp(){
 
     useEffect(() => {
         window.timeMachine = time;
-        console.log("TimeMachine is set to: ", window.timeMachine?.format());
         window.dispatchEvent(new CustomEvent('timeMachineChanged', {detail: {time: time}}));
     }, [time])
 

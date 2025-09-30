@@ -6,7 +6,6 @@ const User = require('../models/user');
 dayjs.extend(utc);
 
 exports.GETpomodori = async (req, res, next) => {
-    console.log('requested all pomodori of user ' + req.params.userID);
     const pomsD = await Pomodoro.find({user: req.params.userID});
     const poms = pomsD.map((doc) => {
         let pom = doc.toObject();
@@ -14,7 +13,6 @@ exports.GETpomodori = async (req, res, next) => {
         return pom;
     });
 
-    console.log(poms);
     res.json(poms.map((p) => {
         p._id = undefined;
         p.__v = undefined;
@@ -38,7 +36,6 @@ exports.pomodoroPOST = async (req, res, next) => {
     try {
         const pom = new Pomodoro(p);
         await pom.save();
-        console.log(`created pomodoro with id ${pom.id}`);
         res.json(pom.id);
     } catch (err) {
         res.status(400);
@@ -60,7 +57,6 @@ exports.pomodoroPUT = async (req, res, next) => {
         restTime: req.body.restTime,
         user: req.params.userID
     }
-    console.log(p);
     try {
         pom.set(p);
         await pom.save();
@@ -113,7 +109,6 @@ exports.addSkipped = async (req, res, next) => {
         try {
             const pom = new Pomodoro(p);
             await pom.save();
-            console.log(`created pomodoro with id ${pom.id}`);
             res.json(pom.id);
             return;
         } catch (err) {

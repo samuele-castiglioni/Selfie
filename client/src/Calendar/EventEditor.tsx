@@ -200,7 +200,6 @@ export default function EventEditor (props : EventProps) {
           if (type === EventType.ALL) {
             newTime.hour(8);
           }
-          console.log(newTime.toISOString());
           setStart(newTime);
         }} 
         views={type !== EventType.ALL ?
@@ -233,7 +232,6 @@ export default function EventEditor (props : EventProps) {
           if (newTime !== null && newTime.isAfter(start)) {
             setEnd(newTime);
             setDuration(newTime.diff(start));
-            console.log(newTime.diff(start));
           }
         }} 
         viewRenderers={{

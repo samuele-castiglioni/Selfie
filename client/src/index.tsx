@@ -25,9 +25,7 @@ import { getUserID } from './utils/getUserID.ts';
 import {subscribeToPushNotifications} from "./subscribeToPushNotifications.ts";
 
 window.APIHost = axios.create({
-  // SWITCH
-  baseURL: 'http://localhost:8000',
-  //baseURL: 'https://site242509.tw.cs.unibo.it',
+  baseURL: 'https://site242509.tw.cs.unibo.it',
 });
 
 window.timeMachine = undefined;
@@ -86,8 +84,8 @@ reportWebVitals();
 
 if("serviceWorker" in navigator){
   navigator.serviceWorker.register("/service-worker.js", { scope : '/' })
-    .then((registration) => console.log("Service worker registered with scope: ", registration.scope))
-    .catch((error) => console.log("Service worker registration failed.", error))
+    .then()
+    .catch()
 }
 
 window.subscribe = async () => await subscribeToPushNotifications();

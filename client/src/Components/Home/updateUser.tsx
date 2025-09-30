@@ -13,14 +13,12 @@ async function updateUser(credentials)
     userID = await window.getUserID();
   } 
   catch (error) {
-    console.error('Error getting user ID:', error);
   }
 
   const response = await window.APIHost.put(`/api/users/${userID}`, credentials);
 
   // error cases
   if ( response.status < 200 || response.status >= 300) {
-    console.log('HTTP error status:', response.status);
     
     if (response.data && response.data.error) 
     {
@@ -38,7 +36,6 @@ async function updateUser(credentials)
 
   // success
   if (response.data && response.data.message) {
-    console.log('Success:', response.data.message);
   }
   return response.data;
 }

@@ -17,6 +17,10 @@ exports.userGET = async (req, res, next) => {
   res.json(user);
 }
 
+exports.userPOST = (req, res, next) => {
+    
+}
+
 exports.userPUT = async (req, res, next) => {
   const { name, surname, email, cellphone } = req.body;
   let userID = req.params.userID;
@@ -27,7 +31,6 @@ exports.userPUT = async (req, res, next) => {
   }
 
   try {
-    console.log('finding user');
     // make the userID a Mongoose Object
     userID = new ObjectId(userID);
     const existingUser = await User.findOne({ _id: userID });
@@ -42,7 +45,6 @@ exports.userPUT = async (req, res, next) => {
     if (email !== undefined) updateFields.email = email;
     if (cellphone !== undefined) updateFields.cellphone = cellphone;
  
-    console.log('updating user');
     const updatedUser = await User.findByIdAndUpdate(
       userID,
       { $set: updateFields },
@@ -70,19 +72,22 @@ exports.userPUT = async (req, res, next) => {
 
   } 
   catch (error) {
-    console.error('User update error:', error);
     res.status(500).send({message: 'Error updating user.'});
   }
 }
 
-// TIME MACHINE 
+exports.userDELETE = (req, res, next) => {
+
+}
+
+exports.userTimePOST = (req, res, next) => {
+}
 
 exports.userTimeGET = async (req, res, next) => {
     try{
       const response = await User.findById({ _id : req.params.userID }).select('time');
       res.json({ time: response.time });
     }catch(error){
-      console.log("Error while fetching time from DB: ", error);
     }
 }
 
@@ -95,6 +100,5 @@ exports.userTimePUT = async (req, res, next) => {
     if(!updatedUser) res.status(404).json({ message: "user not found "});
     res.status(201).json({ message: "Time updated", time: updatedUser.time});
   }catch(error){
-    console.log("Error while updating time on DB: ", error);
   }
 }
