@@ -1,4 +1,3 @@
-const updateUserController = require('./updateUserController');
 const User = require('../models/user');
 const asyncHandler = require('express-async-handler');
 const jwt = require('jsonwebtoken'); 
