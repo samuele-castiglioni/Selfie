@@ -34,6 +34,7 @@ export default function Login()
       });
       setToken(token); 
       navigate('/home');
+      // reload the navbar
       window.location.reload()
     } 
     catch (error) {

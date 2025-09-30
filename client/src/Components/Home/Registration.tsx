@@ -56,6 +56,7 @@ export default function Registration()
       setToken(token); 
       alert('Registration successful! You are being transferred to your home page.');
       navigate('/home');
+      // this to reload the navbar
       window.location.reload();
     } 
     catch (error) {

@@ -9,7 +9,7 @@ const LogoutButton = () => {
   const handleLogout = () => {
     alert('You are being redirected to the home page');
     navigate('/', );
-    // this to reload the navbar
+    // reload the navbar
     window.location.reload();
 
     // this removes the token from the browser
