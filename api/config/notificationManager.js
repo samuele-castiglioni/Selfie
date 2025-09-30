@@ -3,7 +3,7 @@ const { RRule } = require('rrule')
 const emailSender = require('../utils/emailSender')
 const webpush = require('web-push');
 
-const notification = require('../models/notification')
+const Notification = require('../models/notification')
 const user = require('../models/user')
 
 
@@ -34,7 +34,7 @@ const fetchNotifications = async () => {
         const now = new Date()
         const oneMinuteLater = new Date(now.getTime() + 60 * 1000)
         
-        const notifications = await notification.find({
+        const notifications = await Notification.find({
             date: { $gte: now, $lt: oneMinuteLater }, 
             ack: { $ne: true }
         }).populate('event')
@@ -64,7 +64,7 @@ const sendSubscriptionNotification = async (subscriptions, event, userId) => {
         } catch (error) {
             console.error('Error sending notification:', error)
             if (error.statusCode === 410 || error.statusCode === 404) {
-                await userModel.updateOne(
+                await user.updateOne(
                     { _id: userId },
                     { $pull: { subscriptions: subscription._id } }
                 )

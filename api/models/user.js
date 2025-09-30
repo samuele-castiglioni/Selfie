@@ -36,6 +36,9 @@ const userSchema = new mongoose.Schema({
   subscriptions: {
     type: [Schema.Types.ObjectId],
     required: false,
+  }, time: {
+    type: Date,
+    required: false,
   }
 });
 

@@ -1,52 +1,66 @@
-import React from "react";
+import React, { useEffect } from "react";
 
 import { useNoteStore, Note } from "../../store.ts"
 import { useNavigate } from "react-router-dom"
+import dayjs, { Dayjs } from "dayjs";
+import Fab from '@mui/material/Fab';
+import useUserProfile from '../../Hooks/useUserProfile.ts';
 
-const defaultNewNote : Note = {
-    id: Date.now(),
+const defaultNewNote = {
+    id: '',
     title: '',
-    creationDate: new Date(),
-    lastEdited: new Date(),
+    creationDate: window.timeMachine as Dayjs ?? dayjs(),
+    lastEdited: window.timeMachine as Dayjs ?? dayjs(),
     categories: [],
     text: '',
-    user: 0
+    user: ''
 }
 
-type newNoteProp = {
-    newNote?  : Note 
-    label? : React.ReactNode
-}
+export const SaveNewNoteOnDb = async (note: Note) => {
+    try {
+        const response = await window.APIHost.post(`/api/users/${window.getUserID}/notes/`, note);
+        console.log("New note created with id: ", response.data);
+        return response.data;
+    } catch (error) {
+        console.error('Error saving note on DB:', error);
+    }
+}  
 
-export default function CreateNewNote ({ newNote = defaultNewNote, label } : newNoteProp ) {
+export default function CreateNewNote () {
     const navigate = useNavigate();
     const addNote = useNoteStore((state) => state.addNote)
+    const {userData, loading, error} = useUserProfile();
 
-    if(label) return(
-        <div>
-            <div 
-                key={newNote.id} 
-                onClick={() => {
-                    addNote(newNote)
-                    navigate(`./${newNote.id}`)
-                }}>  
-            {label}
-            </div>
-        </div>)
+    useEffect(() => {
+        if (error){
+            navigate('/login');
+            console.error(error);
+        }
+    }, [error, navigate]);
+
+    const SaveNewNoteOnDb = async (note: Note) => {
+        try {
+            const response = await window.APIHost.post(`/api/users/${window.getUserID}/notes/`, note);
+            console.log("New note created with id: ", response.data);
+            return response.data;
+        } catch (error) {
+            console.error('Error saving note on DB:', error);
+    }   
+}
+
+    const handleClck = async () => {
+        const newId = await SaveNewNoteOnDb({...defaultNewNote, user: userData?.id});
+        if(!newId) return console.log("Error creating new note on client. NewId is undefined");
+        const newNote = {...defaultNewNote, id: newId};
+        addNote(newNote);
+        navigate(`./${newId}`);
+    }
 
     return(
-    <div>
-        <div 
-            key={newNote.id} 
-            onClick={() => {
-                addNote(newNote)
-                navigate(`./${newNote.id}`)
-            }}
-            className="note-box"
-        >  
-        +
-        </div>
-    </div>)
+        <Fab color="primary" aria-label="+" onClick={handleClck}>
+            +
+        </Fab>
+    )
 }
 
 

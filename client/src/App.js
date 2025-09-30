@@ -12,9 +12,11 @@ import { useNavigate } from 'react-router-dom';
 import MonkeyPic from './Components/Home/images/Macaca_nigra_self-portrait_large.jpg';
 import TimeMachineApp from './Calendar/TimeMachineApp.tsx';
 import { Outlet } from "react-router";
+import useUserProfile from './Hooks/useUserProfile.ts';
 
 function App() 
 {
+  const {userData, loading, error} = useUserProfile();
   const navigate = useNavigate();
 
   const GetNotificationsPermission = () => {
@@ -26,6 +28,12 @@ function App()
     return <button onClick={askPermission}> notification </button>
   }
 
+  useEffect(() => {
+    if (error){
+      navigate('/login');
+      console.error(error);
+    }
+  }, [error, navigate]);
 
 
   // TODO is the AuthProvider in return needed? 
@@ -35,18 +43,7 @@ function App()
         <h1>Selfie</h1>
       </header>
 
-      <img src={MonkeyPic} alt="monkey smiling to camera" style={{ position: 'absolute', top: 0, left: 0, width: '20%', height: 'auto' }} />
-
-      <TimeMachineApp/>
-
-      <GetNotificationsPermission/>
-      <button
-        onClick={() => {
-          // TODO FIXME for deployment
-          new Notification("HEY", {
-            body : "BRUHH"
-          })
-      }}> NOTIFICATION </button>
+      {/*<img src={MonkeyPic} alt="monkey smiling to camera" style={{ position: 'absolute', top: 0, left: 0, width: '20%', height: 'auto' }} />*/}
 
       <nav>
         <Link to="/login" className="home-button">
@@ -56,6 +53,7 @@ function App()
 
       <Outlet />
 
+      <TimeMachineApp/>
     </div>
   );
 }

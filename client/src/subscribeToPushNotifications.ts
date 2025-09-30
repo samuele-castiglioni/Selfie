@@ -44,7 +44,7 @@ export const subscribeToPushNotifications = async () => {
     applicationServerKey: urlBase64ToUint8Array(publicVAPID),
   });
 
-  window.APIHost.post(`/api/users/42/subscription`, subscription)
+  window.APIHost.post(`/api/users/${window.getUserID}/subscription`, subscription)
     .then((response : any) => console.log(response.data))
     .catch((error: string) => console.log(error))
 };

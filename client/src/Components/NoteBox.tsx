@@ -11,11 +11,12 @@ import {
 } from "@mui/material";
 import { useNoteStore } from "../store.ts";
 import { useNavigate } from "react-router-dom";
-import Editor from "./Editor/Editor.tsx";
 import { NoteBoxModal } from "./NoteBoxModal.tsx";
+import ReactMarkdown from 'react-markdown';
+import { Dayjs } from "dayjs";
 
 type Props = {
-  currentNoteId?: number | null;
+  currentNoteId?: string | null;
   category?: string | null;
   className?: string | null;
 };
@@ -35,109 +36,92 @@ export default function NoteBox({ currentNoteId, category }: Props) {
     return list;
   };
 
-  const formatPreview = (text: string) => {
-    const plainText = text.replace(/<[^>]*>/g, ''); // Rimuove HTML tags
-    return plainText.length > 200 ? plainText.substring(0, 200) + '...' : plainText;
+  const TextPreview: React.FC<{ text: string }> = ({ text }) => {
+    const plainText = text.replace(/<[^>]*>/g, '');
+    //return plainText.length > 200 ? plainText.substring(0, 200) + '...' : plainText;
+    return <ReactMarkdown>{plainText.length > 200 ? plainText.substring(0, 200) + '...' : plainText}</ReactMarkdown>;
   };
 
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('it-IT', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric'
-    });
+  const formatDate = (date?: Dayjs) => {
+    if (!date) return "-";
+    return date.format("DD/MM/YYYY");
   };
 
-  const BoxContent = ({ noteId }: { noteId: number }) => {
-    const note = notes[noteId];
-    if (!note) return null;
+  const BoxContent = ({ noteId }: { noteId: string }) => {
+  const note = notes[noteId];
+  if (!note) return null;
 
-    return (
-      <Grid item xs={12} sm={6} md={4} lg={3}>
-        <Card 
-          sx={{ 
-            height: '300px',
-            display: 'flex',
-            flexDirection: 'column',
-            cursor: 'pointer',
-            transition: 'transform 0.2s, box-shadow 0.2s',
-            '&:hover': {
-              transform: 'translateY(-4px)',
-              boxShadow: 4
-            }
-          }}
-          onClick={() => navigate(`/notes/${noteId}`)}
-        >
-          <CardContent sx={{ flexGrow: 1, overflow: 'hidden' }}>
-            {/* Header della card */}
-            <Box sx={{ 
-              display: 'flex', 
-              justifyContent: 'space-between', 
-              alignItems: 'flex-start',
-              mb: 2
-            }}>
-              <Typography 
-                variant="h6" 
-                component="h2" 
-                sx={{ 
-                  fontWeight: 'bold',
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
-                  display: '-webkit-box',
-                  WebkitLineClamp: 2,
-                  WebkitBoxOrient: 'vertical'
-                }}
-              >
-                {note.title || 'Senza titolo'}
-              </Typography>
-              
-              <Box onClick={(e) => e.stopPropagation()}>
-                <NoteBoxModal noteId={noteId} />
-              </Box>
-            </Box>
-
-            {/* Anteprima del contenuto */}
+  return (
+    <Grid sx={{ width: { xs: '100%', sm: '50%', md: '33.33%', lg: '25%' } }}>
+      <Card 
+        sx={{ 
+          height: '300px',
+          display: 'flex',
+          flexDirection: 'column',
+          cursor: 'pointer',
+          transition: 'transform 0.2s, box-shadow 0.2s',
+          '&:hover': {
+            transform: 'translateY(-4px)',
+            boxShadow: 4
+          }
+        }}
+        onClick={() => navigate(`/notes/${noteId}`)}
+      >
+        <CardContent sx={{ flexGrow: 1, overflow: 'hidden' }}>
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 2 }}>
             <Typography 
-              variant="body2" 
-              color="text.secondary"
-              sx={{
+              variant="h6" 
+              component="h2" 
+              sx={{ 
+                fontWeight: 'bold',
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
                 display: '-webkit-box',
-                WebkitLineClamp: 8,
-                WebkitBoxOrient: 'vertical',
-                lineHeight: 1.4
+                WebkitLineClamp: 2,
+                WebkitBoxOrient: 'vertical'
               }}
             >
-              {formatPreview(note.text)}
-            </Typography>
-          </CardContent>
-
-          {/* Footer della card */}
-          <CardActions sx={{ 
-            display: 'flex', 
-            justifyContent: 'space-between',
-            padding: 2,
-            borderTop: 1,
-            borderColor: 'divider'
-          }}>
-            <Typography variant="caption" color="text.secondary">
-              {formatDate(
-                (note.lastEdited ? note.lastEdited.toISOString?.() ?? note.lastEdited.toString() : note.creationDate.toISOString?.() ?? note.creationDate.toString())
-              )}
+              {note.title || 'Senza titolo'}
             </Typography>
             
-            {note.categories && note.categories.length > 0 && (
-              <Typography variant="caption" color="primary">
-                {note.categories[0]}
-                {note.categories.length > 1 && ` +${note.categories.length - 1}`}
-              </Typography>
-            )}
-          </CardActions>
-        </Card>
-      </Grid>
-    );
-  };
+            <Box onClick={(e) => e.stopPropagation()}>
+              <NoteBoxModal noteId={noteId} />
+            </Box>
+          </Box>
+
+          <Typography 
+            variant="body2" 
+            color="text.secondary"
+            sx={{
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+              display: '-webkit-box',
+              WebkitLineClamp: 8,
+              WebkitBoxOrient: 'vertical',
+              lineHeight: 1.4,
+              textAlign: 'left'
+            }}
+          >
+            <TextPreview text={note.text}/>
+          </Typography>
+        </CardContent>
+
+        <CardActions sx={{ display: 'flex', justifyContent: 'space-between', padding: 2, borderTop: 1, borderColor: 'divider' }}>
+          <Typography variant="caption" color="text.secondary">
+            {formatDate(note.lastEdited || note.creationDate)}
+          </Typography>
+          
+          {note.categories && note.categories.length > 0 && (
+            <Typography variant="caption" color="primary">
+              {note.categories[0]}
+              {note.categories.length > 1 && ` +${note.categories.length - 1}`}
+            </Typography>
+          )}
+        </CardActions>
+      </Card>
+    </Grid>
+  );
+};
 
   return (
     <Grid container spacing={2}>

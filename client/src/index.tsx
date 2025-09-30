@@ -23,17 +23,6 @@ import RRuleEditor from './RRule/RRuleEditor.tsx';
 
 import { getUserID } from './utils/getUserID.ts';
 import {subscribeToPushNotifications} from "./subscribeToPushNotifications.ts";
-import NotificationEditor from './Notifications/NotificationEditor.tsx';
-
-declare global {
-  interface Window {
-    APIHost: AxiosInstance,
-    timeMachine: Dayjs | undefined, // this global variable sets the current time used by the application, if undefined use system time
-    subscribe: () => Promise<void>;
-    broadcast: () => Promise<void>;
-    getUserID: () => Promise<string>;
-  }
-}
 
 window.APIHost = axios.create({
   // TODO delete alternative at deployment
@@ -68,13 +57,15 @@ const router = createBrowserRouter([{
       {path:':noteId', Component: NotePage}
     ],
     errorElement : <> internal_error </>
-  },{
-    path: '/calendar',
+  },
+  {
+    path: '/calendar/',
     element: <CalendarApp/>,
     errorElement: <> internal_error </>
-  },{
+  },
+  {
     path: '/pomodoro',
-    element: <iframe src='/Pomodoro/pomodoro.html' title='pomodoro' style={{width: '100%', height: '100%', border: 'none'}}/>,
+    element: <iframe src='/Pomodoro/pomodoro.html' title='pomodoro' style={{width: '100%', height: '100%', border: 'none'}}></iframe>,
     errorElement: <> internal_error </>
   },{
     path: '/update',
@@ -92,7 +83,8 @@ root.render(
   </React.StrictMode>
 );
 
-// TODO delete?
+// TODO
+// delete?
 // If you want toDate() start measuring performance in your app, pass a function
 // to log results (for example: reportWebVitals(console.log))
 // or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
