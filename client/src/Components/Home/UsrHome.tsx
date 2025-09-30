@@ -1,10 +1,10 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter, Route, Routes, Link } from 'react-router-dom';
-import styles from './Header.module.css';
 import useUserProfile from '../../Hooks/useUserProfile.ts';
 import LogoutButton from '../../utils/logout.js';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../Home/App/AuthContext.tsx';
+import CalendarApp from '../../Calendar/CalendarApp.tsx';
 
 const UsrHome: React.FC = () => {
   const navigate = useNavigate();
@@ -26,16 +26,10 @@ const UsrHome: React.FC = () => {
     <div>
 
     <header role="banner">
-      <h1>Welcome</h1>
+      <h1>SELFIE</h1>
     </header>
 
-      <nav>
-        <Link to="/notes" className="home-button">
-          Go to notes
-        </Link>
-      </nav>
-
-      <LogoutButton />
+      <CalendarApp small={true}/>
 
     </div>
   );
