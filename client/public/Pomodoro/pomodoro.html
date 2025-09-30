@@ -1,34 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pomodoro Study Timer</title>
-<link rel="styleSheet" href="pomodoro.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pomodoro Study Timer</title>
+  <link rel="styleSheet" href="pomodoro.css">
 </head>
 <body>
-
-  <form id="studyForm">
-    <div>
-      <label for="studyTime">Enter study time in minutes:</label>
-      <input type="number" id="studyTime" name="studyTime" min="1" required/>
-    </div>
-    <div>
-      <label for="studyCycles">Enter number of study cycles:</label>
-      <input type="number" id="studyCycles" name="studyCycles" value="1" min="1" required/>
-    </div>
-    <div>
-      <label for="restTime">Enter restTime:</label>
-      <input type="number" id="restTime" name="restTime" min="1" required>
-    </div>
-    <button type="submit">Start Studying</button>
-  </form>
   
-  <div id="clock" class="blob">
-    <div class="timer" id="timerDisplay">00:00</div>
+  <div id="pomodoro-wrapper">
+    <form id="recommendedForm">
+      <label for="availableTime">Available time:</label>
+      <input type="number" id="availableTime" name="availableTime" min="1" required/>
+      <select id="availableTimeUnit" name="availableTimeUnit" required>
+        <option value="minutes">minutes</option>
+        <option value="hours">hours</option>
+      </select>
+      <button type="submit" id="recommendedButton">Recommended Pomodoro</button>
+    </form>
+    <form id="studyForm">
+      <div>
+        <label for="studyTime">Enter study time in minutes:</label>
+        <input type="number" id="studyTime" name="studyTime" min="1" value="30" required/>
+      </div>
+      <div>
+        <label for="studyCycles">Enter number of study cycles:</label>
+        <input type="number" id="studyCycles" name="studyCycles" value="5" min="1" required/>
+      </div>
+      <div>
+        <label for="restTime">Enter restTime:</label>
+        <input type="number" id="restTime" name="restTime" min="1" value="5" required>
+      </div>
+      <div>
+        <button type="submit">Start Pomodoro</button>
+        <button type="button" id="stopButton">Stop Pomodoro</button>
+      </div>
+      <div>
+        <button type="button" id="restartButton">Start cycle over</button>
+        <button type="button" id="skipButton">Skip cycle</button>
+      </div>
+    </form>
+    
+    <div id="clock" class="blob">
+      <div class="timer" id="timerDisplay">00:00</div>
+    </div>
+    
   </div>
-  
   <script src="pomodoro.js"></script>
-  
 </body>
 </html>
