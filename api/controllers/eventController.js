@@ -93,6 +93,7 @@ exports.eventPUT = async (req, res, next) => {
         location: req.body.location,
         activity: req.body.activity,
     }
+  // TODO keep those logs?
     console.log(e);
     event.set(e);
     await event.save();

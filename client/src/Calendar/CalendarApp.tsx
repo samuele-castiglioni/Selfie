@@ -85,7 +85,6 @@ function CalendarApp(props: CalendarProps){
   }
 
   const putEvent = async (event: CalendarEvent) : Promise<{data: string}> => {
-    console.log('modifying event');
     console.log(event);
     const e = toDBEvent(event);
     if (!validEventCheck(e)) {
@@ -97,7 +96,6 @@ function CalendarApp(props: CalendarProps){
   }
 
   const deleteEvent = (event: CalendarEvent) => {
-    console.log('deleting event');
     console.log(event);
     window.APIHost.delete(`/api/users/${userData?.id}/events/${event.id}`);
     const tmp = events.slice();
@@ -187,7 +185,7 @@ function CalendarApp(props: CalendarProps){
                 postEvent({...e}).then((res) => {
                   e.id=res.data;
                   tmp.push(e);
-                  console.log(`created new event with id ${e.id}`);
+                  console.log(`Created new event with id ${e.id}`);
                 }).catch((err) => console.error(err));
               } else {
                 try {
@@ -197,6 +195,7 @@ function CalendarApp(props: CalendarProps){
                   console.error(err);
                 }
               }
+              // TODO delete these logs
               console.log('All events');
               console.log(tmp);
               setEvents(tmp);

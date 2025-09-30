@@ -1,8 +1,6 @@
 import { Dayjs } from "dayjs";
 import { useRef } from "react";
 
-
-
 const savePomPlan = (data: {study: number, cycles: number, rest: number, date: Dayjs}) => {
     localStorage.setItem('pomodoroPlan', JSON.stringify(data));
 }
@@ -15,6 +13,7 @@ export const getSkippedPom = () => {
   return n;
 }
 
+// TODO delete
 export default function PomodoroPlanner() {
 
 

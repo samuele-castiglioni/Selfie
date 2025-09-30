@@ -46,8 +46,8 @@ function TimeMachineApp(){
         window.dispatchEvent(new CustomEvent('timeChange', {detail: {time: time}}));
     }, [time])
 
+    // This div lets the user select the TimeMachine's datetime 
     return(
-        // Div per la selezione del datetime della time machine
         <Box
           sx = {{ 
             width: 150, 

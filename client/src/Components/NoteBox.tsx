@@ -38,7 +38,6 @@ export default function NoteBox({ currentNoteId, category }: Props) {
 
   const TextPreview: React.FC<{ text: string }> = ({ text }) => {
     const plainText = text.replace(/<[^>]*>/g, '');
-    //return plainText.length > 200 ? plainText.substring(0, 200) + '...' : plainText;
     return <ReactMarkdown>{plainText.length > 200 ? plainText.substring(0, 200) + '...' : plainText}</ReactMarkdown>;
   };
 

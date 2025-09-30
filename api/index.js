@@ -17,8 +17,6 @@ require('dotenv').config({ path: '/home/samuele/Projects/Progetto_TW/api/config.
 //require('dotenv').config({ path: '/webapp/config.env' })
 
 // TODO delete
-console.log('process.env = ', process.env);
-
 const db = require('./config/dbConfig');
 
 const viewPath = path.join(__dirname,'/views/');

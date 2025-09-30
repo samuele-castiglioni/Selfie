@@ -6,8 +6,6 @@ import { useAuth } from './App/AuthContext.tsx';
 
 async function registerUser(credentials) 
 {
-  // TODO delete
-  // IMPORTANT!! /api before any backend connection
   const response = await window.APIHost.post('/api/registration', credentials);
     if (response.data && response.data.message) 
     {
@@ -76,12 +74,8 @@ export default function Registration()
     }
   }
 
-  // TODO add MUI
-    // include ...
-    // div -> Box
-    // telegram -> guide
   return (
-    <div className="login-wrapper">
+    <div>
 
       <h1>Registration</h1>
       <form onSubmit={handleSubmit}>

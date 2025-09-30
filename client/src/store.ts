@@ -1,5 +1,4 @@
 import { create } from 'zustand';
-import { useLocalStorage } from './Hooks/useLocalStorage.ts'
 import { datetime, RRule, RRuleSet, rrulestr } from 'rrule'
 import type {} from '@mui/x-date-pickers/themeAugmentation';
 import {createTheme} from '@mui/material';
@@ -67,8 +66,6 @@ export const useNoteStore = create<Notes>((set, get) => ({
                 categories : {...state.categories}
             }
 
-            useLocalStorage('notes').setItem(newState)
-
             return newState})
     },
 
@@ -90,8 +87,6 @@ export const useNoteStore = create<Notes>((set, get) => ({
                 list : [...newList]
             })
             
-            useLocalStorage('notes').setItem(newState)
-
             return newState;
         });
     },
@@ -107,8 +102,6 @@ export const useNoteStore = create<Notes>((set, get) => ({
                 list : [...state.list],
                 categories : {...state.categories, [trimmed_category] : []}
             })
-
-            useLocalStorage('notes').setItem(newState)
 
             return newState;
         })
@@ -139,8 +132,6 @@ export const useNoteStore = create<Notes>((set, get) => ({
                 categories : {...newCategories}
             })
             
-            useLocalStorage('notes').setItem(newState)
-
             return newState;
         })
     },
@@ -160,7 +151,6 @@ export const useNoteStore = create<Notes>((set, get) => ({
                 }
             };
 
-            useLocalStorage('notes').setItem(newState);
 
             return newState;
         });
@@ -174,8 +164,6 @@ export const useNoteStore = create<Notes>((set, get) => ({
 
             if(state.notes[noteId].categories.includes(category)) return {categories : newCategories}
             
-            // useLocalStorage('notes').setItem(newState)
-
             return {
                 notes : {...state.notes, [noteId] : 
                 {...state.notes[noteId], categories : [...state.notes[noteId].categories, category]}},
@@ -198,8 +186,6 @@ export const useNoteStore = create<Notes>((set, get) => ({
                 categories : {...state.categories, [category] : newCategory}
             }
 
-            useLocalStorage('notes').setItem(newState)
-
             return newState;
         })
     },
@@ -219,8 +205,6 @@ export const useNoteStore = create<Notes>((set, get) => ({
             const newState = {
                 notes : {...state.notes, [noteId] : {...state.notes[noteId], title : newTitle, lastEdited : window.timeMachine as Dayjs}}
             }
-
-            useLocalStorage('notes').setItem(newState)
 
             return newState
         })

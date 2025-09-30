@@ -10,9 +10,7 @@ async function updateUser(credentials)
   // get userID
   let userID;
   try {
-    console.log('in try');
     userID = await window.getUserID();
-    console.log('userid in window =', userID);
   } 
   catch (error) {
     console.error('Error getting user ID:', error);
@@ -92,9 +90,8 @@ export default function Update()
   if (loading) 
     return <div>Loading user profile...</div>;
 
-  // TODO is login-wrapper defined????
   return (
-    <div className="login-wrapper">
+    <div>
 
       <h1>Update User info</h1>
       <form onSubmit={handleSubmit}>

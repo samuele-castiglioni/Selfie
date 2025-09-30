@@ -4,7 +4,6 @@ import Login from './Components/Home/Login.tsx';
 import Calendar from './Calendar/CalendarApp.tsx';
 import Notes from './Notes/NotesApp.tsx';
 import { AuthProvider } from './Components/Home/App/AuthContext.tsx';
-import PageNotFound from './Components/Home/PageNotFound.tsx';
 import styles from './Components/Styles/LinkStyle.modules.css';
 import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';

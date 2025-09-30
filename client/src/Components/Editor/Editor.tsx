@@ -105,40 +105,4 @@ export default function Editor({ noteId, editable }: { noteId: string, editable:
       </Box>
     );
   }
-
-  // READ ONLY
-  /*return (
-    <Box sx={{ width: '100%' }}>
-      <Typography
-        variant="h5"
-        component="h2"
-        sx={{
-          fontWeight: 'bold',
-          mb: 2,
-          color: 'text.primary',
-          textAlign: 'left'
-        }}
-      >
-        {useNoteStore.getState().getTitle(noteId) || 'Senza titolo'}
-      </Typography>
-
-      <Paper elevation={0} sx={{ p: 2, bgcolor: 'background.default', textAlign: 'left' }}>
-        <Box sx={{ border: 'none', background: 'transparent', textAlign: 'left', overflow: 'auto' }}>
-          <MDXEditor
-            markdown={useNoteStore.getState().getText(noteId)}
-            plugins={[
-              headingsPlugin(),
-              listsPlugin(),
-              quotePlugin(),
-              thematicBreakPlugin(),
-              linkPlugin(),
-              markdownShortcutPlugin(),
-              diffSourcePlugin()
-            ]}
-            contentEditableClassName="editor-content"
-          />
-        </Box>
-      </Paper>
-    </Box>
-  );*/
 }
