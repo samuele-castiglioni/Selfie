@@ -61,7 +61,12 @@ exports.eventPOST = async (req, res, next) => {
         user: req.params.userID
     }
     const event = new Event(e);
-    await event.save();
+    try {
+        await event.save();
+    } catch (err) {
+        res.status(400);ù
+        return;
+    }
     if (req.body.notification){
         const n = {
             date: req.body.notification.date,
@@ -70,8 +75,13 @@ exports.eventPOST = async (req, res, next) => {
             ack: false,
             event: event._id
         }
-        const notification = new Notification(n);
-        await notification.save();
+        try {
+            const notification = new Notification(n);
+            await notification.save();
+        } catch (err) {
+            res.status(400);
+            return;
+        }
     }
     console.log(`created event with id ${event.id}`);
     res.json(event.id);
@@ -95,8 +105,13 @@ exports.eventPUT = async (req, res, next) => {
     }
   // TODO keep those logs?
     console.log(e);
-    event.set(e);
-    await event.save();
+    try {
+        event.set(e);
+        await event.save();
+    } catch (err) {
+        res.status(400);
+        return;
+    }
     if (!req.body.notification) {
         await Notification.findOneAndDelete({event: event._id});
         res.json(event.id);
@@ -113,9 +128,14 @@ exports.eventPUT = async (req, res, next) => {
     const notificationD = await Notification.findOne({event: event._id})
     
     if (notificationD === null) {
-        await new Notification(n).save();
-        res.json(event.id);
-        return next();
+        try {
+            await new Notification(n).save();
+            res.json(event.id);
+            return next();
+        } catch (err) {
+            res.status(400);
+            return;
+        }
     }
 
     const notification = notificationD.toObject();
@@ -142,10 +162,15 @@ exports.eventPUT = async (req, res, next) => {
 }
 
 exports.eventDELETE = async (req, res, next) => {
-    const event = await Event.findById(req.params.eventID);
-    if (event === null) return next(new Error('Nonexistent user'));
-    if (event.user.toString() !== req.params.userID) return next(new Error('Mismatching user and event'))
-    await Notification.findOneAndDelete({event: req.params.eventID});
-    await Event.findByIdAndDelete(req.params.eventID);
+    try {
+        const event = await Event.findById(req.params.eventID);
+        if (event === null) return next(new Error('Nonexistent event'));
+        if (event.user.toString() !== req.params.userID) return next(new Error('Mismatching user and event'))
+            await Notification.findOneAndDelete({event: req.params.eventID});
+        await Event.findByIdAndDelete(req.params.eventID);
+        res.status(200);
+    } catch (err) {
+        res.status(400);
+    }
 
 }

@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const userController = require('../controllers/userController');
 const eventController = require('../controllers/eventController');
+const pomodoroController = require('../controllers/pomodoroController')
 const noteController = require('../controllers/noteController');
 const subscriptionController = require('../controllers/subscriptionController');
 const authMiddleware = require('../middleware/AuthMiddleware');
@@ -26,6 +27,16 @@ router.get('/:userID/events/:eventID', eventController.eventGET);
 router.put('/:userID/events/:eventID', eventController.eventPUT);
 
 router.delete('/:userID/events/:eventID', eventController.eventDELETE);
+
+router.get('/:userID/pomodoros', pomodoroController.GETpomodori);
+
+router.post('/:userID/pomodoros', pomodoroController.pomodoroPOST);
+
+router.put('/:userID/pomodoros/:pomID', pomodoroController.pomodoroPUT);
+
+router.delete('/:userID/pomodoros/:pomID', pomodoroController.pomodoroDELETE);
+
+router.post('/:userID/addskippedpomodoro', pomodoroController.addSkipped);
 
 router.get('/:userID/notes', noteController.userNoteList);
 

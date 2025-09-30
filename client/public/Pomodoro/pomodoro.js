@@ -1,8 +1,23 @@
+dayjs.extend(window.dayjs_plugin_utc);
+
+let userID = undefined;
+
+const token = localStorage.getItem('token');
+
+try {
+  const decodedToken = jwt_decode(token);
+  userID = decodedToken.userId;
+} catch(err) {}
+  
+let plannedDate = undefined;
+
 let plannedCycles = undefined;
 
 let plannedStudy = undefined;
 
 let plannedRest = undefined;
+
+let planID = undefined;
 
 const storedData = localStorage.getItem('pomodoroPlan');
 if (storedData) {
@@ -10,6 +25,15 @@ if (storedData) {
   plannedCycles = data.cycles;
   plannedStudy = data.study;
   plannedRest = data.rest;
+  plannedDate = data.date;
+  planID = data.id;
+}
+
+const validPlan = () => {
+  return (plannedStudy && plannedCycles && 
+    (plannedRest || plannedCycles === 1) && 
+    plannedDate && planID
+  );
 }
 
 const getSkippedCycles = () => {
@@ -44,37 +68,11 @@ const styleSheet = document.createElement("style");
 // Aggiunge il foglio di stile creato all'elemento head del documento
 document.head.appendChild(styleSheet)
 
-//TODO: usa query per inizializzare i valori dei campi
-
-
 if (plannedStudy > 0 && plannedCycles > 0 && (plannedRest > 0 || plannedCycles === 1)){
   studyTimeEl.value = plannedStudy;
   studyCyclesEl.value = plannedCycles;
   restTimeEl.value = plannedRest;
 }
-
-// Al caricamento della pagina rimuove restTime se il numero di cicli non è ancora impostato o se è 1
-if (studyCyclesEl.value <= 1){
-  document.getElementById('restTime').parentElement.remove();
-}
-
-// Aggiunge e rimuove dinamicamente l'input per il tempo di riposo
-studyCyclesEl.addEventListener('change', function(event){
-  event.preventDefault();
-
-  let restEl = document.getElementById('restTime');
-  if(!restEl && studyCyclesEl.value > 1){
-    studyCyclesEl.parentNode.insertAdjacentHTML('afterend',`
-      <div>
-        <label for="restTime">Enter restTime: </label>
-        <input type="number" id="restTime" name="restTime" min="1" required>
-      </div>
-    `);
-  } else if(restEl && studyCyclesEl.value <= 1){
-    restEl.parentElement.remove();
-  }
-})
-
 
 const recommendedTime = (time) => {
   if (time <= 35) {
@@ -130,6 +128,31 @@ recommendedForm.addEventListener('submit', (event) => {
   document.getElementById('restTime').value = rest;
 });
 
+const handleSkippedCycles = () => {
+  console.log(`Plan valid: ${userID && validPlan()}`);
+  if (userID && validPlan()) {
+    //SWITCH
+    axios.delete(`http://localhost:8000/api/users/${userID}/pomodoros/${planID}`).catch();
+
+    if (getSkippedCycles()){
+      //SWITCH
+      const p = {
+        skipped: getSkippedCycles(),
+        date: dayjs(plannedDate).utc().toISOString(),
+        studyTime: plannedStudy,
+        restTime: plannedRest
+      }
+      console.log('sumbitting skipped cycles');
+          console.log(p);
+      axios.post(`http://localhost:8000/api/users/${userID}/addskippedpomodoro`, p).catch();
+    } 
+    localStorage.setItem('pomodoroPlan', undefined);
+    plannedCycles = undefined;
+    plannedDate = undefined;
+    plannedStudy = undefined;
+    plannedRest = undefined;
+  }
+}
 
 // firstStart indica il millisecondo unix in cui è stato svolto il primo submit
 // (usando dayjs è Dayjs.unix(), con Date è Date.now())
@@ -188,6 +211,15 @@ const studyTimer = () => {
 
       working = false;
       document.getElementById('timerDisplay').textContent = "Done!";
+
+      /*window.APIHost.delete(`/api/users/${userID}/pomodoros/${planID}`).catch();
+      window.fetch(`http://localhost:8000//api/users/${userID}/pomodoros/${planID}`, {
+        method: 'DELETE',
+        body: {
+
+        }
+      })*/
+      handleSkippedCycles();
     }
     return;
   }
@@ -244,6 +276,8 @@ studyForm.addEventListener('submit', function(event) {
   if (!firstStart) firstStart = Date.now();
   working = true;
   
+  setSkippedCycles(0);
+
   // Ottiene il tempo di studio inserito dall'utente e lo converte in un numero intero
   studyTime = parseInt(document.getElementById('studyTime').value, 10);
   // Converte i minuti in secondi per l'animazione
@@ -287,6 +321,8 @@ stopButton.addEventListener('click', (event) => {
   setSkippedCycles(cycles - passedCycles + getSkippedCycles());
   working = false;
   document.getElementById('timerDisplay').textContent = `00:00`;
+
+  handleSkippedCycles();
 });
 
 restartButton.addEventListener('click', (event) => {
@@ -328,7 +364,7 @@ skipButton.addEventListener('click', (event) => {
     }`;
     // Pulisce il testo dell'elemento con id 'timerDisplay'
     document.getElementById('timerDisplay').textContent = `${String(restTime).padStart(2, '0')}:00`;
-    resting = setInterval(restTimer, 1000);
+    studying = setInterval(studyTimer, 1000);
   }
   else {
     lastStudyEnd = Date.now();
@@ -339,6 +375,7 @@ skipButton.addEventListener('click', (event) => {
       }`;
     working = false;
     document.getElementById('timerDisplay').textContent = "Done!";
+    handleSkippedCycles();
   }
 
 });

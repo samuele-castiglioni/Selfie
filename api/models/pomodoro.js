@@ -5,7 +5,6 @@ const PomodoroSchema = new Schema({
     cycles: {type: Number, required: true},
     studyTime: {type: Number, required: true},
     restTime: {type: Number, required: true},
-    completed: {type: Number, required: true},
     scheduled: {type: Date, required: true},
     user: {type: Schema.Types.ObjectId, required: true}
 })

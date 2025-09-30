@@ -43,7 +43,7 @@ function TimeMachineApp(){
     useEffect(() => {
         window.timeMachine = time;
         console.log("TimeMachine is set to: ", window.timeMachine?.format());
-        window.dispatchEvent(new CustomEvent('timeChange', {detail: {time: time}}));
+        window.dispatchEvent(new CustomEvent('timeMachineChanged', {detail: {time: time}}));
     }, [time])
 
     // This div lets the user select the TimeMachine's datetime 
@@ -67,12 +67,18 @@ function TimeMachineApp(){
                         await syncTimeWithBackend(newTime.clone());
                     };
                     
-                  }} viewRenderers={{
-                      hours: renderTimeViewClock,
-                      minutes: renderTimeViewClock,
-                      seconds: renderTimeViewClock,
-                  }}
-                />
+                }} 
+                onAccept={async (newTime) => {
+                    if (newTime !== undefined && newTime !== null) {
+                        setTime(newTime.clone());
+                        await syncTimeWithBackend(newTime.clone());
+                    };
+                }}
+                viewRenderers={{
+                    hours: renderTimeViewClock,
+                    minutes: renderTimeViewClock,
+                    seconds: renderTimeViewClock,
+                }}/>
             </LocalizationProvider>
             {/* Button that sets the time machine to undefined, causing the rest of the app to use the real system time */}
             <Button 

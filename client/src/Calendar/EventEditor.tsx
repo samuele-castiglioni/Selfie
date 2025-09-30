@@ -52,6 +52,7 @@ export type EventProps = {
   activity?: boolean,
   onSave: (calendarEvent: CalendarEvent) => void,
   onDelete: () => void,
+  onCancel: () => void,
 }
 
 export const toDBEvent = (event: CalendarEvent) : DBEvent => {
@@ -63,7 +64,7 @@ export const toDBEvent = (event: CalendarEvent) : DBEvent => {
     location: event.location,
     activity: event.activity,
     notification: event.notification ? toDBNotification(event.notification) : undefined,
-    id: event.id
+    id: event.id || undefined
   }
 
   return e;
@@ -87,7 +88,6 @@ export const fromDBEvent = (event: DBEvent) : CalendarEvent => {
 
 export const toFullCalendarEvent = (event: CalendarEvent) : EventInput => {
   const e: EventInput = {
-    interactive: true,
     id: event.id,
     title: event.title,
     start: event.start.toDate(),
@@ -282,6 +282,7 @@ export default function EventEditor (props : EventProps) {
 
       <Button onClick={handleSave}>Save Event</Button>
       <Button onClick={props.onDelete}>Delete Event</Button>
+      <Button onClick={props.onCancel}>Cancel Editing</Button>
     </Box>
   )
 }
