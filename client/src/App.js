@@ -16,7 +16,6 @@ import useUserProfile from './Hooks/useUserProfile.ts';
 
 function App() 
 {
-  const {userData, loading, error} = useUserProfile();
   const navigate = useNavigate();
 
   const GetNotificationsPermission = () => {
@@ -27,14 +26,6 @@ function App()
     }
     return <button onClick={askPermission}> notification </button>
   }
-
-  useEffect(() => {
-    if (error){
-      navigate('/login');
-      console.error(error);
-    }
-  }, [error, navigate]);
-
 
   // TODO is the AuthProvider in return needed? 
   return (
