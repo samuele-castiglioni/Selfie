@@ -132,8 +132,8 @@ const handleSkippedCycles = () => {
   console.log(`Plan valid: ${userID && validPlan()}`);
   if (userID && validPlan()) {
     //SWITCH
-    //axios.delete(`http://localhost:8000/api/users/${userID}/pomodoros/${planID}`).catch();
-    axios.delete(`https://site242509.tw.cs.unibo.it/api/users/${userID}/pomodoros/${planID}`).catch();
+    axios.delete(`http://localhost:8000/api/users/${userID}/pomodoros/${planID}`).catch();
+    //axios.delete(`https://site242509.tw.cs.unibo.it/api/users/${userID}/pomodoros/${planID}`).catch();
 
     if (getSkippedCycles()){
       const p = {
@@ -145,8 +145,8 @@ const handleSkippedCycles = () => {
       console.log('sumbitting skipped cycles');
           console.log(p);
       //SWITCH
-      //axios.post(`http://localhost:8000/api/users/${userID}/addskippedpomodoro`, p).catch();
-      axios.post(`https://site242509.tw.cs.unibo.it/api/users/${userID}/addskippedpomodoro`, p).catch();
+      axios.post(`http://localhost:8000/api/users/${userID}/addskippedpomodoro`, p).catch();
+      //axios.post(`https://site242509.tw.cs.unibo.it/api/users/${userID}/addskippedpomodoro`, p).catch();
 
     } 
     localStorage.setItem('pomodoroPlan', undefined);
@@ -195,7 +195,6 @@ const studyTimer = () => {
     clearInterval(studying);
     
     passedCycles += 1;
-    //TODO: Add notification
 
     lastStudyEnd = Date.now();
     styleSheet.innerText = 
@@ -210,7 +209,6 @@ const studyTimer = () => {
       resting = setInterval(restTimer, 1000);
     }
     else {
-      //TODO: Add notification
 
       working = false;
       document.getElementById('timerDisplay').textContent = "Done!";
@@ -246,8 +244,6 @@ const restTimer = () => {
   if (difference <= 0) {
     clearInterval(resting);
 
-    //TODO: Add notification
-    
     lastCycleEnd = Date.now();
     styleSheet.innerText = 
       `.blob::before, .blob::after {

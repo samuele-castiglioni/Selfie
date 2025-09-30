@@ -2,24 +2,6 @@
 
 import { jwtDecode } from 'jwt-decode';
 
-// TODO delete
-// how to use 
-
-// THEN
-//   window.getUserID().then(userId => {
-//     console.log(userId);
-//   });
-
-// TRY AND CATCH
-//  let userID;
-//  try {
-//    userID = await window.getUserID();
-//    console.log('userID = ', userID);
-//  } 
-//  catch (error) {
-//    console.error('Error getting user ID:', error);
-//  }
-
 export const getUserID = async () => {
 
   const token = localStorage.getItem('token');

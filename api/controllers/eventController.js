@@ -9,7 +9,6 @@ exports.eventList =(req, res, next) => {
 }
 
 exports.userEventList = async (req, res, next) => {
-    console.log('requested all events of user ' + req.params.userID);
     const eventsD = await Event.find({user: req.params.userID});
     let eventIDs = [];
     const events = eventsD.map((doc) => {
@@ -24,16 +23,12 @@ exports.userEventList = async (req, res, next) => {
         const i = events.findIndex((e) => {
             return e._id.equals(notification.event);
         });
-        console.log(notification);
         notification.ack = undefined;
         notification.event = undefined;
         notification._id = undefined;
         notification.__v = undefined;
-        console.log(i);
-        console.log(events[i]);
         events[i].notification = notification;
     };
-    console.log(events);
     res.json(events.map((e) => {
         e._id = undefined;
         e.__v = undefined;
@@ -83,7 +78,6 @@ exports.eventPOST = async (req, res, next) => {
             return;
         }
     }
-    console.log(`created event with id ${event.id}`);
     res.json(event.id);
 }
 
@@ -103,8 +97,6 @@ exports.eventPUT = async (req, res, next) => {
         location: req.body.location,
         activity: req.body.activity,
     }
-  // TODO keep those logs?
-    console.log(e);
     try {
         event.set(e);
         await event.save();
@@ -117,7 +109,6 @@ exports.eventPUT = async (req, res, next) => {
         res.json(event.id);
         return next();
     }
-    console.log('entered notification exclusive zone');
     const n = {
         methods: req.body.notification.methods.slice(),
         repeat: req.body.notification.repeat,
@@ -156,8 +147,6 @@ exports.eventPUT = async (req, res, next) => {
         notificationD.set('ack', false);
     }
     const saved = await notificationD.save();
-    console.log('updated notification');
-    console.log(saved.toObject());
     res.json(event.id);
 }
 

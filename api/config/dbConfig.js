@@ -1,6 +1,5 @@
 const mongoose = require('mongoose');
 
-// TODO delete alternative at deployment
 const mongoDB = `${process.env.MONGODB_URI}`; 
 
 async function connectDB() 

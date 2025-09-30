@@ -15,14 +15,12 @@ const useUserProfile = () => {
         setLoading(false);
         return;
       }
-      console.log('token =', token);
 
   // decode Token --> Object Id
       let userID;
       try {
         const decodedToken = jwtDecode(token);
         userID = decodedToken.userId;
-        console.log('userID =', userID);
       } 
       catch (error) {
         setError('Failed to decode JWT.');
@@ -37,19 +35,15 @@ const useUserProfile = () => {
       }
 
       try {
-        console.log('in try');
         const response = await window.APIHost.get(`/api/users/${userID}`, {
           headers: {
             'Authorization': `Bearer ${token}`
           }
         });
 
-        console.log('>>response =', response);
-        
         if (response.status < 200 || response.status >= 300) {
           throw new Error(`HTTP error! status: ${response.status}`);
         }
-        console.log('>>after error');
 
         setUserData(response.data);
       } 

@@ -10,13 +10,7 @@ const authMiddleware = require('../middleware/AuthMiddleware');
 /* GET users listing. */
 router.get('/', userController.userList);
 
-router.post('/', userController.userPOST);
-
 router.get('/:userID', authMiddleware, userController.userGET); 
-
-router.put('/:userID', userController.userPUT);
-
-router.delete('/:userID', userController.userDELETE);
 
 router.get('/:userID/events', eventController.userEventList);
 
@@ -53,8 +47,6 @@ router.get('/:userID/notes/categories', noteController.categoriesGET);
 router.post('/:userID/subscription', subscriptionController.subscriptionPOST);
 
 // TIME MACHINE
-
-router.post('/:userID/time', userController.userTimePOST);
 
 router.get('/:userID/time', userController.userTimeGET);
 

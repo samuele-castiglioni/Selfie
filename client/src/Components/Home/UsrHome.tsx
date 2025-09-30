@@ -18,10 +18,11 @@ const UsrHome: React.FC = () => {
     }
   }, [error, navigate]); 
 
+  console.log('error = ', error);
+
   if (loading) 
     return <div>Loading user profile...</div>;
 
-// TODO add link to calendar
   return (
     <div>
 

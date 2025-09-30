@@ -17,11 +17,6 @@ exports.userGET = async (req, res, next) => {
   res.json(user);
 }
 
-// TODO delete those
-exports.userPOST = (req, res, next) => {
-    
-}
-
 exports.userPUT = async (req, res, next) => {
   const { name, surname, email, cellphone } = req.body;
   let userID = req.params.userID;
@@ -80,16 +75,7 @@ exports.userPUT = async (req, res, next) => {
   }
 }
 
-// TODO those too...
-exports.userDELETE = (req, res, next) => {
-
-}
-
 // TIME MACHINE 
-
-// TODO delete
-exports.userTimePOST = (req, res, next) => {
-}
 
 exports.userTimeGET = async (req, res, next) => {
     try{

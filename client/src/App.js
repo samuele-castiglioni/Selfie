@@ -1,7 +1,6 @@
 import './App.css';
 import React, { useEffect, useState } from 'react';
 import Login from './Components/Home/Login.tsx';
-import Calendar from './Calendar/CalendarApp.tsx';
 import Notes from './Notes/NotesApp.tsx';
 import { AuthProvider } from './Components/Home/App/AuthContext.tsx';
 import styles from './Components/Styles/LinkStyle.modules.css';
@@ -31,11 +30,13 @@ function App()
 
   if (error) 
   {
-    console.log('default nav');
     // case: Navbar for non-authenticated users
     return (
       <div className="App">
         <DefaultNavbar />
+          <h1 style={{ color: 'blue', fontSize: '2rem', fontWeight: 'bold', textAlign: 'center', marginTop: '20px' }}>
+            Welcome to Selfie!
+          </h1>
         <Outlet />
       </div>
     )

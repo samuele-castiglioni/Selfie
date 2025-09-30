@@ -8,15 +8,11 @@ const cors = require('cors');
 const mongoose = require('mongoose');
 const userIdRouter = require('./routes/users');
 
-// TODO
-// delete alternative at deployment
-
 // SWITCH
-//require('dotenv').config({ path: '/home/samuele/Projects/Progetto_TW/api/config.env' }); // Sam's local
-require('dotenv').config({path: 'config.env'});
-//require('dotenv').config({ path: '/webapp/config.env' })
+require('dotenv').config({ path: '/home/samuele/Projects/Progetto_TW/api/config.env' }); // Sam's local
+//require('dotenv').config({path: 'config.env'});
+//require('dotenv').config({ path: '/webapp/config.env' }) // DISI
 
-// TODO delete
 const db = require('./config/dbConfig');
 
 const viewPath = path.join(__dirname,'/views/');
@@ -39,10 +35,9 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
 const corsOptions = {
-// TODO delete alternative at deployment
 // SWITCH 
   origin: 'http://localhost:8000',  
-  //origin: 'https://site242509.tw.cs.unibo.it:8000',  
+  //origin: 'https://site242509.tw.cs.unibo.it',  
 }
 
 app.use(cors());
@@ -51,7 +46,6 @@ mongoose.set('strictQuery', false);
 
 app.use('/api', apiRouter);
 
-// TODO delete alternative at deployment
 // SWITCH
 
 /*

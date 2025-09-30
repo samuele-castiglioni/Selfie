@@ -101,7 +101,6 @@ function CalendarApp(props: CalendarProps){
     if (arg.event.extendedProps.pomodoro) {
       const p = pomodoros.find((p) => p.id === arg.event.id);
       if (!p) {
-        console.log('Porco Dio');
         return;
       }
       savePomPlan(p);
@@ -122,7 +121,6 @@ function CalendarApp(props: CalendarProps){
   }
 
   const putEvent = async (event: CalendarEvent) : Promise<{data: string}> => {
-    console.log(event);
     const e = toDBEvent(event);
     if (!validEventCheck(e)) {
       return new Promise((resolve, reject) => {
@@ -133,7 +131,6 @@ function CalendarApp(props: CalendarProps){
   }
 
   const deleteEvent = (event: CalendarEvent) => {
-    console.log(event);
     window.APIHost.delete(`/api/users/${userData?.id}/events/${event.id}`);
     const tmp = events.slice();
     tmp.splice(events.findIndex((val) => val.id === event.id), 1);
@@ -151,8 +148,6 @@ function CalendarApp(props: CalendarProps){
   }
 
   const putPom = async (pom: PomodoroPlan) : Promise<{data: string}> => {
-    console.log('modifying pomodoro');
-    console.log(pom);
     const p = toDBPomodoro(pom);
     if (!validPomCheck(p)) {
       return new Promise((resolve, reject) => {
@@ -163,7 +158,6 @@ function CalendarApp(props: CalendarProps){
   }
 
   const deletePom = (pom: PomodoroPlan) => {
-    console.log('deleting pomodoro');
     console.log(pom);
     window.APIHost.delete(`/api/users/${userData?.id}/pomodoros/${pom.id}`);
     const tmp = pomodoros.slice();
@@ -278,7 +272,6 @@ function CalendarApp(props: CalendarProps){
                 postEvent({...e}).then((res) => {
                   e.id=res.data;
                   tmp.push(e);
-                  console.log(`Created new event with id ${e.id}`);
                 }).catch((err) => console.error(err));
               } else {
                 try {
@@ -288,9 +281,6 @@ function CalendarApp(props: CalendarProps){
                   console.error(err);
                 }
               }
-              // TODO delete these logs
-              console.log('All events');
-              console.log(tmp);
               setEvents(tmp);
               setEvent(undefined);
               setNewEvent(false);
@@ -324,7 +314,6 @@ function CalendarApp(props: CalendarProps){
               postPom({...p}).then((res) => {
                 p.id=res.data;
                 tmp.push(p);
-                console.log(`created new event with id ${p.id}`);
               }).catch((err) => console.error(err));
             } else {
               try {
@@ -334,8 +323,6 @@ function CalendarApp(props: CalendarProps){
                 console.error(err);
               }
             }
-            console.log('All pomodoros');
-            console.log(tmp);
             setPomodoros(tmp);
             setPomodoro(undefined);
             setNewPom(false);
