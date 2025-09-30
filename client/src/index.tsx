@@ -15,6 +15,7 @@ import TimeMachineApp from './Calendar/TimeMachineApp.tsx';
 
 import Login from './Components/Home/Login.tsx';
 import Registration from './Components/Home/Registration.tsx';
+import UpdateUser from './Components/Home/updateUser.tsx';
 import UsrHome from './Components/Home/UsrHome.tsx';
 import dayjs, { Dayjs } from 'dayjs';
 
@@ -74,6 +75,10 @@ const router = createBrowserRouter([{
   },{
     path: '/pomodoro',
     element: <iframe src='/Pomodoro/pomodoro.html' title='pomodoro' style={{width: '100%', height: '100%', border: 'none'}}/>,
+    errorElement: <> internal_error </>
+  },{
+    path: '/update',
+    element: <UpdateUser/>,
     errorElement: <> internal_error </>
   }
 ]}]);
