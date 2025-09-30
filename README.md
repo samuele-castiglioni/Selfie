@@ -1,87 +1,22 @@
-# SELFIE
-project for the Web Technologies course at Unibo 24/25
+– una (breve) documentazione scritta delle scelte implementative
+effettuate, in particolare delle tecnologie scelte.
 
-api/ contains backed through express
-client/ contains frontend through React
+# Selfie project
+Project for the Web Technologies course at Unibo, year 2024/2025
 
-## Local
-
-### Build client 
-1. In client/ 
-`npm run build`
-2. `rm -rf api/views/*`
-3. `cp -r client/build/* api/views/`
-
-### docker.io for local mongo
-1. create docker
-`sudo docker run -d -p 27017:27017 --name mongodb mongo:6.0`
-2. start
-`sudo docker start mongodb`
-3. use
-`mongosh`
-4. in app.js, set const mongoDB to local 
-
-### Run project locally
-1. change the variables under SWITCH in 
-    - api/config.env
-    - api/index.js
-    - client/src/index.tsx
-2. build the client if it has been changed
-3. In api/ 
-`node index.js`
-4. launch mongodb
-6. on your browser
-`http://localhost:8000` 
-
-## Connect to Uni network
-
-### Send code to DISI computer
-1. connect to DISI computer
-`ssh your.name@computer_name.cs.unibo.it`
-2. `cd /home/web/site242509/html`
-3. delete project from DISI computer
-`ls | grep -xvF demo_prof | xargs rm -rf --` 
-4. build the client (if it has been changed)
-5. delete server.tar.gz on local
-6. in api/
-`tar -czvf ~/server.tar.gz *`
-7. `scp server.tar.gz your.name@computer_name.cs.unibo.it:/home/web/site242509/html`
-8. `tar -xzvf server.tar.gz`
-9. change permissions so others can delete and upgrade the project 
-`chmod -R 777 *`
-
-### Run site on DISI Server
-1. change the variables under SWITCH in 
-    - api/config.env
-    - api/index.js
-    - client/src/index.tsx
-2. build the client if it has been changed
-3. send code to DISI computer
-4. ssh to your uni account
-`ssh your.name@computer_name.cs.unibo.it`
-5. connect to gocker
-`ssh your.name@gocker.cs.unibo.it`
-  password: your university password
-6. if an old version is running, stop it with
-`stop site site242509`
-7. start site with node
-`start node-22 site242509 index.js`
-8. running on:
-`https://site242509.tw.cs.unibo.it/`
-
-optional:
-- gocker help
-`help`
-`help [command]`
-- gocker logs
-`logs site242509`
-logs site242509
-`/home/web/site242509/log/`
-- mongosh:
-`mongosh site242509`
-password: 'ig0Zei9X'
+## Implementation
+- The frontend (client/) has been implemented through React. The choice to use React was made because of the reusability of its components and its vast community, which is important for beginners.
+- The backend (api/) has been implemented through Node and Express.
+- The database is managed through MongoDB. 
+- Most of the code is in Typescript, which we preferred over Javascript because of its static typing that leads to better readibility.
 
 ## Authors
-- Samuele Castiglioni: user page, user access (login/registration), deployment on DISI server
+- Samuele Castiglioni 
+    email: samuele.castiglioni@studio.unibo.it 
+    contribution: user page, user access, deployment on DISI server
 - Mauro Vergnani: setting up, calendar, deployment on DISI server
-- Antonio ?: notes, notifications
+    email: //TODO @studio.unibo.it 
+    contribution: setting up the project, calendar, deployment on DISI server
+- Antonio Tarnita: notes, notifications
+    email: @studio.unibo.it 
+    contribution: notes, notifications
