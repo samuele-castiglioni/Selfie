@@ -132,10 +132,10 @@ const handleSkippedCycles = () => {
   console.log(`Plan valid: ${userID && validPlan()}`);
   if (userID && validPlan()) {
     //SWITCH
-    axios.delete(`http://localhost:8000/api/users/${userID}/pomodoros/${planID}`).catch();
+    //axios.delete(`http://localhost:8000/api/users/${userID}/pomodoros/${planID}`).catch();
+    axios.delete(`https://site242509.tw.cs.unibo.it/api/users/${userID}/pomodoros/${planID}`).catch();
 
     if (getSkippedCycles()){
-      //SWITCH
       const p = {
         skipped: getSkippedCycles(),
         date: dayjs(plannedDate).utc().toISOString(),
@@ -144,7 +144,10 @@ const handleSkippedCycles = () => {
       }
       console.log('sumbitting skipped cycles');
           console.log(p);
-      axios.post(`http://localhost:8000/api/users/${userID}/addskippedpomodoro`, p).catch();
+      //SWITCH
+      //axios.post(`http://localhost:8000/api/users/${userID}/addskippedpomodoro`, p).catch();
+      axios.post(`https://site242509.tw.cs.unibo.it/api/users/${userID}/addskippedpomodoro`, p).catch();
+
     } 
     localStorage.setItem('pomodoroPlan', undefined);
     plannedCycles = undefined;
