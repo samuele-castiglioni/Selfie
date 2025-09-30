@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from './App/AuthContext.tsx';
+import useUserProfile from '../../Hooks/useUserProfile.ts';
 
 async function updateUser(credentials) 
 {
@@ -51,8 +52,6 @@ export default function Update()
 
   const [regName, setRegName] = useState('');
   const [regSurname, setRegSurname] = useState('');
-  const [regPassword, setRegPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState(''); 
   const [regEmail, setEmail] = useState(''); 
   const [regCellphone, setCellphone] = useState(''); 
 
@@ -63,7 +62,6 @@ export default function Update()
       const token = await updateUser({
         name: regName,
         surname: regSurname,
-        password: regPassword,
         email: regEmail,
         cellphone: regCellphone,
       });
@@ -80,6 +78,19 @@ export default function Update()
         alert('Update failed. An unexpected error occurred.');
     }
   }
+
+  // block if user not authenticated
+  const { userData, loading, error } = useUserProfile();
+
+  useEffect(() => {
+    if (error) 
+    {
+      navigate('/login'); 
+    }
+  }, [error, navigate]); 
+
+  if (loading) 
+    return <div>Loading user profile...</div>;
 
   // TODO is login-wrapper defined????
   return (
@@ -132,8 +143,4 @@ export default function Update()
 
     </div>
   )
-};
-
-Update.propTypes = {
-  setToken: PropTypes.func.isRequired
 };

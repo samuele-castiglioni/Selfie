@@ -8,8 +8,8 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../Home/App/AuthContext.tsx';
 
 const UsrHome: React.FC = () => {
-  // TODO this for blocking user-dependant content
   const navigate = useNavigate();
+  // block if user not authenticated
   const { userData, loading, error } = useUserProfile();
 
   useEffect(() => {
