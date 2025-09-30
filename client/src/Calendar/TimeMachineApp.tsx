@@ -48,7 +48,9 @@ function TimeMachineApp(){
 
     return(
         // Div per la selezione del datetime della time machine
-        <Box>
+        <Box
+          sx = {{ width: 150, margin: 0 }}
+        >
             <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale='en-gb'>
                 <DateTimePicker value={time || null} onChange={async (newTime) => {
                     if (newTime !== undefined && newTime !== null) {
@@ -66,7 +68,7 @@ function TimeMachineApp(){
             <Button variant='contained' onClick={async() => {
                 setTime(undefined);
                 await syncTimeWithBackend(undefined);
-            }}>Reset Time Machine</Button>
+            }}>Reset</Button>
         </Box>
     )
 }
