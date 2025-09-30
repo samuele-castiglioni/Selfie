@@ -44,6 +44,7 @@ function TimeMachineApp(){
     useEffect(() => {
         window.timeMachine = time;
         console.log("TimeMachine is set to: ", window.timeMachine?.format());
+        window.dispatchEvent(new CustomEvent('timeChange', {detail: {time: time}}));
     }, [time])
 
     return(
@@ -52,7 +53,7 @@ function TimeMachineApp(){
             <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale='en-gb'>
                 <DateTimePicker value={time || null} onChange={async (newTime) => {
                     if (newTime !== undefined && newTime !== null) {
-                        setTime(newTime.clone())
+                        setTime(newTime.clone());
                         await syncTimeWithBackend(newTime.clone());
                     };
                     
@@ -66,7 +67,7 @@ function TimeMachineApp(){
             <Button variant='contained' onClick={async() => {
                 setTime(undefined);
                 await syncTimeWithBackend(undefined);
-            }}>Reset Time Machine</Button>
+            }}>Reset</Button>
         </Box>
     )
 }
