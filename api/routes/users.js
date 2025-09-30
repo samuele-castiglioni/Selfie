@@ -12,6 +12,8 @@ router.get('/', userController.userList);
 
 router.get('/:userID', authMiddleware, userController.userGET); 
 
+router.put('/:userID', userController.userPUT); 
+
 router.get('/:userID/events', eventController.userEventList);
 
 router.post('/:userID/events', eventController.eventPOST);
