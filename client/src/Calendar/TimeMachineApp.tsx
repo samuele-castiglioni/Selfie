@@ -8,7 +8,6 @@ import { Box, Button } from '@mui/material';
 import useUserProfile from '../Hooks/useUserProfile.ts';
 import { useNavigate } from 'react-router-dom';
 
-
 function TimeMachineApp(){
     const [time, setTime] = useState<Dayjs | undefined>(undefined);
     const {userData, loading, error} = useUserProfile();
@@ -50,26 +49,40 @@ function TimeMachineApp(){
     return(
         // Div per la selezione del datetime della time machine
         <Box
-          sx = {{ width: 150, margin: 0 }}
+          sx = {{ 
+            width: 150, 
+            margin: 0, 
+            bgcolor: 'lightgray' 
+          }}
         >
             <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale='en-gb'>
-                <DateTimePicker value={time || null} onChange={async (newTime) => {
+                <DateTimePicker 
+                  sx = {{ 
+                    bgcolor: 'lightgray'
+                  }}
+                  value={time || null} 
+                  onChange={async (newTime) => {
                     if (newTime !== undefined && newTime !== null) {
                         setTime(newTime.clone());
                         await syncTimeWithBackend(newTime.clone());
                     };
                     
-                }} viewRenderers={{
-                    hours: renderTimeViewClock,
-                    minutes: renderTimeViewClock,
-                    seconds: renderTimeViewClock,
-                }}/>
+                  }} viewRenderers={{
+                      hours: renderTimeViewClock,
+                      minutes: renderTimeViewClock,
+                      seconds: renderTimeViewClock,
+                  }}
+                />
             </LocalizationProvider>
             {/* Button that sets the time machine to undefined, causing the rest of the app to use the real system time */}
-            <Button variant='contained' onClick={async() => {
-                setTime(undefined);
-                await syncTimeWithBackend(undefined);
-            }}>Reset</Button>
+            <Button 
+              sx = {{ 
+                bgcolor: 'lightgray'
+              }}
+              variant='contained' onClick={async() => {
+                  setTime(undefined);
+                  await syncTimeWithBackend(undefined);
+              }}>Reset</Button>
         </Box>
     )
 }
